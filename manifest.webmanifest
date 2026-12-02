@@ -1,16 +1,16 @@
 {
-  "name": "Use It Up - Kitchen Helper",
+  "name": "Use It Up | Your kitchen, together",
   "short_name": "Use It Up",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f7f5ed",
   "theme_color": "#356b50",
-  "description": "A shared kitchen helper for groceries, food inventory and recipes.",
+  "description": "Share your household kitchen, plan meals, discover recipes and reduce food waste.",
   "icons": [
     {
-      "src": "./assets/use-it-up-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./assets/use-it-up-icon-v12.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
