@@ -53,7 +53,10 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
 .scan-library-card img{width:100%;height:145px;object-fit:cover;display:block;background:#f2f3e9}
 .scan-library-meta{padding:10px 11px}.scan-library-meta b{display:block;font-size:12px}
 .scan-library-meta small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}
-.scan-library-card button{margin:0 10px 10px}
+.scan-library-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 10px 10px}
+.scan-library-actions .btn{margin:0}
+.btn.danger{background:#fff0ed;color:#a43c2e;border:1px solid #f0c9c2}
+.btn.danger:hover{background:#ffe5df}
 @media(max-width:720px){.scan-library{grid-template-columns:1fr 1fr}.scan-library-card img{height:115px}}
 .photo-zone{border:1.5px dashed #b8c9b7;background:#f6f8f1;border-radius:20px;padding:25px;text-align:center}.photo-zone .big{font-size:42px}.photo-zone h3{margin:8px 0 5px}.photo-zone p{font-size:12px;color:var(--muted);max-width:440px;margin:0 auto 15px;line-height:1.5}.preview{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}.preview img{width:110px;height:90px;object-fit:cover;border-radius:12px}.image-thumb{width:48px;height:48px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex:none}.upload-label{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px dashed #9ab49b;border-radius:12px;background:#f6f8f1;color:var(--green);font-size:12px;font-weight:750;cursor:pointer}.profile-preview{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--mint);display:grid;place-items:center;font-size:28px;margin:auto;border:3px solid white;box-shadow:var(--shadow)}.avatar-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:10px}.avatar-choice{height:54px;border-radius:16px;background:linear-gradient(145deg,#e4efdc,#d8e7ef);font-size:27px;border:2px solid transparent;box-shadow:0 3px 9px #26352e10}.avatar-choice:nth-child(3n){background:linear-gradient(145deg,#ffe9d5,#f7dcd8)}.avatar-choice:nth-child(3n + 1){background:linear-gradient(145deg,#e7e1f6,#dcebf0)}.avatar-choice.selected{border-color:var(--green);box-shadow:0 0 0 3px #dcebdd}.profile-avatar-fallback{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:42px;background:linear-gradient(145deg,#e4efdc,#d8e7ef);border:3px solid white;box-shadow:var(--shadow)}
 .tips-grid{grid-template-columns:repeat(3,1fr)}.tip{padding:17px;border-radius:18px;background:#f2f4e9;border:1px solid #e7eadc}.tip .tip-icon{font-size:25px}.tip h4{margin:9px 0 5px;font-size:14px}.tip p{font-size:11px;line-height:1.55;color:#68736b;margin:0}
@@ -516,16 +519,41 @@ async function loadKitchenScanLibrary(){
  box.innerHTML='<div class="empty">Loading saved kitchen photos…</div>';
  try{
   const {data,error}=await supabaseClient.from('kitchen_scans')
-   .select('id,location,scanned_by_name,created_at,photo_url')
+   .select('id,location,scanned_by,scanned_by_name,created_at,photo_url,image_path')
    .eq('household_id',householdId).order('created_at',{ascending:false}).limit(60);
   if(error)throw error;
   if(!data?.length){box.innerHTML='<div class="empty">No saved kitchen photos yet. Your future scans will be stored here.</div>';return}
   box.innerHTML=data.map(x=>`<article class="scan-library-card">
    ${x.photo_url?`<a href="${esc(x.photo_url)}" target="_blank" rel="noopener"><img src="${esc(x.photo_url)}" alt="${esc(x.location)} scan photo" loading="lazy"></a>`:'<div class="empty">Photo unavailable</div>'}
    <div class="scan-library-meta"><b>${esc(x.location)} scan</b><small>${esc(formatScanDate(x.created_at))}</small><small>Scanned by ${esc(x.scanned_by_name)}</small></div>
-   ${x.photo_url?`<button class="btn outline small" type="button" onclick="window.open('${esc(x.photo_url)}','_blank','noopener')">View full photo</button>`:''}
+   <div class="scan-library-actions">
+    ${x.photo_url?`<button class="btn outline small" type="button" onclick="window.open('${esc(x.photo_url)}','_blank','noopener')">View full photo</button>`:''}
+    ${x.scanned_by===currentUser?.id?`<button class="btn danger small" type="button" onclick="deleteKitchenScan('${esc(x.id)}')">Delete photo</button>`:''}
+   </div>
   </article>`).join('');
  }catch(e){box.innerHTML=`<div class="notice">Could not load scan library: ${esc(e.message)}. Check the kitchen_scans table and photo storage permissions.</div>`}
+}
+async function deleteKitchenScan(id){
+ if(!confirm('Delete this kitchen photo permanently? This will not change your pantry or grocery items.'))return;
+ try{
+  const {data:row,error:readError}=await supabaseClient.from('kitchen_scans')
+   .select('id,image_path,scanned_by').eq('id',id).eq('household_id',householdId).single();
+  if(readError)throw readError;
+  if(row.scanned_by!==currentUser?.id)throw new Error('You can only delete photos you uploaded.');
+  if(row.image_path){
+   const {error:storageError}=await supabaseClient.storage.from('uiu-images').remove([row.image_path]);
+   if(storageError)throw new Error('Could not remove the stored photo: '+storageError.message);
+  }
+  const {error:deleteError}=await supabaseClient.from('kitchen_scans')
+   .delete().eq('id',id).eq('household_id',householdId).eq('scanned_by',currentUser.id);
+  if(deleteError)throw deleteError;
+  toast('Kitchen photo deleted');
+  await loadKitchenScanLibrary();
+  await loadLastKitchenScan();
+ }catch(e){
+  toast('Could not delete photo: '+e.message);
+  console.error('Kitchen photo deletion failed',e);
+ }
 }
 function renderScanReview(){let box=$('scanResults');if(!pendingScanItems.length){box.innerHTML='';return}box.innerHTML='<h4>Check what the photo found</h4>'+pendingScanItems.map((x,i)=>`<div class="scan-row"><label><input type="checkbox" id="scanKeep${i}" checked> <b>${esc(x.name)}</b></label><input id="scanQty${i}" value="${esc(x.quantity||'Approx. 1 item')}" aria-label="Quantity"><small>Suggested reminder: ${esc(x.suggested_days||'Check packaging')} days. Confirm the package date where available.</small></div>`).join('')+'<button class="btn primary" onclick="saveRecognisedIngredients()">Add checked ingredients</button>'}
 async function saveRecognisedIngredients(){let count=0,place=$('scanLocation')?.value||'Fridge';for(let i=0;i<pendingScanItems.length;i++){if(!$(`scanKeep${i}`)?.checked)continue;let x=pendingScanItems[i],qty=$(`scanQty${i}`).value,days=Number(x.suggested_days)||null,date='';if(days){let d=new Date();d.setDate(d.getDate()+days);date=d.toISOString().slice(0,10)}try{let emoji=foodEmoji(x.name),note=storageAdvice(x.name,place),row=await cloudInsert('pantry_items',{name:x.name,quantity:qty,storage_location:place,use_by:date||null,storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:x.name,qty,place,dueDate:date,due:date||'Check package date',note,emoji});count++}catch(e){toast('Could not save '+x.name+': '+e.message)}}save();renderFood();renderHome();$('scanResults').innerHTML='';pendingScanItems=[];toast(count+' confirmed ingredients added')}
