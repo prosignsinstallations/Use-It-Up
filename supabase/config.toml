@@ -1,0 +1,4 @@
+# Use It Up Version 12 Edge Function configuration.
+# JWT verification stays enabled for authenticated functions. PayPal signs its own webhook requests.
+[functions.paypal-webhook]
+verify_jwt = false
