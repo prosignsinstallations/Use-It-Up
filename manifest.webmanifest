@@ -1,0 +1,10 @@
+{
+  "name": "Use It Up - Kitchen Helper",
+  "short_name": "Use It Up",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f5ed",
+  "theme_color": "#356b50",
+  "description": "A shared kitchen helper for groceries, food inventory and recipes.",
+  "icons": []
+}

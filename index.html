@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ed">
+<title>Use It Up | Your happy little kitchen helper</title>
+<style>
+:root{--ink:#26352e;--muted:#748078;--cream:#f7f5ed;--paper:#fffefa;--green:#356b50;--mint:#e3efe5;--lime:#d9ed9d;--orange:#f2a65a;--peach:#fff0df;--pink:#f7dfd8;--line:#e9e8de;--shadow:0 12px 34px rgba(40,60,45,.07);--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{display:grid;grid-template-columns:246px 1fr;min-height:100vh;max-width:1600px;margin:auto}
+.sidebar{background:#fbfaf5;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.logo{width:42px;height:42px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 6px 14px #356b5033}.brand strong{font-size:20px;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.3px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#9aa29a;font-weight:800;padding:0 12px;margin-bottom:-15px}
+nav{display:grid;gap:6px}.nav-btn{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;padding:12px 13px;border-radius:14px;color:#657168;font-weight:650;font-size:14px}.nav-btn span{font-size:18px;width:22px;text-align:center}.nav-btn.active{background:var(--mint);color:var(--green)}.nav-btn:hover{background:#f0f1e9}
+.side-bottom{margin-top:auto}.household{background:var(--peach);border-radius:18px;padding:15px}.household b{font-size:13px}.household p{font-size:12px;color:#786b5c;margin:5px 0 12px;line-height:1.5}.mini-avatars{display:flex;align-items:center}.avatar{width:27px;height:27px;border:2px solid var(--peach);border-radius:50%;display:grid;place-items:center;background:#d7e6c9;font-size:12px;margin-right:-5px}.avatar:nth-child(2){background:#f4d1c4}.avatar:nth-child(3){background:#d9d7f0}
+main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:14px}.eyebrow{color:var(--green);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:1.4px}.page-title{font-size:clamp(27px,3vw,36px);letter-spacing:-1.5px;margin:5px 0 4px}.sub{color:var(--muted);font-size:14px}.top-actions{display:flex;align-items:center;gap:10px}.pill{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:12px;color:#657168}.profile{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lime);font-weight:800}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:18px}.hero{background:var(--green);color:white;border-radius:28px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative;min-height:190px}.hero:after{content:"🥑";font-size:130px;position:absolute;right:9%;bottom:-24px;opacity:.16;transform:rotate(-18deg)}.hero-content{position:relative;z-index:1;max-width:570px}.hero h2{font-size:27px;letter-spacing:-1px;margin:8px 0}.hero p{color:#d8e7db;font-size:14px;line-height:1.6;margin:0 0 18px}.hero .eyebrow{color:#cde3b8}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{padding:11px 16px;border-radius:12px;font-weight:750;font-size:13px;display:inline-flex;align-items:center;gap:7px;justify-content:center;transition:.15s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--lime);color:#29452f}.white{background:white;color:var(--green)}.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.soft{background:var(--mint);color:var(--green)}.small{padding:8px 11px;font-size:12px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{font-size:20px}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin:9px 0 2px}.stat small{color:var(--muted);font-size:11px}
+.two{grid-template-columns:1.25fr .85fr}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}.section-head h3{margin:0;font-size:17px;letter-spacing:-.4px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.text-link{background:none;color:var(--green);font-weight:800;font-size:12px}
+.food-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f0efe8}.food-row:last-child{border-bottom:0}.food-emoji{width:42px;height:42px;background:#f2f3e9;border-radius:14px;display:grid;place-items:center;font-size:23px}.food-info{flex:1;min-width:0}.food-info b{display:block;font-size:13px}.food-info small{color:var(--muted);font-size:11px}.tag{font-size:10px;font-weight:800;padding:5px 8px;border-radius:99px;background:var(--mint);color:var(--green);white-space:nowrap}.tag.warn{background:var(--peach);color:#a45b1b}.tag.pink{background:var(--pink);color:#a04e40}
+.recipe-mini{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0efe8}.recipe-art{width:68px;height:62px;border-radius:15px;display:grid;place-items:center;font-size:30px;background:var(--peach)}.recipe-mini b{font-size:13px}.recipe-mini small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.quick-actions{grid-template-columns:repeat(3,1fr);margin-top:18px}.quick{padding:16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);text-align:left}.quick span{font-size:24px}.quick b{display:block;font-size:13px;margin:9px 0 3px}.quick small{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.search{flex:1;min-width:180px;border:1px solid var(--line);background:var(--paper);padding:11px 14px;border-radius:12px;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:#8fb39a;box-shadow:0 0 0 3px #dcebdd}
+.list-item{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #f0efe8}.list-item:last-child{border:0}.check{width:22px;height:22px;border:1.5px solid #c7d0c6;border-radius:7px;background:white;display:grid;place-items:center;color:white;flex:none}.check.done{background:var(--green);border-color:var(--green)}.list-copy{flex:1}.list-copy b{font-size:13px}.list-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.done-text{text-decoration:line-through;color:#9aa39b}.added-by{font-size:10px;color:var(--muted);background:#f3f2eb;padding:5px 8px;border-radius:99px}
+.filter{border:1px solid var(--line);background:var(--paper);padding:9px 12px;border-radius:12px;color:#68736b;font-size:12px}
+.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recipe-card{padding:0;overflow:hidden}.recipe-cover{height:135px;display:grid;place-items:center;font-size:58px;background:var(--peach);position:relative}.recipe-cover.greenbg{background:#e4efdc}.recipe-cover.pinkbg{background:#f6e2df}.recipe-cover .tag{position:absolute;left:12px;top:12px}.recipe-body{padding:15px}.recipe-body h4{margin:0 0 6px;font-size:15px}.recipe-body p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 12px}.recipe-meta{display:flex;gap:10px;color:#6e796f;font-size:10px;font-weight:700}.recipe-body .btn{margin-top:13px;width:100%}
+.photo-zone{border:1.5px dashed #b8c9b7;background:#f6f8f1;border-radius:20px;padding:25px;text-align:center}.photo-zone .big{font-size:42px}.photo-zone h3{margin:8px 0 5px}.photo-zone p{font-size:12px;color:var(--muted);max-width:440px;margin:0 auto 15px;line-height:1.5}.preview{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}.preview img{width:110px;height:90px;object-fit:cover;border-radius:12px}
+.tips-grid{grid-template-columns:repeat(3,1fr)}.tip{padding:17px;border-radius:18px;background:#f2f4e9;border:1px solid #e7eadc}.tip .tip-icon{font-size:25px}.tip h4{margin:9px 0 5px;font-size:14px}.tip p{font-size:11px;line-height:1.55;color:#68736b;margin:0}
+.household-panel{display:flex;align-items:center;justify-content:space-between;gap:15px}.member{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0efe8}.member .avatar{width:36px;height:36px;margin:0;border:0}.member b{font-size:13px}.member small{display:block;color:var(--muted);font-size:11px}
+.modal-backdrop{position:fixed;inset:0;background:#1d2c2380;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:24px;padding:24px;box-shadow:0 24px 80px #17251c44}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal h3{margin:0;font-size:20px}.close{background:#f0f1e9;width:32px;height:32px;border-radius:50%;font-size:18px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;font-weight:800;color:#69756d}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;outline:none;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:#263a2e;color:white;padding:12px 18px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);transition:.25s;z-index:20}.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:13px}.notice{background:#fff7e8;border:1px solid #f3e1bf;color:#87612e;padding:12px 14px;border-radius:13px;font-size:11px;line-height:1.5;margin-top:12px}
+.mobile-nav{display:none}
+@media(max-width:1000px){.app{grid-template-columns:210px 1fr}.recipe-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.app{display:block}.sidebar{display:none}main{padding:20px 15px 90px}.topbar{margin-bottom:20px}.top-actions .pill{display:none}.hero{padding:23px;min-height:210px}.hero:after{right:0;font-size:100px}.two{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr 1fr}.recipe-grid{grid-template-columns:1fr 1fr}.tips-grid{grid-template-columns:1fr 1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{background:none;color:#78847b;font-size:10px;display:grid;gap:3px;justify-items:center;padding:4px}.mobile-nav span{font-size:19px}.mobile-nav .active{color:var(--green);font-weight:800}.household-panel{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.recipe-grid{grid-template-columns:1fr 1fr}.recipe-cover{height:100px}.recipe-cover{font-size:43px}.recipe-body{padding:11px}.recipe-body h4{font-size:13px}.recipe-meta{font-size:9px}.tips-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">🥕</div><div><strong>use it up</strong><small>LESS WASTE. MORE YUM.</small></div></div>
+ <div class="nav-label">YOUR KITCHEN</div>
+ <nav id="sideNav">
+  <button class="nav-btn active" data-page="home"><span>⌂</span> Kitchen home</button>
+  <button class="nav-btn" data-page="list"><span>☑</span> Grocery list <span id="listBadge" style="margin-left:auto;font-size:10px;background:#d9ed9d;color:#36543b;border-radius:20px;padding:3px 7px">3</span></button>
+  <button class="nav-btn" data-page="food"><span>🥬</span> Fridge & pantry</button>
+  <button class="nav-btn" data-page="recipes"><span>🍲</span> Recipes</button>
+  <button class="nav-btn" data-page="photos"><span>📸</span> Scan my kitchen</button>
+  <button class="nav-btn" data-page="tips"><span>🌿</span> Storage & leftovers</button>
+ </nav>
+ <div class="nav-label">HOUSEHOLD</div>
+ <nav><button class="nav-btn" data-page="family"><span>♡</span> Our family</button></nav>
+ <div class="side-bottom"><div class="household"><b>🍋 The Wilson kitchen</b><p>Cooking, shopping and saving food together.</p><div class="mini-avatars"><div class="avatar">J</div><div class="avatar">M</div><div class="avatar">S</div><div class="avatar">+</div></div></div></div>
+</aside>
+<main>
+ <header class="topbar"><div><div class="eyebrow" id="dateLine">A LITTLE LESS WASTE, EVERY DAY</div><h1 class="page-title" id="pageTitle">Your kitchen, in good shape.</h1><div class="sub" id="pageSub">Let's make something lovely with what you've got.</div></div><div class="top-actions"><button class="pill" onclick="enableReminders()">🔔 Reminders</button><div class="pill">🏡 <span id="memberCount">3</span> in your household</div><div class="profile">J</div></div></header>
+
+ <section class="page active" id="page-home">
+  <div class="hero"><div class="hero-content"><div class="eyebrow">TODAY'S LITTLE WIN ✨</div><h2>Good food deserves<br>another chance.</h2><p>You have ingredients waiting to become something delicious. Let's use them up before they get forgotten.</p><div class="hero-actions"><button class="btn primary" onclick="go('recipes')">Find me a recipe <span>→</span></button><button class="btn white" onclick="go('list')">Open grocery list</button></div></div></div>
+  <div class="grid stats">
+   <div class="stat"><div class="stat-top">In your kitchen <span class="stat-icon">🥦</span></div><strong id="statFood">12</strong><small>ingredients being tracked</small></div>
+   <div class="stat"><div class="stat-top">Use soon <span class="stat-icon">⏰</span></div><strong id="statSoon">3</strong><small>items to enjoy in the next few days</small></div>
+   <div class="stat"><div class="stat-top">On your list <span class="stat-icon">🛒</span></div><strong id="statList">3</strong><small>things still to pick up</small></div>
+   <div class="stat"><div class="stat-top">Family cooks <span class="stat-icon">👩‍🍳</span></div><strong id="statPeople">3</strong><small>sharing this kitchen</small></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="section-head"><div><h3>Give these some love</h3><p>Ingredients that should be used soon</p></div><button class="text-link" onclick="go('food')">View all →</button></div><div id="soonList"></div></div>
+   <div class="card"><div class="section-head"><div><h3>Tonight's inspiration</h3><p>A tasty idea from your kitchen</p></div><button class="text-link" onclick="go('recipes')">All recipes →</button></div><div class="recipe-mini"><div class="recipe-art">🍅</div><div><b>Cosy tomato & chickpea stew</b><small>25 min · Easy · Plant-based</small><small>Uses your tomatoes and spinach</small></div></div><button class="btn soft small" style="width:100%;margin-top:9px" onclick="openRecipe('stew')">See recipe</button></div>
+  </div>
+  <div class="grid quick-actions">
+   <button class="quick" onclick="openModal('foodModal')"><span>🥑</span><b>Add kitchen item</b><small>Keep track of what you have</small></button>
+   <button class="quick" onclick="openModal('listModal')"><span>🛒</span><b>Add to grocery list</b><small>Everyone can chip in</small></button>
+   <button class="quick" onclick="go('photos')"><span>📷</span><b>Snap your fridge</b><small>Start a kitchen photo scan</small></button>
+  </div>
+ </section>
+
+ <section class="page" id="page-list">
+  <div class="card"><div class="section-head"><div><h3>One list, the whole family</h3><p>Anyone can add things. Tick them off when they're in the trolley.</p></div><button class="btn primary small" onclick="openModal('listModal')">＋ Add item</button></div>
+   <div class="toolbar"><input class="search" id="listSearch" placeholder="Find something on the list…" oninput="renderList()"><select class="filter" id="listFilter" onchange="renderList()"><option value="all">Everyone's items</option><option value="mine">Added by me</option><option value="open">Still needed</option><option value="done">Collected</option></select></div>
+   <div id="groceryList"></div><div class="notice">In this preview, list changes are saved on this device. Live sharing between family members will be enabled when we connect household accounts and cloud sync.</div>
+  </div>
+ </section>
+
+ <section class="page" id="page-food">
+  <div class="grid two">
+   <div class="card"><div class="section-head"><div><h3>Fridge & pantry</h3><p>Know what you've got before you shop.</p></div><button class="btn primary small" onclick="openModal('foodModal')">＋ Add food</button></div>
+    <div class="toolbar"><input class="search" id="foodSearch" placeholder="Search ingredients…" oninput="renderFood()"><select class="filter" id="foodPlace" onchange="renderFood()"><option value="all">All storage</option><option>Fridge</option><option>Pantry</option><option>Freezer</option></select></div><div id="foodList"></div>
+   </div>
+   <div class="card"><div class="section-head"><div><h3>Quick kitchen scan</h3><p>Take a look inside your fridge or pantry.</p></div></div><div class="photo-zone"><div class="big">📸</div><h3>What's hiding in there?</h3><p>Take or upload a photo of your fridge or pantry. Ingredient recognition is planned for the connected AI version.</p><button class="btn soft" onclick="go('photos')">Open photo scanner</button></div><div class="notice">Tip: A quick inventory now can save an unnecessary trip to the shops later.</div></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-recipes">
+  <div class="card"><div class="section-head"><div><h3>Find your next favourite</h3><p>Recipes that fit your ingredients, time and way of eating.</p></div><span class="tag">Made for your household</span></div>
+   <div class="toolbar"><input class="search" id="recipeSearch" placeholder="Search recipes or ingredients…" oninput="renderRecipes()"><select class="filter" id="recipeType" onchange="renderRecipes()"><option value="all">All recipes</option><option value="Easy">Easy recipes</option><option value="Slow cooker">Slow cooker</option><option value="High protein">High protein</option><option value="Low calorie">Lower calorie</option><option value="Dairy-free">Dairy-free</option><option value="Vegan">Vegan</option></select><select class="filter" id="recipeServes" onchange="renderRecipes()"><option value="all">Any servings</option><option value="2">2 people</option><option value="4">4 people</option><option value="6">6 people</option></select></div>
+   <div class="grid recipe-grid" id="recipeGrid"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-photos">
+  <div class="grid two">
+   <div class="card"><div class="section-head"><div><h3>Let your kitchen tell its story</h3><p>Upload a fridge or pantry photo to get started.</p></div></div>
+    <div class="photo-zone"><div class="big">🧺</div><h3>Snap what's inside</h3><p>Take a photo of your fridge, pantry shelf or a few ingredients on the bench. In the full AI version, we'll identify likely ingredients and let you confirm them.</p><input type="file" id="kitchenPhoto" accept="image/*" capture="environment" multiple hidden onchange="previewPhotos(event)"><button class="btn primary" onclick="document.getElementById('kitchenPhoto').click()">📷 Take or choose photo</button><div class="preview" id="photoPreview"></div>
+    <div class="field" style="text-align:left;margin-top:16px"><label>What ingredients can you see? (separate with commas)</label><input id="photoIngredients" placeholder="e.g. milk, carrots, leftover rice"></div>
+    <button class="btn soft" onclick="addPhotoIngredients()">Add these to my kitchen</button></div>
+    <div class="notice">Photo recognition is a planned AI feature, not active in this demo. Never rely on image recognition alone for food safety, allergens or expiry dates.</div>
+   </div>
+   <div class="card"><div class="section-head"><div><h3>What the smart scan will do</h3><p>A little kitchen detective work.</p></div></div>
+    <div class="food-row"><div class="food-emoji">🔎</div><div class="food-info"><b>Spot ingredients</b><small>Suggest likely fruit, vegetables, jars and leftovers</small></div></div>
+    <div class="food-row"><div class="food-emoji">📝</div><div class="food-info"><b>Ask you to confirm</b><small>Check quantities and dates before saving</small></div></div>
+    <div class="food-row"><div class="food-emoji">🍳</div><div class="food-info"><b>Find matching recipes</b><small>Suggest meals based on what you already have</small></div></div>
+    <div class="food-row"><div class="food-emoji">⏳</div><div class="food-info"><b>Help use food in time</b><small>Prioritise items you mark as needing attention</small></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="page-tips">
+  <div class="card"><div class="section-head"><div><h3>Make your food last longer</h3><p>Simple storage ideas and leftover inspiration.</p></div></div><div class="grid tips-grid" id="tipsGrid"></div></div>
+  <div class="card" style="margin-top:18px"><div class="section-head"><div><h3>Food coming up for attention</h3><p>Items with dates you've added</p></div><button class="btn soft small" onclick="enableReminders()">Enable browser reminders</button></div><div id="reminderList"></div></div>
+  <div class="card" style="margin-top:18px"><div class="section-head"><div><h3>After the meal</h3><p>Save leftovers so nothing gets forgotten.</p></div><button class="btn primary small" onclick="openModal('leftoverModal')">＋ Add leftovers</button></div><div id="leftoverList"></div><div class="notice">Storage and leftover timeframes are general guidance only. Follow package instructions and official food-safety advice. Refrigerate promptly and discard food if you are unsure it is safe.</div></div>
+ </section>
+
+ <section class="page" id="page-family">
+  <div class="card"><div class="household-panel"><div><div class="eyebrow">YOUR SHARED KITCHEN</div><h3 style="margin:6px 0">The Wilson household</h3><p class="sub">A household of <b id="familyCount">3</b>. Adjust this to help recipes suggest the right serving sizes.</p></div><div style="font-size:46px">🏡</div></div>
+   <div class="field" style="max-width:260px"><label>How many people live in your household?</label><input type="number" id="peopleInput" min="1" max="20" value="3" onchange="setPeople(this.value)"></div>
+   <div class="section-head" style="margin-top:24px"><div><h3>Your kitchen crew</h3><p>Demo household members</p></div><button class="btn soft small" onclick="toast('Family invitations will be available with online accounts.')">＋ Invite family</button></div>
+   <div class="member"><div class="avatar">J</div><div><b>Jamie</b><small>You · Household admin</small></div><span class="tag" style="margin-left:auto">You</span></div>
+   <div class="member"><div class="avatar">M</div><div><b>Morgan</b><small>Can add and tick off groceries</small></div></div>
+   <div class="member"><div class="avatar">S</div><div><b>Sam</b><small>Can add and tick off groceries</small></div></div>
+   <div class="notice">This is a local preview. Real invitations, simultaneous list updates and private household accounts require the online backend.</div>
+  </div>
+ </section>
+</main>
+</div>
+<div class="mobile-nav" id="mobileNav">
+ <button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="list"><span>☑</span>List</button><button data-page="food"><span>🥬</span>Food</button><button data-page="recipes"><span>🍲</span>Recipes</button><button data-page="family"><span>♡</span>Family</button>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Add item</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const seedFood=[
+ {id:1,name:'Baby spinach',qty:'1 bag',place:'Fridge',emoji:'🥬',due:'Today',status:'soon'},
+ {id:2,name:'Ripe tomatoes',qty:'4',place:'Fridge',emoji:'🍅',due:'Tomorrow',status:'soon'},
+ {id:3,name:'Avocados',qty:'2',place:'Pantry',emoji:'🥑',due:'In 2 days',status:'soon'},
+ {id:4,name:'Greek yoghurt',qty:'500 g',place:'Fridge',emoji:'🥣',due:'In 5 days'},
+ {id:5,name:'Eggs',qty:'6',place:'Fridge',emoji:'🥚',due:'In 10 days'},
+ {id:6,name:'Chickpeas',qty:'2 cans',place:'Pantry',emoji:'🫘',due:'Long-life'},
+ {id:7,name:'Carrots',qty:'5',place:'Fridge',emoji:'🥕',due:'In 1 week'},
+ {id:8,name:'Potatoes',qty:'1 kg',place:'Pantry',emoji:'🥔',due:'Long-life'},
+ {id:9,name:'Milk',qty:'1 bottle',place:'Fridge',emoji:'🥛',due:'In 3 days'},
+ {id:10,name:'Brown rice',qty:'1 bag',place:'Pantry',emoji:'🍚',due:'Long-life'},
+ {id:11,name:'Frozen peas',qty:'1 bag',place:'Freezer',emoji:'🫛',due:'Long-life'},
+ {id:12,name:'Lemons',qty:'3',place:'Fridge',emoji:'🍋',due:'In 1 week'}
+];
+const seedList=[
+ {id:1,name:'Wholemeal bread',qty:'1 loaf',by:'Morgan',done:false},
+ {id:2,name:'Bananas',qty:'6',by:'Jamie',done:false},
+ {id:3,name:'Oat milk',qty:'1 carton',by:'Sam',done:false},
+ {id:4,name:'Dishwashing liquid',qty:'1',by:'Morgan',done:true}
+];
+const recipes=[
+ {id:'stew',name:'Cosy tomato & chickpea stew',emoji:'🍅',time:'25 min',difficulty:'Easy',serves:4,types:['Easy','Dairy-free','Vegan','Low calorie'],desc:'A warming one-pot dinner with tomatoes, chickpeas and greens.',ingredients:['Ripe tomatoes','Chickpeas','Baby spinach','Onion','Garlic'],steps:['Soften onion and garlic in a little oil.','Add chopped tomatoes and chickpeas with a splash of water.','Simmer for 15 minutes, then stir through spinach.','Season to taste and serve with rice or toast.'],bg:''},
+ {id:'frittata',name:'Fridge-clear-out frittata',emoji:'🍳',time:'20 min',difficulty:'Easy',serves:4,types:['Easy','High protein','Low calorie'],desc:'A flexible egg dinner for odds and ends of vegetables.',ingredients:['Eggs','Baby spinach','Tomatoes','Cheese'],steps:['Heat oven-safe pan and wilt spinach.','Whisk eggs, add chopped tomatoes and any suitable vegetables.','Pour into pan and cook gently until nearly set.','Finish under a grill until cooked through.'],bg:'greenbg'},
+ {id:'slow',name:'Slow cooker lemon chicken',emoji:'🍋',time:'6 hr',difficulty:'Slow cooker',serves:6,types:['Slow cooker','High protein','Dairy-free'],desc:'Set-and-forget chicken with lemon, herbs and vegetables.',ingredients:['Chicken thighs','Lemons','Carrots','Potatoes','Stock'],steps:['Add vegetables and chicken to slow cooker.','Add lemon juice, zest, herbs and stock.','Cook according to your appliance guidance until chicken is thoroughly cooked.','Check the centre is piping hot and serve.'],bg:'pinkbg'},
+ {id:'bowl',name:'Green power protein bowl',emoji:'🥑',time:'15 min',difficulty:'Easy',serves:2,types:['Easy','High protein','Dairy-free'],desc:'A fresh bowl with greens, chickpeas and creamy avocado.',ingredients:['Baby spinach','Avocados','Chickpeas','Brown rice','Lemon'],steps:['Warm cooked rice and chickpeas.','Slice avocado and prepare spinach.','Build bowls and squeeze over lemon.','Add seeds or a protein of choice if you like.'],bg:'greenbg'},
+ {id:'soup',name:'Carrot & lentil soup',emoji:'🥕',time:'35 min',difficulty:'Easy',serves:4,types:['Easy','High protein','Low calorie','Dairy-free','Vegan'],desc:'A budget-friendly, freezer-friendly bowl of comfort.',ingredients:['Carrots','Red lentils','Onion','Stock','Cumin'],steps:['Soften onion with cumin.','Add carrots, lentils and stock.','Simmer until lentils and carrots are soft.','Blend to your preferred texture and season.'],bg:''},
+ {id:'overnight',name:'Berry breakfast yoghurt pots',emoji:'🫐',time:'10 min',difficulty:'Easy',serves:2,types:['Easy','High protein'],desc:'Make-ahead breakfast pots for busy mornings.',ingredients:['Greek yoghurt','Oats','Berries','Chia seeds'],steps:['Layer yoghurt, oats and berries in jars.','Add chia seeds and a splash of milk if needed.','Cover and refrigerate.','Add crunchy toppings just before eating.'],bg:'pinkbg'}
+];
+const tips=[
+ ['🥔','Potatoes','Keep in a cool, dark, dry and well-ventilated place. Keep them away from direct light, which can cause greening.'],
+ ['🥬','Leafy greens','Store dry leaves in the fridge in a container or bag with a paper towel to help manage moisture.'],
+ ['🍅','Tomatoes','For best flavour, keep whole tomatoes at room temperature until ripe. Refrigerate cut tomatoes.'],
+ ['🍞','Bread','Freeze extra slices in portions so you can take out only what you need.'],
+ ['🥑','Avocados','Let firm avocados ripen at room temperature. Refrigerate once ripe to slow further ripening.'],
+ ['🌿','Fresh herbs','Treat some soft-stem herbs like flowers in a small glass of water in the fridge, loosely covered.']
+];
+let food=load('uiu_food',seedFood), groceries=load('uiu_list',seedList), leftovers=load('uiu_left',[]), people=Number(localStorage.getItem('uiu_people')||3);
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
+function save(){localStorage.setItem('uiu_food',JSON.stringify(food));localStorage.setItem('uiu_list',JSON.stringify(groceries));localStorage.setItem('uiu_left',JSON.stringify(leftovers));}
+function $(id){return document.getElementById(id)}
+const titles={home:['Your kitchen, in good shape.','Let’s make something lovely with what you’ve got.'],list:['The family grocery list','One list, everyone in the loop.'],food:['What’s in your kitchen?','A little inventory goes a long way.'],recipes:['Something delicious starts here.','Recipes that make the most of what you have.'],photos:['Give your kitchen a quick scan.','A photo today, less guesswork at dinner.'],tips:['Little tricks, fresher food.','Make ingredients last and leftovers count.'],family:['Good things are better shared.','Your household, cooking and shopping together.']};
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=titles[page][0];$('pageSub').textContent=titles[page][1];if(page==='list')renderList();if(page==='food')renderFood();if(page==='recipes')renderRecipes();if(page==='tips')renderTips();if(page==='home')renderHome();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+
+function foodEmoji(name){let n=name.toLowerCase();if(n.includes('potato'))return '🥔';if(n.includes('tomato'))return '🍅';if(n.includes('spinach')||n.includes('lettuce'))return '🥬';if(n.includes('milk'))return '🥛';if(n.includes('egg'))return '🥚';if(n.includes('carrot'))return '🥕';if(n.includes('avocado'))return '🥑';if(n.includes('banana'))return '🍌';if(n.includes('apple'))return '🍎';if(n.includes('cheese'))return '🧀';return '🥗'}
+function storageAdvice(name,place){let n=name.toLowerCase();if(n.includes('potato'))return 'Cool, dark, dry and well ventilated';if(n.includes('onion'))return 'Cool, dry and well ventilated';if(n.includes('bread'))return 'Freeze spare portions';if(n.includes('leaf')||n.includes('spinach')||n.includes('lettuce'))return 'Keep dry in the fridge';if(n.includes('tomato'))return 'Keep whole tomatoes at room temperature until ripe';if(n.includes('avocado'))return 'Ripen at room temperature; chill when ripe';if(place==='Freezer')return 'Keep sealed in the freezer';if(place==='Fridge')return 'Keep covered and chilled';return 'Keep sealed in a cool, dry cupboard'}
+function dateDiff(date){if(!date)return null;let today=new Date();today.setHours(0,0,0,0);let d=new Date(date+'T00:00:00');return Math.round((d-today)/86400000)}
+function isDueSoon(x){let d=dateDiff(x.dueDate);return d!==null&&d<=2}
+function foodDueLabel(x){if(!x.dueDate)return x.due||'No date set';let d=dateDiff(x.dueDate);if(d<0)return 'Date passed';if(d===0)return 'Today';if(d===1)return 'Tomorrow';if(d<=7)return 'In '+d+' days';return new Date(x.dueDate+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'})}
+function renderReminders(){let dated=food.filter(x=>x.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));$('reminderList').innerHTML=dated.length?dated.map(x=>`<div class="food-row"><div class="food-emoji">${x.emoji||'🥗'}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.place)} · ${esc(foodDueLabel(x))}</small></div><span class="tag ${isDueSoon(x)?'warn':''}">${dateDiff(x.dueDate)<0?'Check this item':'Use soon'}</span></div>`).join(''):'<div class="empty">Add use-by dates to ingredients and they will appear here.</div>'}
+async function enableReminders(){if(!('Notification' in window)){toast('This browser does not support notifications.');return}let permission=Notification.permission;if(permission==='default')permission=await Notification.requestPermission();if(permission!=='granted'){toast('Notifications were not enabled. You can still see reminders in the app.');return}toast('Browser notifications enabled while Use It Up is open.');sendDueNotifications()}
+function sendDueNotifications(){if(!('Notification' in window)||Notification.permission!=='granted')return;let today=new Date().toISOString().slice(0,10);food.filter(x=>x.dueDate&&x.dueDate<=today).forEach(x=>{let key='uiu_notified_'+x.id+'_'+today;if(!localStorage.getItem(key)){new Notification('Use It Up: '+x.name,{body:'This item is due for attention. Check your fridge or pantry.'});localStorage.setItem(key,'1')}})}
+function addPhotoIngredients(){let raw=$('photoIngredients')?.value||'';let names=raw.split(',').map(x=>x.trim()).filter(Boolean);if(!names.length)return toast('Type the ingredients you can see first');names.forEach(n=>food.unshift({id:Date.now()+Math.random(),name:n,qty:'1',place:'Fridge',emoji:foodEmoji(n),dueDate:'',due:'Added from photo notes',note:storageAdvice(n,'Fridge'),status:''}));save();$('photoIngredients').value='';renderFood();renderHome();toast(names.length+' ingredients added. Please check quantities and storage.')}
+
+function renderHome(){let soon=food.filter(x=>x.status==='soon'||isDueSoon(x));$('statFood').textContent=food.length;$('statSoon').textContent=soon.length;$('statList').textContent=groceries.filter(x=>!x.done).length;$('statPeople').textContent=people;$('memberCount').textContent=people;$('listBadge').textContent=groceries.filter(x=>!x.done).length;$('soonList').innerHTML=soon.slice(0,4).map(x=>`<div class="food-row"><div class="food-emoji">${x.emoji||'🥗'}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}</small></div><span class="tag warn">${esc(x.due||'Use soon')}</span></div>`).join('')||'<div class="empty">Nothing urgent. Nice work! 🌿</div>'}
+function renderList(){let q=($('listSearch')?.value||'').toLowerCase(),f=$('listFilter')?.value||'all';let arr=groceries.filter(x=>x.name.toLowerCase().includes(q)&&(f==='all'||(f==='mine'&&x.by==='Jamie')||(f==='open'&&!x.done)||(f==='done'&&x.done)));$('groceryList').innerHTML=arr.length?arr.map(x=>`<div class="list-item"><button class="check ${x.done?'done':''}" onclick="toggleList(${x.id})">${x.done?'✓':''}</button><div class="list-copy"><b class="${x.done?'done-text':''}">${esc(x.name)}</b><small>${esc(x.qty||'Add quantity')}</small></div><span class="added-by">${esc(x.by||'Household')}</span><button class="text-link" onclick="deleteList(${x.id})">×</button></div>`).join(''):'<div class="empty">Your list is clear. Add something when you run low! 🛒</div>';renderHome()}
+function toggleList(id){let x=groceries.find(x=>x.id===id);if(x)x.done=!x.done;save();renderList();toast(x.done?'Marked as collected':'Added back to the list')}
+function deleteList(id){groceries=groceries.filter(x=>x.id!==id);save();renderList()}
+function renderFood(){let q=($('foodSearch')?.value||'').toLowerCase(),p=$('foodPlace')?.value||'all';let arr=food.filter(x=>x.name.toLowerCase().includes(q)&&(p==='all'||x.place===p));$('foodList').innerHTML=arr.map(x=>`<div class="food-row"><div class="food-emoji">${x.emoji||'🥗'}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}${x.note?' · '+esc(x.note):''}</small></div><span class="tag ${isDueSoon(x)?'warn':''}">${esc(foodDueLabel(x))}</span><button class="text-link" onclick="removeFood(${x.id})">×</button></div>`).join('')||'<div class="empty">No matching ingredients yet.</div>'}
+function removeFood(id){food=food.filter(x=>x.id!==id);save();renderFood();renderHome()}
+function renderRecipes(){let q=($('recipeSearch')?.value||'').toLowerCase(),t=$('recipeType')?.value||'all',s=$('recipeServes')?.value||'all';let arr=recipes.filter(r=>(r.name+' '+r.ingredients.join(' ')).toLowerCase().includes(q)&&(t==='all'||r.types.includes(t)||r.difficulty===t)&&(s==='all'||r.serves===Number(s)));$('recipeGrid').innerHTML=arr.map(r=>`<div class="card recipe-card"><div class="recipe-cover ${r.bg}"><span class="tag">${r.difficulty}</span>${r.emoji}</div><div class="recipe-body"><h4>${r.name}</h4><p>${r.desc}</p><div class="recipe-meta"><span>◷ ${r.time}</span><span>♧ Serves ${r.serves}</span></div><button class="btn soft small" onclick="openRecipe('${r.id}')">View recipe →</button></div></div>`).join('')||'<div class="empty">No recipes match those filters. Try another combination.</div>'}
+function openRecipe(id){let r=recipes.find(x=>x.id===id);if(!r)return;let scale=people/r.serves;openCustomModal(r.name,`<div style="font-size:45px;text-align:center;background:#f2f4e9;border-radius:16px;padding:15px">${r.emoji}</div><p class="sub">${r.time} · ${r.difficulty} · Makes about ${people} serves for your household</p><h4>Ingredients</h4><ul>${r.ingredients.map(x=>`<li style="padding:4px 0;font-size:13px">${x}</li>`).join('')}</ul><h4>Let's make it</h4><ol>${r.steps.map(x=>`<li style="padding:5px 0;font-size:13px;line-height:1.5">${x}</li>`).join('')}</ol><div class="notice">Serving quantities are a guide. Adjust portions and ingredient amounts to suit appetites and dietary needs.</div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Close</button><button class="btn primary" onclick="addRecipeMissing('${r.id}')">Add missing ingredients</button></div>`)}
+function addRecipeMissing(id){let r=recipes.find(x=>x.id===id);let have=food.map(x=>x.name.toLowerCase());let missing=r.ingredients.filter(x=>!have.includes(x.toLowerCase()));missing.forEach(n=>groceries.push({id:Date.now()+Math.random(),name:n,qty:'',by:'Jamie',done:false}));save();closeModal();toast(missing.length?missing.length+' ingredients added to your list':'You already have all listed ingredients!');renderHome()}
+function renderTips(){$('tipsGrid').innerHTML=tips.map(t=>`<div class="tip"><div class="tip-icon">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p></div>`).join('');renderReminders();$('leftoverList').innerHTML=leftovers.length?leftovers.map(x=>`<div class="food-row"><div class="food-emoji">🍱</div><div class="food-info"><b>${esc(x.name)}</b><small>Made ${esc(x.date)} · ${esc(x.note)}</small></div><button class="text-link" onclick="deleteLeft(${x.id})">×</button></div>`).join(''):'<div class="empty">No leftovers saved yet. Add them after your next meal.</div>'}
+function deleteLeft(id){leftovers=leftovers.filter(x=>x.id!==id);save();renderTips()}
+function setPeople(v){people=Math.max(1,Math.min(20,Number(v)||1));localStorage.setItem('uiu_people',people);$('familyCount').textContent=people;renderHome();toast('Household size updated')}
+function openModal(which){let forms={
+ foodModal:['Add kitchen item',`<div class="field"><label>Ingredient</label><input id="fName" placeholder="e.g. Capsicum"></div><div class="field-row"><div class="field"><label>Quantity</label><input id="fQty" placeholder="e.g. 2"></div><div class="field"><label>Where is it?</label><select id="fPlace"><option>Fridge</option><option>Pantry</option><option>Freezer</option></select></div></div><div class="field-row"><div class="field"><label>Use by / remind me on</label><input id="fDue" type="date"></div><div class="field"><label>Emoji (optional)</label><input id="fEmoji" placeholder="🥗"></div></div>
+<div class="field"><label>Storage note (optional)</label><input id="fNote" placeholder="e.g. Keep in a cool, dark cupboard"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="addFood()">Save ingredient</button></div>`],
+ listModal:['Add to grocery list',`<div class="field"><label>What do we need?</label><input id="lName" placeholder="e.g. Strawberries"></div><div class="field-row"><div class="field"><label>Quantity</label><input id="lQty" placeholder="e.g. 1 punnet"></div><div class="field"><label>Added by</label><select id="lBy"><option>Jamie</option><option>Morgan</option><option>Sam</option></select></div></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="addList()">Add to list</button></div>`],
+ leftoverModal:['Save leftovers',`<div class="field"><label>What did you make?</label><input id="leftName" placeholder="e.g. Vegetable pasta bake"></div><div class="field"><label>When was it made?</label><input id="leftDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Storage note</label><input id="leftNote" placeholder="e.g. Refrigerated in a sealed container"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="addLeft()">Save leftovers</button></div>`]
+};$('modalTitle').textContent=forms[which][0];$('modalContent').innerHTML=forms[which][1];$('modalBackdrop').classList.add('show')}
+function openCustomModal(title,content){$('modalTitle').textContent=title;$('modalContent').innerHTML=content;$('modalBackdrop').classList.add('show')}
+function closeModal(){$('modalBackdrop').classList.remove('show')}
+function addFood(){
+ let n=$('fName').value.trim(); if(!n)return toast('Add an ingredient name first');
+ let date=$('fDue').value||'';
+ food.unshift({id:Date.now(),name:n,qty:$('fQty').value||'1',place:$('fPlace').value,dueDate:date,due:date||'No date set',note:$('fNote').value||storageAdvice(n,$('fPlace').value),emoji:$('fEmoji').value||foodEmoji(n),status:date?'soon':''});
+ save();closeModal();renderFood();renderHome();toast('Added to your kitchen');
+}
+function addList(){let n=$('lName').value.trim();if(!n)return toast('What should we add?');groceries.push({id:Date.now(),name:n,qty:$('lQty').value,by:$('lBy').value,done:false});save();closeModal();renderList();toast('Added to the family list')}
+function addLeft(){let n=$('leftName').value.trim();if(!n)return toast('Give your leftovers a name');leftovers.unshift({id:Date.now(),name:n,date:$('leftDate').value,note:$('leftNote').value||'Storage details not added'});save();closeModal();renderTips();toast('Leftovers saved')}
+function previewPhotos(e){let files=[...e.target.files];$('photoPreview').innerHTML='';files.forEach(f=>{let url=URL.createObjectURL(f),img=document.createElement('img');img.src=url;img.alt='Kitchen photo preview';$('photoPreview').appendChild(img)});if(files.length)toast('Photo preview ready. Add the ingredients you can identify below.')}
+function toast(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('dateLine').textContent=new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase()+' · A LITTLE LESS WASTE, EVERY DAY';
+$('peopleInput').value=people;$('familyCount').textContent=people;renderHome();renderList();renderFood();renderRecipes();renderTips();if('Notification' in window&&Notification.permission==='granted')sendDueNotifications();
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+</script>
+</body>
+</html>
