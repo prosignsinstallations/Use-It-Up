@@ -16,7 +16,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 nav{display:grid;gap:6px}.nav-btn{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;padding:12px 13px;border-radius:14px;color:#657168;font-weight:650;font-size:14px}.nav-btn span{font-size:18px;width:22px;text-align:center}.nav-btn.active{background:var(--mint);color:var(--green)}.nav-btn:hover{background:#f0f1e9}
 .side-bottom{margin-top:18px;flex:none}.household{background:var(--peach);border-radius:18px;padding:15px;width:100%;text-align:left;color:inherit;display:block;border:0;cursor:pointer}.household:hover{filter:brightness(.985);transform:translateY(-1px)}.household b{font-size:13px}.household p{font-size:12px;color:#786b5c;margin:5px 0 12px;line-height:1.5;white-space:normal;overflow:visible}.mini-avatars{display:flex;align-items:center}.avatar{width:27px;height:27px;border:2px solid var(--peach);border-radius:50%;display:grid;place-items:center;background:#d7e6c9;font-size:12px;margin-right:-5px}.avatar:nth-child(2){background:#f4d1c4}.avatar:nth-child(3){background:#d9d7f0}
 main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:14px}.eyebrow{color:var(--green);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:1.4px}.page-title{font-size:clamp(27px,3vw,36px);letter-spacing:-1.5px;margin:5px 0 4px}.sub{color:var(--muted);font-size:14px}.top-actions{display:flex;align-items:center;gap:10px}.pill{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:12px;color:#657168}.profile{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lime);font-weight:800;cursor:pointer;border:0;overflow:hidden}.profile img{width:100%;height:100%;object-fit:cover}.recipe-match{font-size:11px;color:#397052;background:#edf5e9;padding:7px 9px;border-radius:10px;margin-top:8px}.serving-control{display:flex;align-items:center;gap:12px;margin:12px 0}.serving-control button{border:1px solid var(--line);background:white;border-radius:10px;width:34px;height:34px;font-size:18px}.profile-form{display:grid;gap:12px}.recipe-photo{height:150px;width:100%;object-fit:cover;display:block}.category-pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.category-pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;color:var(--green);font-weight:700}.category-pills button.active{background:#e3efe4}
-.page{display:none}.page.active{display:block}.grid{display:grid;gap:18px}.hero{background:var(--green);color:white;border-radius:28px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative;min-height:190px}.hero:after{content:"🥑";font-size:130px;position:absolute;right:9%;bottom:-24px;opacity:.16;transform:rotate(-18deg)}.hero-content{position:relative;z-index:1;max-width:570px}.hero h2{font-size:27px;letter-spacing:-1px;margin:8px 0}.hero p{color:#d8e7db;font-size:14px;line-height:1.6;margin:0 0 18px}.hero .eyebrow{color:#cde3b8}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:18px}.hero{background:var(--green);color:white;border-radius:28px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative;min-height:190px}.hero:after{content:"";position:absolute;right:0;top:0;bottom:0;width:49%;background:linear-gradient(90deg,var(--green) 0%,rgba(53,107,80,.13) 38%,rgba(53,107,80,0) 70%),url('./assets/use-it-up-kitchen-hero.webp') right center/cover no-repeat;opacity:.98;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:570px}.hero h2{font-size:27px;letter-spacing:-1px;margin:8px 0}.hero p{color:#d8e7db;font-size:14px;line-height:1.6;margin:0 0 18px}.hero .eyebrow{color:#cde3b8}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}
 .btn{padding:11px 16px;border-radius:12px;font-weight:750;font-size:13px;display:inline-flex;align-items:center;gap:7px;justify-content:center;transition:.15s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--lime);color:#29452f}.white{background:white;color:var(--green)}.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.soft{background:var(--mint);color:var(--green)}.small{padding:8px 11px;font-size:12px}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{font-size:20px}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin:9px 0 2px}.stat small{color:var(--muted);font-size:11px}
 .two{grid-template-columns:1.25fr .85fr}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}.section-head h3{margin:0;font-size:17px;letter-spacing:-.4px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.text-link{background:none;color:var(--green);font-weight:800;font-size:12px}
@@ -67,19 +67,9 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
 @media(max-width:1000px){.app{grid-template-columns:210px 1fr}.recipe-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.app{display:block}.sidebar{display:none}main{padding:20px 15px 90px}.topbar{margin-bottom:20px}.top-actions .pill{display:none}.hero{padding:23px;min-height:210px}.hero:after{right:0;font-size:100px}.two{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr 1fr}.recipe-grid{grid-template-columns:1fr 1fr}.tips-grid{grid-template-columns:1fr 1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{background:none;color:#78847b;font-size:10px;display:grid;gap:3px;justify-items:center;padding:4px}.mobile-nav span{font-size:19px}.mobile-nav .active{color:var(--green);font-weight:800}.household-panel{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.recipe-grid{grid-template-columns:1fr 1fr}.recipe-cover{height:100px}.recipe-cover{font-size:43px}.recipe-body{padding:11px}.recipe-body h4{font-size:13px}.recipe-meta{font-size:9px}.tips-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
+@media(max-width:720px){.hero:after{width:48%;right:0;opacity:.30;background-position:right center}.hero-content{max-width:80%}.hero h2{max-width:13em}.brand-mark{object-fit:contain}}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-function openMapSearch(query, location){
- const loc=(location||'').trim();
- if(!loc){toast('Enter a suburb or postcode first.');return;}
- const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query+' near '+loc);
- window.open(url,'_blank','noopener');
-}
-function searchNearbyShops(){const loc=$('shopLocationInput')?.value||'';const type=$('shopTypeSelect')?.value||'supermarkets';openMapSearch(type,loc)}
-function searchDonationPlaces(){const loc=$('communityLocationInput')?.value||'';openMapSearch('community food pantry OR food donation point OR community fridge',loc)}
-function searchFoodSupport(){const loc=$('communityLocationInput')?.value||'';openMapSearch('food relief service OR emergency food assistance OR community food support',loc)}
-
-</script>
+<link rel="manifest" href="manifest.webmanifest"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 .auth-gate{position:fixed;inset:0;background:rgba(31,48,38,.58);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}.auth-card{width:min(440px,100%);background:#fffefa;border-radius:26px;padding:28px;box-shadow:0 25px 90px #15271d55}.auth-card .brand{padding:0;margin-bottom:22px}.auth-card h2{font-size:25px;letter-spacing:-1px;margin:6px 0}.auth-card p{font-size:13px;color:#748078;line-height:1.55}.auth-tabs{display:flex;background:#f1f2ea;padding:4px;border-radius:12px;margin:18px 0}.auth-tabs button{flex:1;padding:9px;border-radius:9px;background:transparent;color:#66736a;font-weight:700}.auth-tabs button.active{background:white;color:#356b50;box-shadow:0 2px 8px #243b2c12}.auth-error{font-size:12px;color:#a34d3f;background:#fff0ed;padding:10px 12px;border-radius:10px;display:none;margin-top:10px}.auth-status{font-size:12px;color:#356b50;background:#e3efe5;padding:10px 12px;border-radius:10px;display:none;margin-top:10px}
 
@@ -275,11 +265,21 @@ input,select,textarea{border-radius:12px}
 .reward-note{font-size:10px;margin-top:12px}.reward-history-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.reward-history-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.reward-history-row strong{color:#47764b;white-space:nowrap}
 @media(max-width:720px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.brand-mark{width:46px;height:46px;flex-basis:46px}.hero{min-height:0;padding:22px 19px}.hero:after{right:-100px;opacity:.12}.home-rewards-strip{align-items:stretch;flex-direction:column}.home-rewards-strip .btn{width:100%}.reward-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.reward-stats .card{padding:10px 8px;grid-template-columns:1fr;text-align:center}.reward-stats .card span{grid-row:auto}.reward-stats .card b{font-size:14px}.reward-stats .card small{font-size:9px}.rewards-hero{padding:20px}.reward-total strong{font-size:36px}}
 @media(max-width:380px){.reward-stats{grid-template-columns:1fr}.reward-stats .card{grid-template-columns:32px 1fr;text-align:left}.reward-stats .card span{grid-row:span 2}}
-</style></head>
+</style>
+<style>
+/* Quiet, more editorial finish: fewer gradients, less floating-card gloss. */
+:root{--radius:14px;--shadow:0 1px 3px rgba(32,45,36,.045)}
+.card,.stat{box-shadow:0 1px 2px rgba(32,45,36,.035);border-radius:14px}
+.hero{border-radius:18px}.nav-btn{border-radius:9px}.btn{transition:background-color .12s ease}.btn:hover{transform:none;filter:brightness(.98)}
+.avatar-choice{background:#f2f3ed!important;box-shadow:none;border-radius:12px}.avatar-choice.selected{background:#e5eee2!important;box-shadow:inset 0 0 0 1px var(--green)}
+.food-row .list-action,.food-edit{white-space:nowrap}.food-row{min-width:0}.sidebar{scrollbar-width:thin}.household{flex-shrink:0}
+@media(max-width:720px){.sidebar{display:none}main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}.food-row{flex-wrap:wrap}.food-info{min-width:0}.topbar{gap:8px}.top-actions{flex-shrink:0}}
+</style>
+</head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><img class="brand-mark" src="./assets/use-it-up-mark-v11.svg" alt="Use It Up logo mark"><div><strong>use it up</strong><small>LESS WASTE. MORE YUM.</small></div></div>
+ <div class="brand"><img class="brand-mark" src="./assets/use-it-up-mark-v12.png" alt="Use It Up logo mark"><div><strong>use it up</strong><small>LESS WASTE. MORE YUM.</small></div></div>
  <div class="nav-label">YOUR KITCHEN</div>
  <nav id="sideNav">
   <button class="nav-btn" data-page="photos"><span>📷</span> Scan my kitchen</button>
@@ -287,6 +287,7 @@ input,select,textarea{border-radius:12px}
   <button class="nav-btn" data-page="list"><span>☑</span> Grocery list <span id="listBadge" style="margin-left:auto;font-size:10px;background:#d9ed9d;color:#36543b;border-radius:20px;padding:3px 7px">3</span></button>
   <button class="nav-btn" data-page="food"><span>🥬</span> Fridge & pantry</button>
   <button class="nav-btn" data-page="recipes"><span>🍲</span> Recipes</button>
+  <button class="nav-btn" data-page="mealplanner"><span>▦</span> Meal planner & budget</button>
   <button class="nav-btn" data-page="tips"><span>🌿</span> Storage & leftovers</button>
   <button class="nav-btn" data-page="explore"><span>🛍️</span> Specials & local help</button>
   <button class="nav-btn" data-page="help"><span>ⓘ</span> How to use the app</button>
@@ -348,14 +349,15 @@ input,select,textarea{border-radius:12px}
   <div class="grid two">
    <div class="card"><div class="section-head"><div><h3>Fridge & pantry</h3><p>Know what you've got before you shop.</p></div><button class="btn primary small" onclick="openModal('foodModal')">＋ Add food</button></div>
     <div class="toolbar"><input class="search" id="foodSearch" placeholder="Search ingredients…" oninput="renderFood()"><select class="filter" id="foodPlace" onchange="renderFood()"><option value="all">All storage</option><option>Fridge</option><option>Pantry</option><option>Freezer</option></select></div><div id="foodList"></div>
+    <div class="barcode-panel"><div class="eyebrow">BARCODE LOOKUP</div><h3>Scan a packaged product</h3><p class="sub">Look up product details using Open Food Facts. Product coverage varies by barcode and country.</p><div class="field-row"><input id="barcodeInput" inputmode="numeric" autocomplete="off" placeholder="Enter barcode number" aria-label="Product barcode"><button class="btn soft small" onclick="lookupBarcode()">Look up</button></div><div class="field-row" style="margin-top:8px"><button class="btn outline small" onclick="startBarcodeCamera()">Use camera</button><button class="btn outline small" onclick="stopBarcodeCamera()">Stop camera</button></div><video id="barcodeVideo" playsinline muted style="display:none;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px;background:#17251b"></video><div id="barcodeStatus" class="sub" aria-live="polite"></div><div id="barcodeResult"></div></div>
    </div>
-   <div class="card"><div class="section-head"><div><h3>Quick kitchen scan</h3><p>Take a look inside your fridge or pantry.</p></div></div><div class="photo-zone"><div class="big">📸</div><h3>What's hiding in there?</h3><p>Take or upload a photo of your fridge or pantry. Ingredient recognition is planned for the connected AI version.</p><button class="btn soft" onclick="go('photos')">Open photo scanner</button></div><div class="notice">Tip: A quick inventory now can save an unnecessary trip to the shops later.</div></div>
+   <div class="card"><div class="section-head"><div><h3>Quick kitchen scan</h3><p>Take a look inside your fridge or pantry.</p></div></div><div class="photo-zone"><div class="big">📸</div><h3>What's hiding in there?</h3><p>Take or upload a photo of your fridge or pantry. AI recognition suggests ingredients from your photo. You confirm every suggestion before anything is saved.</p><button class="btn soft" onclick="go('photos')">Open photo scanner</button></div><div class="notice">Tip: A quick inventory now can save an unnecessary trip to the shops later.</div></div>
   </div>
  </section>
 
  <section class="page" id="page-recipes">
   <div class="card"><div class="section-head"><div><h3>Find your next favourite</h3><p>Recipes that fit your ingredients, time and way of eating.</p></div><span class="tag">Made for your household</span></div>
-   <div class="card ingredient-finder"><div class="section-head"><div><h3>What ingredients have you got left?</h3><p>Type a few ingredients and find recipes you can make, including small-ingredient meals.</p></div></div><textarea id="manualIngredients" rows="3" placeholder="e.g. eggs, capsicum, plain flour, cottage cheese" oninput="renderRecipes()"></textarea><div class="finder-actions"><span class="sub">Separate ingredients with commas or put each on a new line.</span><div class="finder-buttons"><button class="btn primary" type="button" onclick="findRecipesFromIngredients()">Find recipes</button><button class="text-link" type="button" onclick="clearManualIngredients()">Clear</button></div></div><label class="inventory-toggle"><input type="checkbox" id="includePantryStaples" checked onchange="renderRecipes()"> Include basic pantry staples (oil, salt, pepper)</label><div class="ai-recipe-panel"><div><b>Create something from what you have</b><small>Get fresh recipe ideas from your ingredients, even when they are an unusual combination.</small></div><button class="btn soft" type="button" onclick="createAIRecipes()">Create 5+ recipe ideas</button><p id="aiRecipeStatus" class="sub" aria-live="polite"></p></div></div>
+   <div class="card ingredient-finder"><div class="section-head"><div><h3>What ingredients have you got left?</h3><p>Type a few ingredients and find recipes you can make, including small-ingredient meals.</p></div></div><textarea id="manualIngredients" rows="3" placeholder="e.g. eggs, capsicum, plain flour, cottage cheese" oninput="renderRecipes()"></textarea><div class="finder-actions"><span class="sub">Separate ingredients with commas or put each on a new line.</span><div class="finder-buttons"><button class="btn primary" type="button" onclick="findRecipesFromIngredients()">Find recipes</button><button class="text-link" type="button" onclick="clearManualIngredients()">Clear</button></div></div><label class="inventory-toggle"><input type="checkbox" id="includePantryStaples" checked onchange="renderRecipes()"> Include basic pantry staples (oil, salt, pepper)</label><div class="ai-recipe-panel"><div><b>Create something from what you have</b><small>Get fresh recipe ideas from your ingredients, even when they are an unusual combination.</small></div><button class="btn soft" type="button" onclick="createAIRecipes()">Create 3 recipe ideas</button><p id="aiRecipeStatus" class="sub" aria-live="polite"></p></div></div>
    <div class="toolbar"><input class="search" id="recipeSearch" placeholder="Search recipe names or ingredients…" oninput="renderRecipes()"><select class="filter" id="recipeType" onchange="renderRecipes()"><option value="all">All recipes</option><option value="Easy">Easy recipes</option><option value="Slow cooker">Slow cooker</option><option value="High protein">High protein</option><option value="Low calorie">Lower calorie</option><option value="Dairy-free">Dairy-free</option><option value="Vegan">Vegan</option><option value="Vegetarian">Vegetarian</option><option value="Gluten-free">Gluten-free</option><option value="Limited ingredients">Limited ingredients</option><option value="Baby">Baby food</option><option value="Dog">Dog treats</option><option value="Cat">Cat treats</option></select><select class="filter" id="recipeServes" onchange="renderRecipes()"><option value="all">Any servings</option><option value="1">1 serving</option><option value="2">2 servings</option><option value="3">3 servings</option><option value="4">4 servings</option><option value="5">5 servings</option><option value="6">6 servings</option><option value="7">7 servings</option><option value="8">8 servings</option></select></div>
    <div id="recipeResultsSummary" class="sub" aria-live="polite"></div><div class="grid recipe-grid" id="recipeGrid"></div>
   </div>
@@ -395,10 +397,10 @@ input,select,textarea{border-radius:12px}
     <div class="help-step"><div class="help-num">5</div><div><b>Keep food from being forgotten</b><p class="sub">Add use-by dates and save leftovers so they stay on your radar.</p></div></div>
    </div>
    <div class="card"><div class="section-head"><div><h3>Using it with your household</h3><p>One kitchen, shared jobs</p></div></div>
-    <div class="help-step"><div class="help-num">♡</div><div><b>Set up your household</b><p class="sub">Open Our family to set the household size and manage members. Invitations require the invitation service to be configured.</p></div></div>
+    <div class="help-step"><div class="help-num">♡</div><div><b>Set up your household</b><p class="sub">Open Our family to set the household size and manage members. Household owners can invite up to five other members by email.</p></div></div>
     <div class="help-step"><div class="help-num">✓</div><div><b>Tick off shopping</b><p class="sub">When an item is in the trolley, tick its box. Use Edit to change its name, quantity or photo.</p></div></div>
     <div class="help-step"><div class="help-num">↻</div><div><b>Keep information current</b><p class="sub">Update quantities when you use something. The recipe suggestions are only as accurate as your inventory.</p></div></div>
-    <div class="notice">Some features are still being connected. In particular, automatic ingredient recognition from photos and background notifications are not yet active. Check ingredients, allergens, dates and food safety yourself.</div>
+    <div class="notice">AI photo suggestions are estimates. Confirm every ingredient, quantity and condition before saving. Check allergens, dates and food safety yourself. Browser reminders work while the app is open; push reminders are not guaranteed.</div>
    </div>
    <div class="card"><div class="section-head"><div><h3>What each section does</h3><p>A quick map of the kitchen</p></div></div>
     <div class="food-row"><div class="food-emoji">⌂</div><div class="food-info"><b>Kitchen home</b><small>Your overview, reminders and shortcuts</small></div></div>
@@ -414,17 +416,17 @@ input,select,textarea{border-radius:12px}
   </div>
  </section>
  <section class="page" id="page-family">
-  <div class="card"><div class="household-panel"><div><div class="eyebrow">YOUR SHARED KITCHEN</div><h3 style="margin:6px 0" id="householdNameHeading">Your household</h3><p class="sub">A household of <b id="familyCount">3</b>. Adjust this to help recipes suggest the right serving sizes.</p></div><div style="font-size:46px">🏡</div></div>
-   <div class="field" style="max-width:420px"><label for="householdNameInput">Household name</label><div class="field-row"><input id="householdNameInput" maxlength="60" placeholder="e.g. The Smith Family"><button class="btn soft small" type="button" onclick="saveHouseholdName()">Save name</button></div><small class="sub">Choose a surname, nickname or any name your household likes.</small></div><div class="field" style="max-width:260px"><label>How many people live in your household?</label><input type="number" id="peopleInput" min="1" max="20" value="3" onchange="setPeople(this.value)"></div>
+  <div class="card"><div class="household-panel"><div><div class="eyebrow">YOUR SHARED KITCHEN</div><h3 style="margin:6px 0" id="householdNameHeading">Your household</h3><p class="sub">A shared kitchen for up to six members. Household member count sets your default recipe servings.</p></div><div style="font-size:46px">🏡</div></div>
+   <div class="field" style="max-width:420px"><label for="householdNameInput">Household name</label><div class="field-row"><input id="householdNameInput" maxlength="60" placeholder="e.g. The Smith Family"><button class="btn soft small" type="button" onclick="saveHouseholdName()">Save name</button></div><small class="sub">Choose a surname, nickname or any name your household likes.</small></div><div class="field" style="max-width:260px"><label>Household members (maximum six, including the owner)</label><input type="number" id="peopleInput" min="1" max="6" value="1" onchange="setPeople(this.value)"></div>
    <div class="section-head" style="margin-top:24px"><div><h3>Your kitchen crew</h3><p>Invite people to share this household</p></div><button class="btn soft small" onclick="openInvite()">＋ Invite family</button></div>
    <div id="householdMembers"><div class="member"><div class="avatar">You</div><div><b id="familyProfileName">Your account</b><small>Household owner</small></div><span class="tag" style="margin-left:auto">Owner</span></div></div>
-   <div class="notice">Invitations are sent by email. The invited person must accept the invitation and sign in to join your shared kitchen.</div><button class="btn outline" style="margin-top:14px" onclick="signOut()">Sign out</button>
+   <div class="notice">One household subscription covers up to six members total, including the owner. Invited members must use the email address the invitation was sent to.</div><button class="btn outline" style="margin-top:14px" onclick="signOut()">Sign out</button>
   </div>
  </section>
 
   <section class="page" id="page-plus">
    <div class="plus-intro card">
-    <div class="plus-brand"><img src="./assets/use-it-up-logo-v11.svg" alt="Use It Up, less waste more yum"></div>
+    <div class="plus-brand"><img src="./assets/use-it-up-logo-v12.png" alt="Use It Up, less waste more yum"></div>
     <div class="eyebrow">MORE FROM THE FOOD YOU ALREADY BUY</div>
     <h2>Make your kitchen work smarter.</h2>
     <p class="sub">Use It Up Plus brings your household's food, recipes and plans together, with more help from AI when you need it.</p>
@@ -446,7 +448,7 @@ input,select,textarea{border-radius:12px}
       <li>No automatic charge when the trial ends</li>
       <li>If you don't subscribe, your household moves to Free and keeps its data</li>
      </ul>
-     <p class="sub" style="font-size:11px">The household owner manages the subscription and invitations. Members share the kitchen, pantry and shopping lists.</p>
+     <p class="sub" style="font-size:11px">The household owner manages the subscription and invitations. One subscription covers the owner and up to five additional members.</p>
     </div>
     <div class="card">
      <h3 style="margin-top:0">What Plus is designed to include</h3>
@@ -459,6 +461,15 @@ input,select,textarea{border-radius:12px}
     </div>
    </div>
   </section>
+
+
+ <section class="page" id="page-mealplanner">
+  <div class="grid two mealplanner-top">
+   <div class="card"><div class="eyebrow">YOUR WEEK, LESS GUESSWORK</div><h2>Meal planner</h2><p class="sub">Plan breakfast, lunch and dinner around ingredients already in your kitchen. Add a recipe or a simple meal idea.</p><div class="field"><label for="weeklyBudgetInput">Weekly grocery budget (AUD)</label><div class="field-row"><input id="weeklyBudgetInput" type="number" min="0" step="1" placeholder="e.g. 180"><button class="btn primary small" onclick="saveWeeklyBudget()">Save budget</button></div></div><div class="budget-summary"><div><small>Planned meal estimate</small><b id="plannedCostValue">$0.00</b></div><div><small>Budget remaining</small><b id="budgetRemainingValue">$0.00</b></div></div><p class="sub" style="font-size:11px">Meal costs are your estimates, not live supermarket prices. The budget is a planning guide, not a bank or accounting balance.</p></div>
+   <div class="card"><div class="eyebrow">DINNER TONIGHT</div><h3>Use what's already here</h3><p class="sub">AI suggests up to three dinner ideas, prioritising items you mark as Use soon.</p><div id="dinnerIdeasPlanner" class="dinner-ideas"><p class="sub">Your dinner ideas appear here.</p></div><button class="btn soft" onclick="makeDinnerIdeas('dinnerIdeasPlanner')">Refresh dinner ideas</button></div>
+  </div>
+  <div class="card"><div class="section-head"><div><h3>This week's meals</h3><p id="mealWeekLabel">Your current week</p></div><button class="btn primary small" onclick="openMealPlanEntry()">＋ Add a meal</button></div><div id="mealPlanList" class="meal-plan-list"><div class="empty">Loading your shared weekly plan…</div></div></div>
+ </section>
 
  <section class="page" id="page-explore">
   <div class="card" style="margin-bottom:16px">
@@ -499,7 +510,7 @@ input,select,textarea{border-radius:12px}
   <div class="grid three reward-stats"><div class="card"><span>🔥</span><b id="rewardStreak">0 days</b><small>Saving streak</small></div><div class="card"><span>🏅</span><b id="rewardBadges">0</b><small>Achievements earned</small></div><div class="card"><span>🌱</span><b id="rewardActions">0</b><small>Food-saving actions</small></div></div>
   <div class="grid two">
    <div class="card"><div class="section-head"><div><h3>Household challenges</h3><p>Little goals that make a real difference.</p></div></div>
-    <div class="reward-challenge"><span>🥕</span><div><b>Use it before you lose it</b><small>Log 3 ingredients used before they go to waste.</small><div class="challenge-track"><i id="challengeUseProgress"></i></div><small id="challengeUseLabel">0 of 3 completed</small></div></div>
+    <div class="reward-challenge"><span>🌱</span><div><b>Use it before you lose it</b><small>Log 3 ingredients used before they go to waste.</small><div class="challenge-track"><i id="challengeUseProgress"></i></div><small id="challengeUseLabel">0 of 3 completed</small></div></div>
     <div class="reward-challenge"><span>🍲</span><div><b>Cook from your kitchen</b><small>Make 2 meals using ingredients already at home.</small><div class="challenge-track"><i id="challengeCookProgress"></i></div><small id="challengeCookLabel">0 of 2 completed</small></div></div>
     <div class="reward-challenge"><span>💚</span><div><b>Share a little goodness</b><small>Record one suitable food donation.</small><div class="challenge-track"><i id="challengeDonateProgress"></i></div><small id="challengeDonateLabel">0 of 1 completed</small></div></div>
    </div>
@@ -511,13 +522,13 @@ input,select,textarea{border-radius:12px}
 </main>
 </div>
 <div class="mobile-nav" id="mobileNav">
- <button data-page="photos"><span>Scan</span>Scan</button><button data-page="list"><span>List</span>List</button><button data-page="food"><span>Food</span>Food</button><button data-page="recipes"><span>Recipes</span>Recipes</button><button data-page="home"><span>Home</span>Home</button><button data-page="explore"><span>More</span>More</button>
+ <button data-page="photos"><span>Scan</span>Scan</button><button data-page="list"><span>List</span>List</button><button data-page="food"><span>Food</span>Food</button><button data-page="recipes"><span>Recipes</span>Recipes</button><button data-page="mealplanner"><span>Plan</span>Plan</button><button data-page="home"><span>Home</span>Home</button><button data-page="explore"><span>More</span>More</button>
 </div>
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Add item</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalContent"></div></div></div>
 
 <div class="auth-gate" id="authGate">
  <div class="auth-card">
-  <div class="brand"><div class="logo">🥕</div><div><strong>use it up</strong><small>YOUR KITCHEN, TOGETHER</small></div></div>
+  <div class="brand auth-brand"><img class="brand-mark" src="./assets/use-it-up-mark-v12.png" alt="Use It Up home and pantry logo"><div><strong>use it up</strong><small>YOUR KITCHEN, TOGETHER</small></div></div>
   <div class="eyebrow">WELCOME TO YOUR KITCHEN</div>
   <h2 id="authHeading">Your kitchen, wherever you are.</h2>
   <p id="authIntro">Create an account or sign in to access your household's shared food inventory and grocery list.</p>
@@ -528,7 +539,7 @@ input,select,textarea{border-radius:12px}
   <button type="button" class="text-link" style="display:block;margin:8px 0 4px auto" onclick="forgotPassword()">Forgot password?</button>
   <button class="btn primary" id="authSubmit" style="width:100%;margin-top:6px" onclick="submitAuth()">Sign in to Use It Up</button>
   <div class="auth-error" id="authError"></div><div class="auth-status" id="authStatus"></div>
-  <p style="font-size:10px;margin-top:16px">Your household data is stored in your private Supabase project. Family sharing invitations will be added in the next step.</p>
+  <p style="font-size:10px;margin-top:16px">Your household data is stored in your private Supabase project. Invite your household from the Our family section. Your household owner manages shared access.</p>
  </div>
 </div>
 
@@ -574,10 +585,14 @@ async function submitAuth(){
 async function activateSession(session){
  if(!session)return;
  currentUser=session.user;
+ const pendingInvite=new URLSearchParams(location.search).get('invite');
+ if(pendingInvite){const {error:inviteError}=await supabaseClient.rpc('accept_useitup_invite',{p_token:pendingInvite});if(inviteError)throw new Error('Household invitation could not be accepted: '+inviteError.message);history.replaceState({},'',location.pathname);toast('You have joined the shared household.');}
  await ensureHousehold();
  await loadCloudData();
  await loadLastKitchenScan();
  await loadKitchenScanLibrary();
+ await loadHouseholdMembers();
+ setupHouseholdRealtime();
  $('authGate').style.display='none';
  let nm=currentUser.user_metadata?.display_name||currentUser.email||'U';$('profileButton').innerHTML=currentUser.user_metadata?.avatar_url?`<img src="${esc(currentUser.user_metadata.avatar_url)}" alt="Profile photo">`:esc(nm.slice(0,1).toUpperCase());$('familyProfileName').textContent=nm; $('sidebarHouseholdName').textContent=householdName; $('householdNameHeading').textContent=householdName; $('householdNameInput').value=householdName; renderSidebarAvatar();
  cloudReady=true;
@@ -598,25 +613,22 @@ async function forgotPassword(){
  }catch(e){authMessage('authError',e.message||'Could not send the password reset email.')}
 }
 async function loadMembership(){
- if(!currentUser)return;
+ if(!currentUser||!householdId)return;
  const statusEl=$('membershipStatus'),detailEl=$('membershipDetail'),actionEl=$('membershipAction');
  if(!statusEl)return;
- statusEl.textContent='Loading membership…';
+ statusEl.textContent='Loading household membership…';
  try{
-  const {data,error}=await supabaseClient.from('uiu_memberships').select('*').eq('user_id',currentUser.id).maybeSingle();
-  if(error)throw error;
-  membershipRecord=data;
-  if(!data){statusEl.textContent='Free plan';detailEl.textContent='Your account is ready. Your 14-day Plus trial will appear once the membership setup is installed.';actionEl.innerHTML='<span class="sub">Membership setup is not complete yet.</span>';return}
-  const now=Date.now(),end=data.trial_ends_at?new Date(data.trial_ends_at).getTime():0;
-  const days=Math.max(0,Math.ceil((end-now)/86400000));
-  if(data.status==='active'){
-   statusEl.textContent='Use It Up Plus';detailEl.textContent='Your Plus membership is active.';actionEl.innerHTML='<button class="btn soft" type="button" onclick="managePlusBilling()">Manage subscription</button>';
-  }else if(data.status==='trialing'&&days>0){
-   statusEl.textContent='Your free Plus trial';detailEl.textContent=days+' day'+(days===1?'':'s')+' remaining. No payment card required.';actionEl.innerHTML='<span class="sub">You can choose Plus after your free trial ends. You will not be charged automatically.</span>';
-  }else{
-   statusEl.textContent='Free plan';detailEl.textContent='Your free trial has ended. Your kitchen data remains available. Subscribe whenever you are ready.';actionEl.innerHTML='<button class="btn primary" type="button" onclick="startPlusCheckout()">Upgrade to Plus · $5.99/month</button>';
-  }
- }catch(e){statusEl.textContent='Membership setup pending';detailEl.textContent='The membership database setup has not been completed yet.';actionEl.innerHTML='<span class="sub">Your normal kitchen features are unaffected.</span>';console.warn('Membership load:',e)}
+  const {data,error}=await supabaseClient.from('uiu_memberships').select('*').eq('household_id',householdId).maybeSingle();
+  if(error)throw error;membershipRecord=data;
+  if(!data){statusEl.textContent='Free plan';detailEl.textContent='Your household membership record has not been created. Run the Version 12 migration.';actionEl.innerHTML='<span class="sub">Membership setup is required.</span>';return}
+  const now=Date.now(),trialEnd=data.trial_ends_at?new Date(data.trial_ends_at).getTime():0,paidEnd=data.paid_through?new Date(data.paid_through).getTime():0;
+  const days=Math.max(0,Math.ceil((trialEnd-now)/86400000));
+  const paid=(data.status==='active'||data.status==='cancelled')&&paidEnd>now;
+  const trial=data.status==='trialing'&&days>0;
+  if(paid){statusEl.textContent='Use It Up Plus';detailEl.textContent=data.cancel_at_period_end?'Your subscription is set not to renew. Plus access remains until '+new Date(paidEnd).toLocaleDateString('en-AU')+'.':'Your household Plus subscription is active until '+new Date(paidEnd).toLocaleDateString('en-AU')+'.';actionEl.innerHTML=householdRole==='owner'?'<button class="btn outline" type="button" onclick="managePlusBilling()">Cancel renewal</button>':'<span class="sub">Managed by your household owner.</span>';}
+  else if(trial){statusEl.textContent='Your 14-day Plus trial';detailEl.textContent=days+' day'+(days===1?'':'s')+' remaining. No payment is taken automatically when the trial ends.';actionEl.innerHTML='<span class="sub">No automatic charge. The household owner can actively subscribe after the trial.</span>';}
+  else{statusEl.textContent='Free household plan';detailEl.textContent='Your trial has ended. Your household data stays available. Upgrade is an active choice, not an automatic charge.';actionEl.innerHTML=householdRole==='owner'?'<button class="btn primary" type="button" onclick="startPlusCheckout()">Subscribe · $5.99 AUD/month</button>':'<span class="sub">Only the household owner can subscribe.</span>';}
+ }catch(e){statusEl.textContent='Membership setup pending';detailEl.textContent='Could not load your household membership: '+e.message;actionEl.innerHTML='<span class="sub">Run the Version 12 database migration and deploy the billing functions.</span>';console.warn('Membership load:',e)}
 }
 async function startPlusCheckout(){
  try{
@@ -627,22 +639,18 @@ async function startPlusCheckout(){
  }catch(e){toast(e?.message||'PayPal checkout is not connected yet. Please check the PayPal setup.');console.error(e)}
 }
 async function managePlusBilling(){
- try{
-  toast('Subscription management will be available after the PayPal webhook and cancellation flow are configured.');return;
-  const {data,error}=await supabaseClient.functions.invoke('create-plus-portal',{body:{}});
-  if(error)throw error;if(!data?.url)throw new Error('Billing portal link was not returned.');
-  location.href=data.url;
- }catch(e){toast('Billing management is not connected yet.')}
+ if(householdRole!=='owner')return toast('Only the household owner can manage billing.');
+ try{const {data,error}=await supabaseClient.functions.invoke('cancel-plus-subscription',{body:{}});if(error)throw error;await loadMembership();toast(data?.message||'Subscription renewal cancellation requested.');}
+ catch(e){toast(e?.message||'Could not update the subscription. Please try again.');}
 }
-
 async function ensureHousehold(){
- const {data:members,error}=await supabaseClient.from('household_members').select('household_id,role').eq('user_id',currentUser.id).limit(1);
+ const {data,error}=await supabaseClient.rpc('ensure_useitup_household',{p_name:'My Household'});
  if(error)throw error;
- if(members&&members.length){householdId=members[0].household_id;householdRole=members[0].role||'member';const {data:existing,error:eh}=await supabaseClient.from('households').select('name').eq('id',householdId).single();if(eh)throw eh;householdName=existing?.name||'My Household';return}
- const {data:h,error:he}=await supabaseClient.from('households').insert({name:'My Household',created_by:currentUser.id}).select('id').single();
- if(he)throw he;
- const {error:me}=await supabaseClient.from('household_members').insert({household_id:h.id,user_id:currentUser.id,role:'owner'});
- if(me)throw me;householdId=h.id;householdRole='owner';householdName=h.name;
+ const result=Array.isArray(data)?data[0]:data;
+ if(!result?.household_id)throw new Error('The household setup function did not return a household. Run the Version 12 migration.');
+ householdId=result.household_id;householdRole=result.role||'member';
+ const {data:existing,error:houseError}=await supabaseClient.from('households').select('name').eq('id',householdId).single();
+ if(houseError)throw houseError;householdName=existing?.name||'My Household';
 }
 async function saveHouseholdName(){let input=$('householdNameInput'),name=(input?.value||'').trim();if(!name)return toast('Please enter a household name.');if(name.length>60)return toast('Please keep the name under 60 characters.');if(!householdId||!currentUser)return toast('Your household is not connected yet.');if(householdRole!=='owner')return toast('Only the household owner can change this name.');try{const {error}=await supabaseClient.from('households').update({name}).eq('id',householdId);if(error)throw error;householdName=name;$('householdNameHeading').textContent=name;$('sidebarHouseholdName').textContent=name;toast('Household name saved for everyone.')}catch(e){toast('Could not save household name: '+e.message)}}
 async function loadCloudData(){
@@ -759,8 +767,8 @@ let food=load('uiu_food',seedFood), groceries=load('uiu_list',seedList), leftove
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
 function save(){localStorage.setItem('uiu_food',JSON.stringify(food));localStorage.setItem('uiu_list',JSON.stringify(groceries));localStorage.setItem('uiu_left',JSON.stringify(leftovers));}
 function $(id){return document.getElementById(id)}
-const titles={home:['Your kitchen, in good shape.','Let’s make something lovely with what you’ve got.'],list:['The family grocery list','One list, everyone in the loop.'],food:['What’s in your kitchen?','A little inventory goes a long way.'],recipes:['Something delicious starts here.','Recipes that make the most of what you have.'],photos:['Give your kitchen a quick scan.','A photo today, less guesswork at dinner.'],tips:['Little tricks, fresher food.','Make ingredients last and leftovers count.'],family:['Good things are better shared.','Your household, cooking and shopping together.'],help:['How to use Use It Up','A simple guide to your kitchen helper.'],plus:['Use It Up Plus','A little extra help for your kitchen.'],explore:['Shop smarter and help locally','Weekly catalogues, nearby food shops and community support.'],rewards:['Rewards & challenges','Celebrate the good food your household saves.']};
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=titles[page][0];$('pageSub').textContent=titles[page][1];if(page==='list')renderList();if(page==='food')renderFood();if(page==='recipes')renderRecipes();if(page==='tips')renderTips();if(page==='home')renderHome();if(page==='plus')loadMembership();if(page==='rewards')renderRewards();window.scrollTo({top:0,behavior:'smooth'})}
+const titles={home:['Your kitchen, in good shape.','Let’s make something lovely with what you’ve got.'],list:['The family grocery list','One list, everyone in the loop.'],food:['What’s in your kitchen?','A little inventory goes a long way.'],recipes:['Something delicious starts here.','Recipes that make the most of what you have.'],photos:['Give your kitchen a quick scan.','A photo today, less guesswork at dinner.'],tips:['Little tricks, fresher food.','Make ingredients last and leftovers count.'],family:['Good things are better shared.','Your household, cooking and shopping together.'],help:['How to use Use It Up','A simple guide to your kitchen helper.'],plus:['Use It Up Plus','A little extra help for your kitchen.'],explore:['Shop smarter and help locally','Weekly catalogues, nearby food shops and community support.'],mealplanner:['Plan meals and manage your grocery budget','A practical weekly plan built around your kitchen and budget.'],rewards:['Rewards & challenges','Celebrate the good food your household saves.']};
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=titles[page][0];$('pageSub').textContent=titles[page][1];if(page==='list')renderList();if(page==='food')renderFood();if(page==='recipes')renderRecipes();if(page==='tips')renderTips();if(page==='home')renderHome();if(page==='plus')loadMembership();if(page==='rewards')renderRewards();if(page==='mealplanner')loadMealPlanner();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 
 function foodEmoji(name){let n=name.toLowerCase();if(n.includes('potato'))return '🥔';if(n.includes('tomato'))return '🍅';if(n.includes('spinach')||n.includes('lettuce'))return '🥬';if(n.includes('milk'))return '🥛';if(n.includes('egg'))return '🥚';if(n.includes('carrot'))return '🥕';if(n.includes('avocado'))return '🥑';if(n.includes('banana'))return '🍌';if(n.includes('apple'))return '🍎';if(n.includes('cheese'))return '🧀';if(n.includes('capsicum'))return '🫑';if(n.includes('zucchini'))return '🥒';if(n.includes('rocket'))return '🌿';if(n.includes('coriander'))return '🌿';return '•'}
@@ -819,12 +827,12 @@ async function createAIRecipes(){
   if(!window.supabaseClient?.functions?.invoke)throw new Error('Please sign in first. AI recipe creation needs your secure account connection.');
   const category=$('recipeType')?.value||'all';
   const servings=Number($('recipeServes')?.value)||2;
-  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients,category,servings,locale:'en-AU',minRecipes:5,maxRecipes:8}});
+  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients,category,servings,locale:'en-AU',minRecipes:3,maxRecipes:3}});
   if(error)throw new Error(error.message||'The recipe service could not be reached.');
   if(data?.message&&!data?.recipes?.length)throw new Error(data.message);
   if(!Array.isArray(data?.recipes)||!data.recipes.length)throw new Error(data?.message||'The AI could not find a sensible recipe for that combination. Try adding one or two more ingredients.');
   const generated=data.recipes.map((r,i)=>({
-   ...r,id:'ai-'+Date.now()+'-'+i,
+   ...r,id:'ai-'+Date.now()+'-'+i,onHandIngredients:ingredients.map(x=>ingredientAliases(x)),
    name:String(r.name||'New recipe idea'),desc:String(r.desc||'Created from your ingredients.'),
    ingredients:Array.isArray(r.ingredients)?r.ingredients:[],steps:Array.isArray(r.steps)?r.steps:[],
    types:Array.isArray(r.types)&&r.types.length?r.types:['AI created'],
@@ -835,19 +843,19 @@ async function createAIRecipes(){
   if(!generated.length)throw new Error('The AI returned incomplete recipes. Please try again.');
   recipes=[...generated,...recipes];
   renderRecipes();
-  $('recipeResultsSummary').textContent=`AI created ${generated.length} fresh recipe ideas. It returns 5–8 where that many sensible options exist; it will not pad the list with unsuitable recipes. Review extras before cooking.`;
-  if(status)status.textContent=`Created ${generated.length} fresh recipe ideas. ${data?.message||'Five or more are targeted whenever enough sensible options exist.'} Select one for quantities, instructions and missing ingredients.`;
+  $('recipeResultsSummary').textContent=`AI created ${generated.length} fresh recipe ideas. It returns up to three sensible options and will not pad the list with unsuitable recipes.`;
+  if(status)status.textContent=`Created ${generated.length} fresh recipe ideas. ${data?.message||'Three sensible options are targeted whenever enough are possible.'} Select one for quantities, instructions and missing ingredients.`;
   $('recipeGrid').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){
   if(status)status.textContent='Recipe creation could not complete: '+(e.message||'Unknown service error')+'. Your existing recipes are still available.';
   console.error('AI recipe creation failed:',e);
  }finally{
-  if(button){button.disabled=false;button.textContent='Create 5+ recipe ideas'}
+  if(button){button.disabled=false;button.textContent='Create 3 recipe ideas'}
  }
 }
 
-async function makeDinnerIdeas(){
- const box=$('dinnerIdeas');if(!box)return;
+async function makeDinnerIdeas(targetId='dinnerIdeas'){
+ const box=$(targetId);if(!box)return;
  const items=food.map(x=>({name:x.name,quantity:x.qty,location:x.place,useBy:x.dueDate||null}));
  if(!items.length){box.innerHTML='<p class="sub">Add a few ingredients to Fridge & pantry first, then we can build dinner ideas around them.</p>';return;}
  box.innerHTML='<p class="sub">Looking through your kitchen and prioritising items marked Use soon…</p>';
@@ -873,7 +881,7 @@ async function saveSavingLog(){
    const reward=await awardUseItUpPoints(action,`${kind==='donated'?'Donated':'Used'}: ${name}`,saved?.id||crypto.randomUUID());
    await renderRewards();
    toast(`Food-saving win recorded${reward?.points_awarded?` · +${reward.points_awarded} points`:''}`);
-  }catch(rewardError){toast('Food-saving win saved. Rewards will activate after the Version 11 migration is installed.')}
+  }catch(rewardError){toast('Food-saving win saved. Rewards will activate after the Version 12 database migration is installed.')}
  }catch(e){toast('Could not save this yet. Check your household database connection.')}
 }
 async function renderSavingsStats(){
@@ -901,7 +909,7 @@ async function recordRecipeCooked(id){
   const result=await awardUseItUpPoints('cooked_recipe',`Cooked ${recipe.name}`,crypto.randomUUID());
   closeModal();toast(result?.points_awarded?`Lovely work! +${result.points_awarded} household points.`:'This cooking win has already been recorded.');
   await renderRewards();
- }catch(e){toast('Could not award points yet. The Version 11 rewards migration needs to be installed.')}
+ }catch(e){toast('Could not award points yet. The Version 12 database migration needs to be installed.')}
 }
 async function renderRewards(){
  const blank='<div class="empty">No rewards yet. Log a food-saving win or cook a recipe to get started.</div>';
@@ -917,7 +925,7 @@ async function renderRewards(){
   $('rewardProgressFill').style.width=Math.max(0,Math.min(100,((total-base)/(next-base))*100))+'%';
   $('rewardLevelText').textContent=`${level} · ${Math.max(0,next-total)} points to next level`;
   $('rewardActions').textContent=rows.length;
-  const badges=[{name:'First food win',icon:'🥕',desc:'Record your first food-saving action',earned:rows.length>=1},{name:'Home Cook',icon:'🍲',desc:'Cook a recipe using your kitchen',earned:cooked>=1},{name:'Waste Warrior',icon:'🌱',desc:'Record five food-saving actions',earned:used>=5},{name:'Kind Neighbour',icon:'💚',desc:'Record a food donation',earned:donated>=1},{name:'Kitchen Champion',icon:'🏆',desc:'Reach 500 household points',earned:total>=500}];
+  const badges=[{name:'First food win',icon:'🌿',desc:'Record your first food-saving action',earned:rows.length>=1},{name:'Home Cook',icon:'🍲',desc:'Cook a recipe using your kitchen',earned:cooked>=1},{name:'Waste Warrior',icon:'🌱',desc:'Record five food-saving actions',earned:used>=5},{name:'Kind Neighbour',icon:'💚',desc:'Record a food donation',earned:donated>=1},{name:'Kitchen Champion',icon:'🏆',desc:'Reach 500 household points',earned:total>=500}];
   $('rewardBadges').textContent=badges.filter(b=>b.earned).length;
   $('rewardStreak').textContent=calculateRewardStreak(rows)+' days';
   $('rewardBadgeList').innerHTML=badges.map(b=>`<div class="reward-badge"><span>${b.icon}</span><div><b>${b.name} ${b.earned?'✓':''}</b><small>${b.desc}</small></div><span class="tag ${b.earned?'':'muted'}">${b.earned?'Earned':'Locked'}</span></div>`).join('');
@@ -927,7 +935,7 @@ async function renderRewards(){
   update('challengeDonateProgress',donated,1);$('challengeDonateLabel').textContent=`${Math.min(donated,1)} of 1 completed`;
   $('rewardHistory').innerHTML=rows.length?rows.map(r=>`<div class="reward-history-row"><div><b>${esc(r.description||'Food-saving win')}</b><small>${new Date(r.created_at).toLocaleDateString('en-AU')}</small></div><strong>+${Number(r.points)||0} pts</strong></div>`).join(''):blank;
  }catch(e){
-  $('rewardHistory').innerHTML='<div class="notice">Rewards need the Version 11 Supabase migration to be run before points can be collected.</div>';
+  $('rewardHistory').innerHTML='<div class="notice">Rewards need the Version 12 database migration before points can be collected.</div>';
   console.warn('Rewards are not configured yet:',e);
  }
 }
@@ -955,14 +963,43 @@ function openProfile(){let meta=currentUser?.user_metadata||{},name=meta.display
 function selectProfileAvatar(avatar){profilePhotoFile=null;let p=$('profileAvatarPreview');if(p){p.className='profile-avatar-fallback';p.innerHTML=avatarArt(avatar)}document.querySelectorAll('.avatar-choice').forEach(b=>b.classList.toggle('selected',b.getAttribute('aria-label')===`Choose ${avatar} character`));let input=$('profilePhotoInput');if(input)input.value=''}
 function previewProfilePhoto(e){profilePhotoFile=e.target.files?.[0]||null;if(!profilePhotoFile)return;let p=$('profileAvatarPreview');if(p){p.className='';p.innerHTML=`<img class="profile-preview" id="profilePhotoPreview" alt="Profile photo preview">`}$('profilePhotoPreview').src=URL.createObjectURL(profilePhotoFile);document.querySelectorAll('.avatar-choice').forEach(b=>b.classList.remove('selected'))}
 async function saveProfile(){let display_name=$('profileName').value.trim();try{let avatar_url=currentUser.user_metadata?.avatar_url||'',avatar_choice=currentUser.user_metadata?.avatar_choice||'';if(profilePhotoFile){avatar_url=await uploadImage(profilePhotoFile,'profile');avatar_choice=''}else{let selected=document.querySelector('.avatar-choice.selected');if(selected){avatar_choice=selected.dataset.avatar||'';avatar_url=''}}let {data,error}=await supabaseClient.auth.updateUser({data:{display_name,avatar_url,avatar_choice}});if(error)throw error;currentUser=data.user;renderSidebarAvatar();$('familyProfileName').textContent=display_name||currentUser.email;closeModal();toast('Profile updated')}catch(e){toast('Profile could not be updated: '+e.message)}}
-function openInvite(){openCustomModal('Invite someone to your kitchen',`<div class="profile-form"><p class="sub">Send a household invitation by email. The person will need to accept it and create or sign in to their Use It Up account.</p><div class="field"><label>Family member email</label><input id="inviteEmail" type="email" placeholder="family@example.com"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="sendHouseholdInvite()">Send invitation</button></div></div>`)}
-async function sendHouseholdInvite(){let email=$('inviteEmail').value.trim();if(!email)return toast('Enter an email address');try{let {data,error}=await supabaseClient.functions.invoke('invite-household-member',{body:{email}});if(error)throw error;closeModal();toast('Invitation sent to '+email)}catch(e){toast('Invitation service is not deployed yet. See the setup guide included with this update.')}}
-function openRecipe(id){let r=recipes.find(x=>x.id===id);if(!r)return;let selected=Number($('recipeServes')?.value)||people||r.serves;selected=Math.max(1,Math.min(20,selected));let scale=selected/r.serves,match=recipeMatch(r);let amountList=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'';let shown=amt===undefined?x:((amt*scale)%1===0?(amt*scale):Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('');openCustomModal(r.name,`<div style="height:12px;background:#edf2e8;border-radius:12px;margin-bottom:14px"></div><p class="sub">${r.time} · ${r.difficulty} · Ingredient amounts scale with servings</p><div class="serving-control"><b>Servings</b><button onclick="changeRecipeServings(-1,'${r.id}')">−</button><strong id="recipeServingValue">${selected}</strong><button onclick="changeRecipeServings(1,'${r.id}')">+</button></div><h4>Ingredients</h4><ul>${amountList}</ul><h4>Let's make it</h4><ol>${r.steps.map(x=>`<li style="padding:5px 0;font-size:13px;line-height:1.5">${x}</li>`).join('')}</ol>${r.safety?`<div class="notice"><b>Safety note:</b> ${r.safety}</div>`:''}<div class="modal-actions"><button class="btn outline" onclick="closeModal()">Close</button><button class="btn soft" onclick="recordRecipeCooked('${r.id}')">I cooked this +20 pts</button><button class="btn primary" onclick="addRecipeMissing('${r.id}')">Add missing ingredients</button></div>`)}
-function changeRecipeServings(delta,id){let el=$('recipeServingValue');let next=Math.max(1,Math.min(20,Number(el.textContent)+delta));$('recipeServes').value='all';let r=recipes.find(x=>x.id===id);if(!r)return;let scale=next/r.serves;el.textContent=next;let ul=$('modalContent').querySelector('ul');ul.innerHTML=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'',shown=amt===undefined?x:((amt*scale)%1===0?amt*scale:Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('')}
-async function addRecipeMissing(id){let r=recipes.find(x=>x.id===id);let have=food.map(x=>x.name.toLowerCase());let missing=r.ingredients.filter(x=>!have.includes(x.toLowerCase()));for(const n of missing){try{let row=await cloudInsert('grocery_items',{name:n,quantity:'',added_by:currentUser.id});groceries.push({id:row.id,name:n,qty:'',by:'You',done:false})}catch(e){}}save();closeModal();toast(missing.length?missing.length+' missing ingredients added to your shared list':'You already have all listed ingredients!');renderList()}
+function openInvite(){
+ if(householdRole!=='owner')return toast('Only the household owner can invite members.');
+ openCustomModal('Invite someone to your kitchen',`<div class="profile-form"><p class="sub">Invite up to five people to share your pantry and grocery list. The invitation is sent to the email address entered here.</p><div class="field"><label>Family member email</label><input id="inviteEmail" type="email" placeholder="family@example.com"></div><div class="field"><label>Household role</label><select id="inviteRole"><option value="adult">Adult member</option><option value="child">Child</option></select></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="sendHouseholdInvite()">Send invitation</button></div></div>`);
+}
+async function sendHouseholdInvite(){
+ const email=$('inviteEmail').value.trim(),role=$('inviteRole')?.value||'adult';
+ if(!email||!email.includes('@'))return toast('Enter a valid email address.');
+ try{const {data,error}=await supabaseClient.functions.invoke('invite-household-member',{body:{email,role}});if(error)throw error;closeModal();await loadHouseholdMembers();toast(data?.message||'Invitation email sent to '+email);}
+ catch(e){toast(e?.message||'Could not send the invitation. Check the invitation function and email settings.');}
+}
+async function loadHouseholdMembers(){
+ if(!householdId)return;
+ const target=$('householdMembers');if(!target)return;
+ try{
+  const {data:members,error}=await supabaseClient.from('household_members').select('user_id,role,joined_at').eq('household_id',householdId).order('joined_at',{ascending:true});
+  if(error)throw error;
+  const ids=(members||[]).map(m=>m.user_id);
+  const {data:profiles,error:profileError}=ids.length?await supabaseClient.from('profiles').select('id,display_name').in('id',ids):{data:[],error:null};
+  if(profileError)throw profileError;
+  const names=new Map((profiles||[]).map(p=>[p.id,p.display_name||'Household member']));
+  const count=(members||[]).length;$('familyCount').textContent=count;$('memberCount').textContent=count;$('peopleInput').value=count;people=Math.max(1,count||1);localStorage.setItem('uiu_people',people);
+  target.innerHTML=(members||[]).map(m=>`<div class="member"><div class="avatar">${m.user_id===currentUser.id?'You':'●'}</div><div><b>${esc(m.user_id===currentUser.id?(currentUser.user_metadata?.display_name||currentUser.email||'You'):(names.get(m.user_id)||'Household member'))}</b><small>${m.role==='owner'?'Household owner':m.role==='child'?'Child member':'Adult member'}</small></div><span class="tag" style="margin-left:auto">${m.role==='owner'?'Owner':m.role==='child'?'Child':'Adult'}</span>${householdRole==='owner'&&m.role!=='owner'?`<button class="invite-member-action" onclick="removeHouseholdMember('${m.user_id}')">Remove</button>`:''}</div>`).join('')||'<div class="empty">No household members found.</div>';
+  $('sidebarAvatars').innerHTML=(members||[]).slice(0,5).map((m,i)=>`<div class="avatar">${i===0?'U':i+1}</div>`).join('');
+  renderHome();
+ }catch(e){target.innerHTML=`<div class="notice">Could not load household members: ${esc(e.message)}</div>`;console.warn(e)}
+}
+async function removeHouseholdMember(userId){
+ if(householdRole!=='owner'||!confirm('Remove this person from your household? Their personal login remains, but they will lose access to this shared kitchen.'))return;
+ try{const {error}=await supabaseClient.rpc('remove_useitup_household_member',{p_user_id:userId});if(error)throw error;await loadHouseholdMembers();toast('Household member removed.');}
+ catch(e){toast(e.message||'Could not remove this member.');}
+}
+function openRecipe(id){let r=recipes.find(x=>x.id===id);if(!r)return;let selected=Number($('recipeServes')?.value)||people||r.serves;selected=Math.max(1,Math.min(20,selected));let scale=selected/r.serves,match=recipeMatch(r);let amountList=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'';let shown=amt===undefined?x:((amt*scale)%1===0?(amt*scale):Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=(r.onHandIngredients||[]).some(v=>normFood(v).includes(normFood(x))||normFood(x).includes(normFood(v)))||food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('');openCustomModal(r.name,`<div style="height:12px;background:#edf2e8;border-radius:12px;margin-bottom:14px"></div><p class="sub">${r.time} · ${r.difficulty} · Ingredient amounts scale with servings</p><div class="serving-control"><b>Servings</b><button onclick="changeRecipeServings(-1,'${r.id}')">−</button><strong id="recipeServingValue">${selected}</strong><button onclick="changeRecipeServings(1,'${r.id}')">+</button></div><h4>Ingredients</h4><ul>${amountList}</ul><h4>Let's make it</h4><ol>${r.steps.map(x=>`<li style="padding:5px 0;font-size:13px;line-height:1.5">${x}</li>`).join('')}</ol>${r.safety?`<div class="notice"><b>Safety note:</b> ${r.safety}</div>`:''}<div class="modal-actions"><button class="btn outline" onclick="closeModal()">Close</button><button class="btn soft" onclick="recordRecipeCooked('${r.id}')">I cooked this +20 pts</button><button class="btn primary" onclick="addRecipeMissing('${r.id}')">Add missing ingredients</button></div>`)}
+function changeRecipeServings(delta,id){let el=$('recipeServingValue');let next=Math.max(1,Math.min(20,Number(el.textContent)+delta));$('recipeServes').value='all';let r=recipes.find(x=>x.id===id);if(!r)return;let scale=next/r.serves;el.textContent=next;let ul=$('modalContent').querySelector('ul');ul.innerHTML=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'',shown=amt===undefined?x:((amt*scale)%1===0?amt*scale:Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=(r.onHandIngredients||[]).some(v=>normFood(v).includes(normFood(x))||normFood(x).includes(normFood(v)))||food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('')}
+async function addRecipeMissing(id){let r=recipes.find(x=>x.id===id);if(!r)return;let have=[...food.map(x=>x.name),...(r.onHandIngredients||[])].map(normFood);let explicit=Array.isArray(r.missingIngredients)?r.missingIngredients:[];let missing=explicit.length?explicit.filter(n=>!have.some(v=>v===normFood(n)||v.includes(normFood(n))||normFood(n).includes(v))):r.ingredients.filter(n=>!have.some(v=>v===normFood(n)||v.includes(normFood(n))||normFood(n).includes(v)));let added=0;for(const n of [...new Set(missing)]){try{let row=await cloudInsert('grocery_items',{name:n,quantity:'',added_by:currentUser.id});groceries.push({id:row.id,name:n,qty:'',by:'You',done:false});added++}catch(e){console.warn('Could not add missing recipe ingredient:',n,e)}}save();closeModal();toast(added?added+' missing ingredients added to your shared list':'You already have all listed ingredients!');renderList()}
 function renderTips(){$('tipsGrid').innerHTML=tips.map(t=>`<div class="tip"><div class="tip-icon">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p></div>`).join('');renderReminders();$('leftoverList').innerHTML=leftovers.length?leftovers.map(x=>`<div class="food-row"><div class="food-emoji">🍱</div><div class="food-info"><b>${esc(x.name)}</b><small>Made ${esc(x.date)} · ${esc(x.note)}</small></div><button class="text-link" onclick="deleteLeft(${x.id})">×</button></div>`).join(''):'<div class="empty">No leftovers saved yet. Add them after your next meal.</div>'}
 async function deleteLeft(id){leftovers=leftovers.filter(x=>x.id!==id);save();await cloudDelete('leftovers',id);renderTips()}
-function setPeople(v){people=Math.max(1,Math.min(20,Number(v)||1));localStorage.setItem('uiu_people',people);$('familyCount').textContent=people;renderHome();toast('Household size updated')}
+function setPeople(v){people=Math.max(1,Math.min(6,Number(v)||1));localStorage.setItem('uiu_people',people);$('familyCount').textContent=people;renderHome();toast('Household size updated')}
 function openModal(which){if(which==='listModal')groceryPhotoFile=null;let forms={
  foodModal:['Add kitchen item',foodFormMarkup()],
  listModal:['Add to grocery list',`<div class="field"><label>What do we need?</label><input id="lName" placeholder="e.g. Strawberries"></div><div class="field-row"><div class="field"><label>Quantity</label><input id="lQty" placeholder="e.g. 1 punnet"></div><div class="field"><label>Added by</label><input value="You" disabled></div></div><div class="field"><label>Product photo (optional)</label><label class="upload-label">📷 Take a photo or choose product image<input id="groceryPhotoInput" type="file" accept="image/*" capture="environment" hidden onchange="previewGroceryPhoto(event)"></label><div class="preview" id="groceryPhotoPreview"></div><small class="sub">A photo helps everyone recognise the right product.</small></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="addList()">Add to list</button></div>`],
@@ -1018,11 +1055,11 @@ async function saveKitchenPhoto(blob,location){
  const path=`${currentUser.id}/kitchen-scans/${stamp}-${Math.random().toString(36).slice(2,8)}.jpg`;
  const {error:uploadError}=await supabaseClient.storage.from('uiu-images').upload(path,blob,{contentType:'image/jpeg',upsert:false});
  if(uploadError)throw new Error('Photo upload failed: '+uploadError.message);
- const {data:publicData}=supabaseClient.storage.from('uiu-images').getPublicUrl(path);
+ const privatePhotoPath=path;
  const name=currentUser?.user_metadata?.display_name||currentUser?.email||'Household member';
  const {data:row,error}=await supabaseClient.from('kitchen_scans').insert({
   household_id:householdId,scanned_by:currentUser.id,scanned_by_name:name,
-  location,photo_url:publicData.publicUrl,image_path:path
+  location,photo_url:null,image_path:privatePhotoPath
  }).select('id,location,scanned_by_name,created_at,photo_url').single();
  if(error)throw new Error('Photo saved, but scan history could not be recorded: '+error.message);
  return row;
@@ -1069,11 +1106,12 @@ async function loadKitchenScanLibrary(){
    .eq('household_id',householdId).order('created_at',{ascending:false}).limit(60);
   if(error)throw error;
   if(!data?.length){box.innerHTML='<div class="empty">No saved kitchen photos yet. Your future scans will be stored here.</div>';return}
-  box.innerHTML=data.map(x=>`<article class="scan-library-card">
-   ${x.photo_url?`<a href="${esc(x.photo_url)}" target="_blank" rel="noopener"><img src="${esc(x.photo_url)}" alt="${esc(x.location)} scan photo" loading="lazy"></a>`:'<div class="empty">Photo unavailable</div>'}
+  const signed=await Promise.all(data.map(async x=>{let url=x.photo_url||'';if(x.image_path){const {data:sg}=await supabaseClient.storage.from('uiu-images').createSignedUrl(x.image_path,3600);url=sg?.signedUrl||url;}return {...x,signedUrl:url}}));
+  box.innerHTML=signed.map(x=>`<article class="scan-library-card">
+   ${x.signedUrl?`<a href="${esc(x.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(x.signedUrl)}" alt="${esc(x.location)} scan photo" loading="lazy"></a>`:'<div class="empty">Photo unavailable</div>'}
    <div class="scan-library-meta"><b>${esc(x.location)} scan</b><small>${esc(formatScanDate(x.created_at))}</small><small>Scanned by ${esc(x.scanned_by_name)}</small></div>
    <div class="scan-library-actions">
-    ${x.photo_url?`<button class="btn outline small" type="button" onclick="window.open('${esc(x.photo_url)}','_blank','noopener')">View full photo</button>`:''}
+    ${x.signedUrl?`<button class="btn outline small" type="button" onclick="window.open('${esc(x.signedUrl)}','_blank','noopener')">View full photo</button>`:''}
     ${x.scanned_by===currentUser?.id?`<button class="btn danger small" type="button" onclick="deleteKitchenScan('${esc(x.id)}')">Delete photo</button>`:''}
    </div>
   </article>`).join('');
@@ -1102,9 +1140,9 @@ async function deleteKitchenScan(id){
  }
 }
 function setScanCondition(i,status){let row=$(`scanCondition${i}`);if(!row)return;row.querySelectorAll('[data-status]').forEach(b=>b.dataset.active=String(b.dataset.status===status));row.dataset.value=status}
-function renderScanReview(){let box=$('scanResults');if(!pendingScanItems.length){box.innerHTML='';return}box.innerHTML='<div class="scan-review-head"><div><h4>Review detected ingredients</h4><p>Confirm the item, quantity and condition before adding it to your kitchen.</p></div><span class="scan-count">'+pendingScanItems.length+' found</span></div><div class="scan-review-list">'+pendingScanItems.map((x,i)=>`<article class="scan-row"><div class="scan-item-main"><label class="scan-item-name"><input type="checkbox" id="scanKeep${i}" checked><b>${esc(x.name)}</b></label><input class="scan-qty" id="scanQty${i}" value="${esc(x.quantity||'Approx. 1 item')}" aria-label="Quantity for ${esc(x.name)}" placeholder="Quantity"></div><div class="scan-condition-wrap"><span class="scan-condition-label">What is its condition?</span><div class="scan-condition-options" id="scanCondition${i}" data-value="good"><button type="button" class="scan-condition" data-status="good" data-active="true" onclick="setScanCondition(${i},'good')">✓ Good to use</button><button type="button" class="scan-condition" data-status="soon" data-active="false" onclick="setScanCondition(${i},'soon')">◷ Use soon</button><button type="button" class="scan-condition" data-status="replace" data-active="false" onclick="setScanCondition(${i},'replace')">＋ Replace</button></div></div><small class="scan-reminder">Suggested reminder: ${esc(x.suggested_days||'Check packaging')} ${Number(x.suggested_days)===1?'day':'days'}. Always check the actual packaging date and food condition.</small></article>`).join('')+'</div><button class="btn primary scan-add-btn" onclick="saveRecognisedIngredients()">Save checked ingredients</button>'}
+function renderScanReview(){let box=$('scanResults');if(!pendingScanItems.length){box.innerHTML='';return}box.innerHTML='<div class="scan-review-head"><div><h4>Review detected ingredients</h4><p>Confirm the item, quantity and condition before adding it to your kitchen.</p></div><span class="scan-count">'+pendingScanItems.length+' found</span></div><div class="scan-review-list">'+pendingScanItems.map((x,i)=>`<article class="scan-row"><div class="scan-item-main"><label class="scan-item-name"><input type="checkbox" id="scanKeep${i}" checked><b>${esc(x.name)}</b></label><input class="scan-qty" id="scanQty${i}" value="${esc(x.quantity||'Approx. 1 item')}" aria-label="Quantity for ${esc(x.name)}" placeholder="Quantity"></div><div class="scan-condition-wrap"><span class="scan-condition-label">What is its condition?</span><div class="scan-condition-options" id="scanCondition${i}" data-value="good"><button type="button" class="scan-condition" data-status="good" data-active="true" onclick="setScanCondition(${i},'good')">✓ Good to use</button><button type="button" class="scan-condition" data-status="soon" data-active="false" onclick="setScanCondition(${i},'soon')">◷ Use soon</button><button type="button" class="scan-condition" data-status="replace" data-active="false" onclick="setScanCondition(${i},'replace')">＋ Replace</button></div></div><small class="scan-reminder">Reminder: check the packaging date and the food's condition. AI does not determine food safety or expiry.</small></article>`).join('')+'</div><button class="btn primary scan-add-btn" onclick="saveRecognisedIngredients()">Save checked ingredients</button>'}
 async function saveRecognisedIngredients(){let count=0,replaced=0,place=$('scanLocation')?.value||'Fridge';for(let i=0;i<pendingScanItems.length;i++){if(!$(`scanKeep${i}`)?.checked)continue;let x=pendingScanItems[i],qty=$(`scanQty${i}`).value.trim(),days=Number(x.suggested_days)||null,date='';if(!qty){toast('Please enter a quantity for '+x.name);continue}let condition=$(`scanCondition${i}`)?.dataset.value||'good';try{if(condition==='replace'){let row=await cloudInsert('grocery_items',{name:x.name,quantity:qty,added_by:currentUser.id});groceries.push({id:row.id,name:x.name,qty,by:'You',done:false});replaced++;continue}if(condition==='soon'&&!days)days=2;if(days){let d=new Date();d.setDate(d.getDate()+days);date=d.toISOString().slice(0,10)}let emoji=foodEmoji(x.name),note=(condition==='soon'?'Condition: Use soon. ':'Condition: Good to use. ')+storageAdvice(x.name,place),row=await cloudInsert('pantry_items',{name:x.name,quantity:qty,storage_location:place,use_by:date||null,storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:x.name,qty,place,dueDate:date,due:date||'Check package date',note,emoji});count++}catch(e){toast('Could not save '+x.name+': '+e.message)}}save();renderFood();renderList();renderHome();$('scanResults').innerHTML='';pendingScanItems=[];let msg=count+' ingredients added to your kitchen';if(replaced)msg+=' and '+replaced+' added to your shopping list';toast(msg)}
-async function recordKitchenScan(){let name=currentUser?.user_metadata?.display_name||currentUser?.email||'Household member';let when=new Date().toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'});let loc=$('scanLocation')?.value||'Kitchen';localStorage.setItem('uiu_last_scan',JSON.stringify({name,when,location:loc}));try{await cloudInsert('kitchen_scans',{location:loc,scanned_by_name:name})}catch(e){console.warn('Scan activity could not sync',e)}renderLastScan()}
+
 
 function renderLastScan(){
  let x;try{x=JSON.parse(localStorage.getItem('uiu_last_scan')||'null')}catch{}
@@ -1114,11 +1152,11 @@ function renderLastScan(){
 async function loadLastKitchenScan(){
  try{
   let {data,error}=await supabaseClient.from('kitchen_scans')
-   .select('location,scanned_by_name,created_at,photo_url')
+   .select('location,scanned_by_name,created_at,photo_url,image_path')
    .eq('household_id',householdId).order('created_at',{ascending:false}).limit(1).maybeSingle();
   if(error)throw error;
   if(data){
-   let x={location:data.location,name:data.scanned_by_name,when:formatScanDate(data.created_at),photo_url:data.photo_url||''};
+   let signedUrl='';if(data.image_path){const {data:sg}=await supabaseClient.storage.from('uiu-images').createSignedUrl(data.image_path,3600);signedUrl=sg?.signedUrl||'';}let x={location:data.location,name:data.scanned_by_name,when:formatScanDate(data.created_at),photo_url:signedUrl||data.photo_url||''};
    localStorage.setItem('uiu_last_scan',JSON.stringify(x));
   }
  }catch(e){console.warn('Could not load scan activity',e)}
@@ -1131,6 +1169,76 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 $('dateLine').textContent=new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase()+' · A LITTLE LESS WASTE, EVERY DAY';
 $('peopleInput').value=people;$('familyCount').textContent=people;renderHome();renderList();renderFood();renderRecipes();renderTips();renderLastScan();bootAuth();if('Notification' in window&&Notification.permission==='granted')sendDueNotifications();
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+
+
+// Version 12: shared weekly meal planner and household grocery budget.
+let mealPlanRows=[];
+function weekStartIso(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x.toISOString().slice(0,10)}
+function addIsoDays(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+async function loadMealPlanner(){
+ if(!householdId)return;
+ const start=weekStartIso(),end=addIsoDays(start,7);$('mealWeekLabel').textContent='Week of '+new Date(start+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+ try{
+  const [plans,settings]=await Promise.all([
+   supabaseClient.from('uiu_meal_plans').select('*').eq('household_id',householdId).gte('planned_for',start).lt('planned_for',end).order('planned_for',{ascending:true}),
+   supabaseClient.from('uiu_household_settings').select('weekly_grocery_budget_aud').eq('household_id',householdId).maybeSingle()
+  ]);
+  if(plans.error)throw plans.error;if(settings.error)throw settings.error;
+  mealPlanRows=plans.data||[];$('weeklyBudgetInput').value=settings.data?.weekly_grocery_budget_aud??'';renderMealPlanner();
+ }catch(e){$('mealPlanList').innerHTML=`<div class="notice">Meal planning needs the Version 12 database migration. ${esc(e.message)}</div>`}
+}
+function renderMealPlanner(){
+ const start=weekStartIso();let total=mealPlanRows.reduce((n,x)=>n+Number(x.estimated_cost_aud||0),0),budget=Number($('weeklyBudgetInput')?.value)||0;
+ $('plannedCostValue').textContent=total.toLocaleString('en-AU',{style:'currency',currency:'AUD'});$('budgetRemainingValue').textContent=(budget-total).toLocaleString('en-AU',{style:'currency',currency:'AUD'});$('budgetRemainingValue').style.color=budget&&total>budget?'#a34236':'var(--green)';
+ const slots=['Breakfast','Lunch','Dinner'];
+ $('mealPlanList').innerHTML=Array.from({length:7},(_,i)=>{const date=addIsoDays(start,i),day=mealPlanRows.filter(x=>x.planned_for===date);return `<article class="meal-day"><div class="meal-day-head"><b>${new Date(date+'T00:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'})}</b><button class="btn outline small" onclick="openMealPlanEntry('${date}')">＋ Add</button></div><div class="meal-slots">${slots.map(slot=>{const entry=day.find(x=>x.meal_type.toLowerCase()===slot.toLowerCase());return `<div class="meal-slot"><small>${slot}</small><b>${entry?esc(entry.meal_name):'Not planned'}</b><span>${entry?((Number(entry.estimated_cost_aud)||0).toLocaleString('en-AU',{style:'currency',currency:'AUD'}))+' · '+(entry.servings||people)+' serves':'A little space for an idea'}</span>${entry?`<button class="text-link" onclick="deleteMealPlanEntry('${entry.id}')">Remove</button>`:''}</div>`}).join('')}</div></article>`}).join('');
+}
+function openMealPlanEntry(date=weekStartIso()){
+ const recipesList=recipes.map(r=>`<option value="${esc(r.name)}">${esc(r.name)}</option>`).join('');
+ openCustomModal('Add a meal to the week',`<div class="profile-form"><div class="field"><label>Date</label><input type="date" id="mealDate" value="${date}"></div><div class="field"><label>Meal</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option selected>Dinner</option></select></div><div class="field"><label>Recipe or meal name</label><input id="mealName" list="mealRecipeOptions" placeholder="e.g. Vegetable frittata"><datalist id="mealRecipeOptions">${recipesList}</datalist></div><div class="field-row"><div class="field"><label>Servings</label><input type="number" id="mealServings" min="1" max="12" value="${people||2}"></div><div class="field"><label>Estimated cost (AUD)</label><input type="number" id="mealCost" min="0" step="0.50" placeholder="0.00"></div></div><div class="field"><label>Notes (optional)</label><input id="mealNotes" placeholder="Use the spinach first"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveMealPlanEntry()">Save meal</button></div></div>`);
+}
+async function saveMealPlanEntry(){
+ const date=$('mealDate').value,name=$('mealName').value.trim(),type=$('mealType').value;
+ if(!date||!name)return toast('Choose a date and enter a meal name.');
+ try{const row=await cloudInsert('uiu_meal_plans',{planned_for:date,meal_type:type,meal_name:name,servings:Math.max(1,Math.min(12,Number($('mealServings').value)||2)),estimated_cost_aud:Math.max(0,Number($('mealCost').value)||0),notes:$('mealNotes').value.trim()});mealPlanRows.push(row);closeModal();renderMealPlanner();toast('Meal added to your shared plan.');}
+ catch(e){toast('Could not save the meal: '+e.message)}
+}
+async function deleteMealPlanEntry(id){if(!confirm('Remove this meal from the weekly plan?'))return;try{const {error}=await supabaseClient.from('uiu_meal_plans').delete().eq('id',id).eq('household_id',householdId);if(error)throw error;mealPlanRows=mealPlanRows.filter(x=>x.id!==id);renderMealPlanner();}catch(e){toast('Could not remove meal: '+e.message)}}
+async function saveWeeklyBudget(){
+ const value=Math.max(0,Number($('weeklyBudgetInput').value)||0);
+ try{const {error}=await supabaseClient.from('uiu_household_settings').upsert({household_id:householdId,weekly_grocery_budget_aud:value,updated_by:currentUser.id},{onConflict:'household_id'});if(error)throw error;renderMealPlanner();toast('Weekly grocery budget saved for the household.');}
+ catch(e){toast('Could not save your budget: '+e.message)}
+}
+
+// Version 12: barcode search uses Open Food Facts, with no key stored in the app.
+let barcodeProduct=null,barcodeStream=null,barcodeFrame=null;
+async function lookupBarcode(){
+ const code=String($('barcodeInput').value||'').replace(/\D/g,'');if(code.length<8||code.length>14)return toast('Enter a valid product barcode (8 to 14 digits).');
+ const status=$('barcodeStatus'),result=$('barcodeResult');status.textContent='Looking up product details…';result.innerHTML='';barcodeProduct=null;
+ try{const response=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=code,product_name,brands,quantity,image_url,categories_tags,ingredients_text`);if(!response.ok)throw new Error('Product database is temporarily unavailable.');const data=await response.json();if(data.status!==1||!data.product)throw new Error('No product was found for this barcode. You can still add it manually.');const p=data.product;barcodeProduct={name:p.product_name||'Packaged grocery item',brand:p.brands||'',quantity:p.quantity||'',image:p.image_url||'',barcode:code};status.textContent='Product found. Check the name and pack size before adding it.';result.innerHTML=`<div class="barcode-result">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.product_name||'Product image')}">`:''}<div><b>${esc(barcodeProduct.name)}</b><small>${esc([barcodeProduct.brand,barcodeProduct.quantity].filter(Boolean).join(' · ')||'Product details from Open Food Facts')}</small><button class="btn soft small" onclick="addBarcodeToGrocery()">Add to grocery list</button><button class="btn outline small" onclick="addBarcodeToPantry()">Add to pantry</button></div></div>`;}
+ catch(e){status.textContent=e.message;}
+}
+async function addBarcodeToGrocery(){if(!barcodeProduct)return;try{const row=await cloudInsert('grocery_items',{name:barcodeProduct.name,quantity:barcodeProduct.quantity||'',added_by:currentUser.id});groceries.push({id:row.id,name:row.name,qty:row.quantity||'',by:'You',done:false});save();renderList();toast('Product added to your shopping list.');}catch(e){toast(e.message)}}
+async function addBarcodeToPantry(){if(!barcodeProduct)return;try{const row=await cloudInsert('pantry_items',{name:barcodeProduct.name,quantity:barcodeProduct.quantity||'1',storage_location:'Pantry',storage_note:barcodeProduct.brand?'Brand: '+barcodeProduct.brand:'Added by barcode lookup',emoji:foodEmoji(barcodeProduct.name),created_by:currentUser.id});food.unshift({id:row.id,name:row.name,qty:row.quantity||'1',place:'Pantry',note:row.storage_note,emoji:row.emoji||foodEmoji(row.name)});save();renderFood();renderHome();toast('Product added to your pantry.');}catch(e){toast(e.message)}}
+async function startBarcodeCamera(){
+ const video=$('barcodeVideo');if(!('BarcodeDetector'in window)){toast('Live barcode scanning is not supported in this browser. Enter the barcode number instead.');return;}
+ try{barcodeStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=barcodeStream;video.style.display='block';await video.play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});const scan=async()=>{if(!barcodeStream)return;try{const codes=await detector.detect(video);if(codes?.length){$('barcodeInput').value=codes[0].rawValue;stopBarcodeCamera();await lookupBarcode();return}}catch(e){console.warn(e)}barcodeFrame=requestAnimationFrame(scan)};scan();}
+ catch(e){stopBarcodeCamera();toast('Camera could not start. Check camera permission or enter the barcode manually.');}
+}
+function stopBarcodeCamera(){if(barcodeFrame)cancelAnimationFrame(barcodeFrame);barcodeFrame=null;if(barcodeStream){barcodeStream.getTracks().forEach(t=>t.stop());barcodeStream=null}const v=$('barcodeVideo');if(v){v.pause();v.srcObject=null;v.style.display='none'}}
+
+
+let householdRealtimeChannel=null;
+function setupHouseholdRealtime(){
+ if(!householdId||!supabaseClient?.channel)return;
+ if(householdRealtimeChannel){supabaseClient.removeChannel(householdRealtimeChannel);householdRealtimeChannel=null;}
+ householdRealtimeChannel=supabaseClient.channel('uiu-household-'+householdId)
+  .on('postgres_changes',{event:'*',schema:'public',table:'pantry_items',filter:'household_id=eq.'+householdId},async()=>{await loadCloudData();renderFood();renderHome();renderRecipes();})
+  .on('postgres_changes',{event:'*',schema:'public',table:'grocery_items',filter:'household_id=eq.'+householdId},async()=>{await loadCloudData();renderList();renderHome();})
+  .on('postgres_changes',{event:'*',schema:'public',table:'leftovers',filter:'household_id=eq.'+householdId},async()=>{await loadCloudData();renderTips();})
+  .on('postgres_changes',{event:'*',schema:'public',table:'uiu_meal_plans',filter:'household_id=eq.'+householdId},async()=>{if($('page-mealplanner')?.classList.contains('active'))await loadMealPlanner();})
+  .subscribe();
+}
 
 function openMapSearch(query, location){
  const loc=(location||'').trim();
@@ -1145,12 +1253,3 @@ function searchFoodSupport(){const loc=$('communityLocationInput')?.value||'';op
 </script>
 </body>
 </html>
-<style>
-/* Quiet, more editorial finish: fewer gradients, less floating-card gloss. */
-:root{--radius:14px;--shadow:0 1px 3px rgba(32,45,36,.045)}
-.card,.stat{box-shadow:0 1px 2px rgba(32,45,36,.035);border-radius:14px}
-.hero{border-radius:18px}.nav-btn{border-radius:9px}.btn{transition:background-color .12s ease}.btn:hover{transform:none;filter:brightness(.98)}
-.avatar-choice{background:#f2f3ed!important;box-shadow:none;border-radius:12px}.avatar-choice.selected{background:#e5eee2!important;box-shadow:inset 0 0 0 1px var(--green)}
-.food-row .list-action,.food-edit{white-space:nowrap}.food-row{min-width:0}.sidebar{scrollbar-width:thin}.household{flex-shrink:0}
-@media(max-width:720px){.sidebar{display:none}main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}.food-row{flex-wrap:wrap}.food-info{min-width:0}.topbar{gap:8px}.top-actions{flex-shrink:0}}
-</style>
