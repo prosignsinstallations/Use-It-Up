@@ -103,6 +103,9 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
 .scan-add-btn{margin-top:13px;width:100%;max-width:300px}
 @media(max-width:520px){.scan-results{padding:12px;border-radius:15px}.scan-review-head h4{font-size:16px}.scan-row{padding:10px}.scan-item-main{grid-template-columns:minmax(0,1fr) minmax(105px,42%);gap:8px}.scan-item-name,.scan-item-name b{font-size:13px}.scan-qty{font-size:12px;padding:8px}.scan-condition-options{gap:4px}.scan-condition{font-size:10px;padding:8px 3px}}
 
+
+.membership-pill{display:inline-flex;align-items:center;gap:6px;background:#edf5e9;color:#356b50;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:800}
+@media(max-width:720px){#mobileNav button[data-page="plus"]{flex:1 0 54px}}
 </style></head>
 <body>
 <div class="app">
@@ -117,6 +120,7 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
   <button class="nav-btn" data-page="photos"><span>📸</span> Scan my kitchen</button>
   <button class="nav-btn" data-page="tips"><span>🌿</span> Storage & leftovers</button>
   <button class="nav-btn" data-page="help"><span>ⓘ</span> How to use the app</button>
+  <button class="nav-btn" data-page="plus"><span>✨</span> Use It Up Plus</button>
  </nav>
  <div class="nav-label">HOUSEHOLD</div>
  <nav><button class="nav-btn" data-page="family"><span>♡</span> Our family</button></nav>
@@ -227,6 +231,33 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
    <div class="notice">Invitations are sent by email. The invited person must accept the invitation and sign in to join your shared kitchen.</div><button class="btn outline" style="margin-top:14px" onclick="signOut()">Sign out</button>
   </div>
  </section>
+
+  <section class="page" id="page-plus">
+   <div class="grid two">
+    <div class="card">
+     <div class="eyebrow">A LITTLE MORE HELP IN YOUR KITCHEN</div>
+     <h2 style="margin:7px 0 6px;font-size:25px">Use It Up Plus ✨</h2>
+     <p class="sub">More clever kitchen help, when you need it. Try Plus free for 14 days. No card required.</p>
+     <div style="background:#eaf3e9;border-radius:14px;padding:16px;margin:16px 0">
+      <div style="font-size:11px;font-weight:850;color:#356b50;text-transform:uppercase;letter-spacing:1px">Your membership</div>
+      <div id="membershipStatus" style="font-size:21px;font-weight:850;margin:6px 0">Checking your plan…</div>
+      <div id="membershipDetail" class="sub">Your trial and membership details will appear here.</div>
+     </div>
+     <div id="membershipAction">
+      <button class="btn primary" type="button" onclick="startPlusCheckout()">Choose Plus · $5.99/month</button>
+     </div>
+     <p class="sub" style="font-size:11px;margin-top:12px">Your trial does not require a payment card and will not automatically charge you. At the end of 14 days, choose whether to subscribe. If you do nothing, your account moves to Free and your kitchen data stays yours.</p>
+    </div>
+    <div class="card">
+     <h3 style="margin-top:0">What's included in Plus?</h3>
+     <div class="food-row"><div class="food-emoji">📸</div><div class="food-info"><b>AI kitchen scanning</b><small>Recognise ingredients from fridge, pantry and freezer photos.</small></div></div>
+     <div class="food-row"><div class="food-emoji">🍲</div><div class="food-info"><b>Personalised recipe ideas</b><small>Find meals using what you already have and prioritise food marked Use soon.</small></div></div>
+     <div class="food-row"><div class="food-emoji">📅</div><div class="food-info"><b>Meal planning</b><small>Plan meals and servings around your household.</small></div></div>
+     <div class="food-row"><div class="food-emoji">🌱</div><div class="food-info"><b>Food-saving insights</b><small>See food rescued and estimated savings over time.</small></div></div>
+     <div class="notice">The membership page is ready for testing. Paid access is not activated until the Stripe checkout and payment-confirmation functions are deployed.</div>
+    </div>
+   </div>
+  </section>
 </main>
 </div>
 <div class="mobile-nav" id="mobileNav">
@@ -244,6 +275,7 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
   <div class="field" id="authNameField" style="display:none"><label>Your name</label><input id="authName" placeholder="e.g. Jamie"></div>
   <div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
   <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+  <button type="button" class="text-link" style="display:block;margin:8px 0 4px auto" onclick="forgotPassword()">Forgot password?</button>
   <button class="btn primary" id="authSubmit" style="width:100%;margin-top:6px" onclick="submitAuth()">Sign in to Use It Up</button>
   <div class="auth-error" id="authError"></div><div class="auth-status" id="authStatus"></div>
   <p style="font-size:10px;margin-top:16px">Your household data is stored in your private Supabase project. Family sharing invitations will be added in the next step.</p>
@@ -301,8 +333,57 @@ async function activateSession(session){
  cloudReady=true;
  toast('You’re signed in. Your kitchen is connected!');
  renderHome();
- if(!localStorage.getItem('uiu_onboarding_seen_v1'))setTimeout(()=>showWelcomeGuide(),450);renderList();renderFood();renderTips();
+ if(!localStorage.getItem('uiu_onboarding_seen_v1'))setTimeout(()=>showWelcomeGuide(),450);renderList();renderFood();renderTips();loadMembership();
 }
+
+let membershipRecord=null;
+async function forgotPassword(){
+ const email=$('authEmail').value.trim();
+ if(!email){authMessage('authError','Enter your email address first, then choose Forgot password?');return}
+ $('authError').style.display='none';$('authStatus').style.display='none';
+ try{
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'?reset=1'});
+  if(error)throw error;
+  authMessage('authStatus','Password reset email sent. Check your inbox and follow the secure link to choose a new password.');
+ }catch(e){authMessage('authError',e.message||'Could not send the password reset email.')}
+}
+async function loadMembership(){
+ if(!currentUser)return;
+ const statusEl=$('membershipStatus'),detailEl=$('membershipDetail'),actionEl=$('membershipAction');
+ if(!statusEl)return;
+ statusEl.textContent='Loading membership…';
+ try{
+  const {data,error}=await supabaseClient.from('uiu_memberships').select('*').eq('user_id',currentUser.id).maybeSingle();
+  if(error)throw error;
+  membershipRecord=data;
+  if(!data){statusEl.textContent='Free plan';detailEl.textContent='Your account is ready. Your 14-day Plus trial will appear once the membership setup is installed.';actionEl.innerHTML='<span class="sub">Membership setup is not complete yet.</span>';return}
+  const now=Date.now(),end=data.trial_ends_at?new Date(data.trial_ends_at).getTime():0;
+  const days=Math.max(0,Math.ceil((end-now)/86400000));
+  if(data.status==='active'){
+   statusEl.textContent='Use It Up Plus';detailEl.textContent='Your Plus membership is active.';actionEl.innerHTML='<button class="btn soft" type="button" onclick="managePlusBilling()">Manage subscription</button>';
+  }else if(data.status==='trialing'&&days>0){
+   statusEl.textContent='Your free Plus trial';detailEl.textContent=days+' day'+(days===1?'':'s')+' remaining. No payment card required.';actionEl.innerHTML='<span class="membership-pill">✨ Plus trial active</span><p class="sub" style="font-size:11px;margin-top:8px">We’ll invite you to subscribe when your trial finishes. No automatic payment.</p>';
+  }else{
+   statusEl.textContent='Free plan';detailEl.textContent='Your free trial has ended. Your kitchen data remains available. Subscribe whenever you are ready.';actionEl.innerHTML='<button class="btn primary" type="button" onclick="startPlusCheckout()">Upgrade to Plus · $5.99/month</button>';
+  }
+ }catch(e){statusEl.textContent='Membership setup pending';detailEl.textContent='The membership database setup has not been completed yet.';actionEl.innerHTML='<span class="sub">Your normal kitchen features are unaffected.</span>';console.warn('Membership load:',e)}
+}
+async function startPlusCheckout(){
+ try{
+  const {data,error}=await supabaseClient.functions.invoke('create-plus-checkout',{body:{}});
+  if(error)throw error;
+  if(!data?.url)throw new Error(data?.error||'Checkout link was not returned.');
+  location.href=data.url;
+ }catch(e){toast('Subscription checkout is not connected yet. Please finish the Stripe setup steps first.');console.error(e)}
+}
+async function managePlusBilling(){
+ try{
+  const {data,error}=await supabaseClient.functions.invoke('create-plus-portal',{body:{}});
+  if(error)throw error;if(!data?.url)throw new Error('Billing portal link was not returned.');
+  location.href=data.url;
+ }catch(e){toast('Billing management is not connected yet.')}
+}
+
 async function ensureHousehold(){
  const {data:members,error}=await supabaseClient.from('household_members').select('household_id,role').eq('user_id',currentUser.id).limit(1);
  if(error)throw error;
@@ -330,9 +411,30 @@ async function cloudDelete(table,id){if(!householdId)return;const {error}=await 
 function showWelcomeGuide(){localStorage.setItem('uiu_onboarding_seen_v1','1');openCustomModal('Welcome to Use It Up! 🥑',`<p class="sub">Your shared kitchen helper is ready. Here’s the easiest way to get going.</p><div class="onboard-list"><button onclick="closeModal();openProfile()"><span style="font-size:24px">🎨</span><span><b>1. Make your profile yours</b><small>Choose a character or add a photo</small></span></button><button onclick="closeModal();go('food');openModal('foodModal')"><span style="font-size:24px">🥬</span><span><b>2. Add what's in your fridge</b><small>Start with a few ingredients and quantities</small></span></button><button onclick="closeModal();go('list');openModal('listModal')"><span style="font-size:24px">🛒</span><span><b>3. Add your shopping</b><small>Include a product photo if it helps</small></span></button><button onclick="closeModal();go('recipes')"><span style="font-size:24px">🍲</span><span><b>4. Find something to cook</b><small>Check ingredients and adjust servings</small></span></button><button onclick="closeModal();go('help')"><span style="font-size:24px">ⓘ</span><span><b>5. Read the full guide</b><small>Learn what each section does</small></span></button></div><div class="modal-actions"><button class="btn primary" onclick="finishWelcomeGuide()">Let's get started</button></div>`)}
 function finishWelcomeGuide(){localStorage.setItem('uiu_onboarding_seen_v1','1');closeModal();go('home')}
 async function signOut(){await supabaseClient.auth.signOut();location.reload()}
+async function updateRecoveredPassword(){
+ const password=$('authPassword').value;
+ if(password.length<8)return authMessage('authError','Use at least 8 characters for your new password.');
+ try{
+  const {error}=await supabaseClient.auth.updateUser({password});
+  if(error)throw error;
+  authMessage('authStatus','Your password has been updated. You can now sign in with it.');
+  $('authSubmit').onclick=submitAuth;$('authSubmit').textContent='Sign in to Use It Up';
+  $('signInTab').style.display='';$('signUpTab').style.display='';
+  history.replaceState({},'',location.pathname);
+ }catch(e){authMessage('authError',e.message||'Could not update password.')}
+}
 async function bootAuth(){
  const {data:{session}}=await supabaseClient.auth.getSession();
- if(session){try{await activateSession(session)}catch(e){authMessage('authError','Database connection issue: '+e.message)}}
+ if(new URLSearchParams(location.search).get('reset')==='1'){
+  $('authGate').style.display='flex';
+  $('authHeading').textContent='Choose a new password';
+  $('authIntro').textContent='Enter your new password below.';
+  $('authPassword').value='';
+  $('authSubmit').textContent='Save new password';
+  $('authSubmit').onclick=updateRecoveredPassword;
+  $('signInTab').style.display='none';$('signUpTab').style.display='none';
+ }
+ if(session && new URLSearchParams(location.search).get('reset')!=='1'){try{await activateSession(session)}catch(e){authMessage('authError','Database connection issue: '+e.message)}}
  supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){location.reload()}});
 }
 
@@ -380,8 +482,8 @@ let food=load('uiu_food',seedFood), groceries=load('uiu_list',seedList), leftove
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
 function save(){localStorage.setItem('uiu_food',JSON.stringify(food));localStorage.setItem('uiu_list',JSON.stringify(groceries));localStorage.setItem('uiu_left',JSON.stringify(leftovers));}
 function $(id){return document.getElementById(id)}
-const titles={home:['Your kitchen, in good shape.','Let’s make something lovely with what you’ve got.'],list:['The family grocery list','One list, everyone in the loop.'],food:['What’s in your kitchen?','A little inventory goes a long way.'],recipes:['Something delicious starts here.','Recipes that make the most of what you have.'],photos:['Give your kitchen a quick scan.','A photo today, less guesswork at dinner.'],tips:['Little tricks, fresher food.','Make ingredients last and leftovers count.'],family:['Good things are better shared.','Your household, cooking and shopping together.'],help:['How to use Use It Up','A simple guide to your kitchen helper.']};
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=titles[page][0];$('pageSub').textContent=titles[page][1];if(page==='list')renderList();if(page==='food')renderFood();if(page==='recipes')renderRecipes();if(page==='tips')renderTips();if(page==='home')renderHome();window.scrollTo({top:0,behavior:'smooth'})}
+const titles={home:['Your kitchen, in good shape.','Let’s make something lovely with what you’ve got.'],list:['The family grocery list','One list, everyone in the loop.'],food:['What’s in your kitchen?','A little inventory goes a long way.'],recipes:['Something delicious starts here.','Recipes that make the most of what you have.'],photos:['Give your kitchen a quick scan.','A photo today, less guesswork at dinner.'],tips:['Little tricks, fresher food.','Make ingredients last and leftovers count.'],family:['Good things are better shared.','Your household, cooking and shopping together.'],help:['How to use Use It Up','A simple guide to your kitchen helper.'],plus:['Use It Up Plus','A little extra help for your kitchen.']};
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=titles[page][0];$('pageSub').textContent=titles[page][1];if(page==='list')renderList();if(page==='food')renderFood();if(page==='recipes')renderRecipes();if(page==='tips')renderTips();if(page==='home')renderHome();if(page==='plus')loadMembership();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 
 function foodEmoji(name){let n=name.toLowerCase();if(n.includes('potato'))return '🥔';if(n.includes('tomato'))return '🍅';if(n.includes('spinach')||n.includes('lettuce'))return '🥬';if(n.includes('milk'))return '🥛';if(n.includes('egg'))return '🥚';if(n.includes('carrot'))return '🥕';if(n.includes('avocado'))return '🥑';if(n.includes('banana'))return '🍌';if(n.includes('apple'))return '🍎';if(n.includes('cheese'))return '🧀';return '🥗'}
