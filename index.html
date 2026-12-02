@@ -254,11 +254,32 @@ input,select,textarea{border-radius:12px}
 .savings-metrics strong{display:block;font-size:22px;color:#315f49}
 .savings-metrics small{font-size:10px;color:#718078}
 @media(max-width:720px){.plus-brand{height:75px}.launch-tools{grid-template-columns:1fr}}
+
+/* Version 11 brand and product refinement */
+.brand-mark{width:58px;height:58px;object-fit:contain;flex:0 0 58px}
+.brand strong{font-size:22px;letter-spacing:-.9px}.brand small{font-size:9px;letter-spacing:.08em}
+.hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#23472f 0%,#326447 65%,#52754a 100%);min-height:250px}
+.hero:after{content:"";position:absolute;right:3%;bottom:-28px;width:310px;height:230px;opacity:.2;background:radial-gradient(ellipse at 50% 45%,#d9e7bd 0 5%,transparent 6%),radial-gradient(ellipse at 36% 58%,#c7d99b 0 13%,transparent 14%),radial-gradient(ellipse at 66% 55%,#c7d99b 0 13%,transparent 14%),radial-gradient(ellipse at 50% 70%,#e7a45c 0 16%,transparent 17%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.home-rewards-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0;background:linear-gradient(110deg,#f0f5e9,#fffefa)}
+.home-rewards-strip b,.home-rewards-strip small{display:block}.home-rewards-strip b{font-size:15px;margin:4px 0}.home-rewards-strip small{font-size:12px;color:var(--muted)}
+.rewards-hero{background:linear-gradient(120deg,#23472f,#47764b);color:#fff;padding:26px;border:0;overflow:hidden}
+.rewards-hero h2{font-size:clamp(24px,3vw,34px);margin:8px 0}.rewards-hero p{color:#e5efe2;max-width:620px;font-size:13px}
+.reward-total{display:flex;align-items:baseline;gap:12px;margin:18px 0 8px}.reward-total strong{font-size:44px;letter-spacing:-2px}.reward-total span{font-size:10px;letter-spacing:.12em;font-weight:800;color:#d9e7c4}
+.reward-progress{height:9px;background:#ffffff38;border-radius:99px;overflow:hidden;max-width:480px;margin:8px 0}.reward-progress div{height:100%;width:0;background:#d9e99c;border-radius:99px;transition:width .3s}
+.rewards-hero small{color:#e2edd9;font-size:11px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.reward-stats{margin:14px 0;grid-template-columns:repeat(3,minmax(0,1fr))}.reward-stats .card{display:grid;grid-template-columns:38px 1fr;align-items:center;column-gap:8px}.reward-stats .card span{grid-row:span 2;font-size:24px}.reward-stats .card b{font-size:17px}.reward-stats .card small{font-size:11px;color:var(--muted)}
+.reward-challenge{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.reward-challenge:last-child{border:0}.reward-challenge>span{font-size:25px}.reward-challenge b,.reward-challenge small{display:block}.reward-challenge b{font-size:13px}.reward-challenge small{font-size:11px;color:var(--muted);line-height:1.5;margin-top:3px}
+.challenge-track{height:7px;background:#edf0e8;border-radius:99px;margin:8px 0 4px;overflow:hidden}.challenge-track i{display:block;height:100%;width:0;background:#7da24e;border-radius:99px}
+.reward-badge{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.reward-badge:last-child{border:0}.reward-badge>span{font-size:25px}.reward-badge b,.reward-badge small{display:block}.reward-badge b{font-size:12px}.reward-badge small{font-size:10px;color:var(--muted)}
+.reward-note{font-size:10px;margin-top:12px}.reward-history-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.reward-history-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.reward-history-row strong{color:#47764b;white-space:nowrap}
+@media(max-width:720px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.brand-mark{width:46px;height:46px;flex-basis:46px}.hero{min-height:0;padding:22px 19px}.hero:after{right:-100px;opacity:.12}.home-rewards-strip{align-items:stretch;flex-direction:column}.home-rewards-strip .btn{width:100%}.reward-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.reward-stats .card{padding:10px 8px;grid-template-columns:1fr;text-align:center}.reward-stats .card span{grid-row:auto}.reward-stats .card b{font-size:14px}.reward-stats .card small{font-size:9px}.rewards-hero{padding:20px}.reward-total strong{font-size:36px}}
+@media(max-width:380px){.reward-stats{grid-template-columns:1fr}.reward-stats .card{grid-template-columns:32px 1fr;text-align:left}.reward-stats .card span{grid-row:span 2}}
 </style></head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><img class="brand-mark" src="./assets/use-it-up-mark-v10.svg" alt="Use It Up logo mark"><div><strong>use it up</strong><small>LESS WASTE. MORE YUM.</small></div></div>
+ <div class="brand"><img class="brand-mark" src="./assets/use-it-up-mark-v11.svg" alt="Use It Up logo mark"><div><strong>use it up</strong><small>LESS WASTE. MORE YUM.</small></div></div>
  <div class="nav-label">YOUR KITCHEN</div>
  <nav id="sideNav">
   <button class="nav-btn" data-page="photos"><span>📷</span> Scan my kitchen</button>
@@ -270,6 +291,7 @@ input,select,textarea{border-radius:12px}
   <button class="nav-btn" data-page="explore"><span>🛍️</span> Specials & local help</button>
   <button class="nav-btn" data-page="help"><span>ⓘ</span> How to use the app</button>
   <button class="nav-btn" data-page="plus"><span>✨</span> Use It Up Plus</button>
+  <button class="nav-btn" data-page="rewards"><span>🏆</span> Rewards & challenges</button>
  </nav>
  <div class="nav-label">HOUSEHOLD</div>
  <nav><button class="nav-btn" data-page="family"><span>♡</span> Our family</button></nav>
@@ -279,7 +301,7 @@ input,select,textarea{border-radius:12px}
  <header class="topbar"><div><div class="eyebrow" id="dateLine">A LITTLE LESS WASTE, EVERY DAY</div><h1 class="page-title" id="pageTitle">Your kitchen, in good shape.</h1><div class="sub" id="pageSub">Let's make something lovely with what you've got.</div></div><div class="top-actions"><button class="pill" onclick="enableReminders()">🔔 Reminders</button><div class="pill">🏡 <span id="memberCount">3</span> in your household</div><button class="profile" id="profileButton" title="Edit profile" onclick="openProfile()">J</button></div></header>
 
  <section class="page active" id="page-home">
-  <div class="hero"><div class="hero-content"><div class="eyebrow">TODAY'S LITTLE WIN ✨</div><h2>Good food deserves<br>another chance.</h2><p>You have ingredients waiting to become something delicious. Let's use them up before they get forgotten.</p><div class="hero-actions"><button class="btn primary" onclick="go('recipes')">Find me a recipe <span>→</span></button><button class="btn white" onclick="go('list')">Open grocery list</button></div></div></div>
+  <div class="hero"><div class="hero-content"><div class="eyebrow">TODAY'S LITTLE WIN ✨</div><h2>Good food deserves<br>another chance.</h2><p>You have ingredients waiting to become something delicious. Let's use them up before they get forgotten.</p><div class="hero-actions"><button class="btn primary" onclick="go('photos')">Scan my kitchen <span>→</span></button><button class="btn white" onclick="go('recipes')">Find a recipe</button></div></div></div>
   <div class="grid stats">
    <div class="stat"><div class="stat-top">In your kitchen <span class="stat-icon">🥦</span></div><strong id="statFood">12</strong><small>ingredients being tracked</small></div>
    <div class="stat"><div class="stat-top">Use soon <span class="stat-icon">⏰</span></div><strong id="statSoon">3</strong><small>items to enjoy in the next few days</small></div>
@@ -296,6 +318,7 @@ input,select,textarea{border-radius:12px}
    <button class="quick" onclick="go('photos')"><span>📷</span><b>Scan fridge or pantry</b><small>Start here: photograph what you have</small></button>
   </div>
   
+  <div class="card home-rewards-strip"><div><span class="eyebrow">YOUR HOUSEHOLD REWARDS</span><b>Every little food-saving win counts.</b><small>Earn points, build streaks and complete fun household challenges.</small></div><button class="btn soft small" onclick="go('rewards')">View rewards →</button></div>
   <div class="grid two launch-tools">
    <div class="card dinner-card">
     <div class="eyebrow">TONIGHT, SORTED</div>
@@ -332,7 +355,7 @@ input,select,textarea{border-radius:12px}
 
  <section class="page" id="page-recipes">
   <div class="card"><div class="section-head"><div><h3>Find your next favourite</h3><p>Recipes that fit your ingredients, time and way of eating.</p></div><span class="tag">Made for your household</span></div>
-   <div class="card ingredient-finder"><div class="section-head"><div><h3>What ingredients have you got left?</h3><p>Type a few ingredients and find recipes you can make, including small-ingredient meals.</p></div></div><textarea id="manualIngredients" rows="3" placeholder="e.g. eggs, capsicum, plain flour, cottage cheese" oninput="renderRecipes()"></textarea><div class="finder-actions"><span class="sub">Separate ingredients with commas or put each on a new line.</span><div class="finder-buttons"><button class="btn primary" type="button" onclick="findRecipesFromIngredients()">Find recipes</button><button class="text-link" type="button" onclick="clearManualIngredients()">Clear</button></div></div><label class="inventory-toggle"><input type="checkbox" id="includePantryStaples" checked onchange="renderRecipes()"> Include basic pantry staples (oil, salt, pepper)</label><div class="ai-recipe-panel"><div><b>Create something from what you have</b><small>Get fresh recipe ideas from your ingredients, even when they are an unusual combination.</small></div><button class="btn soft" type="button" onclick="createAIRecipes()">Create recipe ideas</button><p id="aiRecipeStatus" class="sub" aria-live="polite"></p></div></div>
+   <div class="card ingredient-finder"><div class="section-head"><div><h3>What ingredients have you got left?</h3><p>Type a few ingredients and find recipes you can make, including small-ingredient meals.</p></div></div><textarea id="manualIngredients" rows="3" placeholder="e.g. eggs, capsicum, plain flour, cottage cheese" oninput="renderRecipes()"></textarea><div class="finder-actions"><span class="sub">Separate ingredients with commas or put each on a new line.</span><div class="finder-buttons"><button class="btn primary" type="button" onclick="findRecipesFromIngredients()">Find recipes</button><button class="text-link" type="button" onclick="clearManualIngredients()">Clear</button></div></div><label class="inventory-toggle"><input type="checkbox" id="includePantryStaples" checked onchange="renderRecipes()"> Include basic pantry staples (oil, salt, pepper)</label><div class="ai-recipe-panel"><div><b>Create something from what you have</b><small>Get fresh recipe ideas from your ingredients, even when they are an unusual combination.</small></div><button class="btn soft" type="button" onclick="createAIRecipes()">Create 5+ recipe ideas</button><p id="aiRecipeStatus" class="sub" aria-live="polite"></p></div></div>
    <div class="toolbar"><input class="search" id="recipeSearch" placeholder="Search recipe names or ingredients…" oninput="renderRecipes()"><select class="filter" id="recipeType" onchange="renderRecipes()"><option value="all">All recipes</option><option value="Easy">Easy recipes</option><option value="Slow cooker">Slow cooker</option><option value="High protein">High protein</option><option value="Low calorie">Lower calorie</option><option value="Dairy-free">Dairy-free</option><option value="Vegan">Vegan</option><option value="Vegetarian">Vegetarian</option><option value="Gluten-free">Gluten-free</option><option value="Limited ingredients">Limited ingredients</option><option value="Baby">Baby food</option><option value="Dog">Dog treats</option><option value="Cat">Cat treats</option></select><select class="filter" id="recipeServes" onchange="renderRecipes()"><option value="all">Any servings</option><option value="1">1 serving</option><option value="2">2 servings</option><option value="3">3 servings</option><option value="4">4 servings</option><option value="5">5 servings</option><option value="6">6 servings</option><option value="7">7 servings</option><option value="8">8 servings</option></select></div>
    <div id="recipeResultsSummary" class="sub" aria-live="polite"></div><div class="grid recipe-grid" id="recipeGrid"></div>
   </div>
@@ -401,7 +424,7 @@ input,select,textarea{border-radius:12px}
 
   <section class="page" id="page-plus">
    <div class="plus-intro card">
-    <div class="plus-brand"><img src="./assets/use-it-up-logo-v10.svg" alt="Use It Up, less waste more yum"></div>
+    <div class="plus-brand"><img src="./assets/use-it-up-logo-v11.svg" alt="Use It Up, less waste more yum"></div>
     <div class="eyebrow">MORE FROM THE FOOD YOU ALREADY BUY</div>
     <h2>Make your kitchen work smarter.</h2>
     <p class="sub">Use It Up Plus brings your household's food, recipes and plans together, with more help from AI when you need it.</p>
@@ -468,6 +491,21 @@ input,select,textarea{border-radius:12px}
    </div>
   </div>
   <div class="notice" style="margin-top:16px"><b>Food safety reminder:</b> Only offer food that is safe, properly stored and within its use-by date. Contact the organisation first to confirm what it accepts. Never donate opened, spoiled or temperature-abused food.</div>
+ </section>
+
+
+ <section class="page" id="page-rewards">
+  <div class="rewards-hero card"><div class="eyebrow">SMALL WINS ADD UP</div><h2>Your household food-saving rewards</h2><p>Earn points for real food-saving actions, build streaks together and unlock household achievements.</p><div class="reward-total"><strong id="rewardPointsTotal">0</strong><span>HOUSEHOLD POINTS</span></div><div class="reward-progress"><div id="rewardProgressFill"></div></div><small id="rewardLevelText">Starting out · 500 points to Kitchen Helper</small></div>
+  <div class="grid three reward-stats"><div class="card"><span>🔥</span><b id="rewardStreak">0 days</b><small>Saving streak</small></div><div class="card"><span>🏅</span><b id="rewardBadges">0</b><small>Achievements earned</small></div><div class="card"><span>🌱</span><b id="rewardActions">0</b><small>Food-saving actions</small></div></div>
+  <div class="grid two">
+   <div class="card"><div class="section-head"><div><h3>Household challenges</h3><p>Little goals that make a real difference.</p></div></div>
+    <div class="reward-challenge"><span>🥕</span><div><b>Use it before you lose it</b><small>Log 3 ingredients used before they go to waste.</small><div class="challenge-track"><i id="challengeUseProgress"></i></div><small id="challengeUseLabel">0 of 3 completed</small></div></div>
+    <div class="reward-challenge"><span>🍲</span><div><b>Cook from your kitchen</b><small>Make 2 meals using ingredients already at home.</small><div class="challenge-track"><i id="challengeCookProgress"></i></div><small id="challengeCookLabel">0 of 2 completed</small></div></div>
+    <div class="reward-challenge"><span>💚</span><div><b>Share a little goodness</b><small>Record one suitable food donation.</small><div class="challenge-track"><i id="challengeDonateProgress"></i></div><small id="challengeDonateLabel">0 of 1 completed</small></div></div>
+   </div>
+   <div class="card"><div class="section-head"><div><h3>Your achievements</h3><p>Earned by actions, not just opening the app.</p></div></div><div id="rewardBadgeList" class="reward-badges"></div><p class="sub reward-note">Points are for motivation only. They are not cash, discounts or a monetary value.</p></div>
+  </div>
+  <div class="card"><div class="section-head"><div><h3>Recent rewards</h3><p>See how your household earned its points.</p></div></div><div id="rewardHistory" class="reward-history"><div class="empty">Your food-saving wins will appear here.</div></div></div>
  </section>
 
 </main>
@@ -672,7 +710,7 @@ const seedList=[
  {id:3,name:'Oat milk',qty:'1 carton',by:'Sam',done:false},
  {id:4,name:'Dishwashing liquid',qty:'1',by:'Morgan',done:true}
 ];
-const recipes=[
+let recipes=[
  {id:'stew',name:'Cosy tomato & chickpea stew',emoji:'🍅',time:'25 min',difficulty:'Easy',serves:4,types:['Easy','Dairy-free','Vegan','Low calorie'],desc:'A warming one-pot dinner with tomatoes, chickpeas and greens.',ingredients:['Ripe tomatoes','Chickpeas','Baby spinach','Onion','Garlic'],amounts:[500,400,80,1,2],units:['g','g','g','each','cloves'],steps:['Soften onion and garlic in a little oil.','Add chopped tomatoes and chickpeas with a splash of water.','Simmer for 15 minutes, then stir through spinach.','Season to taste and serve with rice or toast.'],bg:''},
  {id:'frittata',name:'Fridge-clear-out frittata',emoji:'🍳',time:'20 min',difficulty:'Easy',serves:4,types:['Easy','High protein','Low calorie'],desc:'A flexible egg dinner for odds and ends of vegetables.',ingredients:['Eggs','Baby spinach','Tomatoes','Cheese'],amounts:[6,80,150,80],units:['each','g','g','g'],steps:['Heat oven-safe pan and wilt spinach.','Whisk eggs, add chopped tomatoes and any suitable vegetables.','Pour into pan and cook gently until nearly set.','Finish under a grill until cooked through.'],bg:'greenbg'},
  {id:'slow',name:'Slow cooker lemon chicken',emoji:'🍋',time:'6 hr',difficulty:'Slow cooker',serves:6,types:['Slow cooker','High protein','Dairy-free'],desc:'Set-and-forget chicken with lemon, herbs and vegetables.',ingredients:['Chicken thighs','Lemons','Carrots','Potatoes','Stock'],amounts:[800,2,300,600,300],units:['g','each','g','g','ml'],steps:['Add vegetables and chicken to slow cooker.','Add lemon juice, zest, herbs and stock.','Cook according to your appliance guidance until chicken is thoroughly cooked.','Check the centre is piping hot and serve.'],bg:'pinkbg'},
@@ -721,8 +759,8 @@ let food=load('uiu_food',seedFood), groceries=load('uiu_list',seedList), leftove
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
 function save(){localStorage.setItem('uiu_food',JSON.stringify(food));localStorage.setItem('uiu_list',JSON.stringify(groceries));localStorage.setItem('uiu_left',JSON.stringify(leftovers));}
 function $(id){return document.getElementById(id)}
-const titles={home:['Your kitchen, in good shape.','Let’s make something lovely with what you’ve got.'],list:['The family grocery list','One list, everyone in the loop.'],food:['What’s in your kitchen?','A little inventory goes a long way.'],recipes:['Something delicious starts here.','Recipes that make the most of what you have.'],photos:['Give your kitchen a quick scan.','A photo today, less guesswork at dinner.'],tips:['Little tricks, fresher food.','Make ingredients last and leftovers count.'],family:['Good things are better shared.','Your household, cooking and shopping together.'],help:['How to use Use It Up','A simple guide to your kitchen helper.'],plus:['Use It Up Plus','A little extra help for your kitchen.'],explore:['Shop smarter and help locally','Weekly catalogues, nearby food shops and community support.']};
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=titles[page][0];$('pageSub').textContent=titles[page][1];if(page==='list')renderList();if(page==='food')renderFood();if(page==='recipes')renderRecipes();if(page==='tips')renderTips();if(page==='home')renderHome();if(page==='plus')loadMembership();window.scrollTo({top:0,behavior:'smooth'})}
+const titles={home:['Your kitchen, in good shape.','Let’s make something lovely with what you’ve got.'],list:['The family grocery list','One list, everyone in the loop.'],food:['What’s in your kitchen?','A little inventory goes a long way.'],recipes:['Something delicious starts here.','Recipes that make the most of what you have.'],photos:['Give your kitchen a quick scan.','A photo today, less guesswork at dinner.'],tips:['Little tricks, fresher food.','Make ingredients last and leftovers count.'],family:['Good things are better shared.','Your household, cooking and shopping together.'],help:['How to use Use It Up','A simple guide to your kitchen helper.'],plus:['Use It Up Plus','A little extra help for your kitchen.'],explore:['Shop smarter and help locally','Weekly catalogues, nearby food shops and community support.'],rewards:['Rewards & challenges','Celebrate the good food your household saves.']};
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=titles[page][0];$('pageSub').textContent=titles[page][1];if(page==='list')renderList();if(page==='food')renderFood();if(page==='recipes')renderRecipes();if(page==='tips')renderTips();if(page==='home')renderHome();if(page==='plus')loadMembership();if(page==='rewards')renderRewards();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 
 function foodEmoji(name){let n=name.toLowerCase();if(n.includes('potato'))return '🥔';if(n.includes('tomato'))return '🍅';if(n.includes('spinach')||n.includes('lettuce'))return '🥬';if(n.includes('milk'))return '🥛';if(n.includes('egg'))return '🥚';if(n.includes('carrot'))return '🥕';if(n.includes('avocado'))return '🥑';if(n.includes('banana'))return '🍌';if(n.includes('apple'))return '🍎';if(n.includes('cheese'))return '🧀';if(n.includes('capsicum'))return '🫑';if(n.includes('zucchini'))return '🥒';if(n.includes('rocket'))return '🌿';if(n.includes('coriander'))return '🌿';return '•'}
@@ -781,10 +819,10 @@ async function createAIRecipes(){
   if(!window.supabaseClient?.functions?.invoke)throw new Error('Please sign in first. AI recipe creation needs your secure account connection.');
   const category=$('recipeType')?.value||'all';
   const servings=Number($('recipeServes')?.value)||2;
-  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients,category,servings,locale:'en-AU'}});
+  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients,category,servings,locale:'en-AU',minRecipes:5,maxRecipes:8}});
   if(error)throw new Error(error.message||'The recipe service could not be reached.');
   if(data?.message&&!data?.recipes?.length)throw new Error(data.message);
-  if(!Array.isArray(data?.recipes)||!data.recipes.length)throw new Error('The AI could not find a sensible recipe for that combination. Try adding one or two more ingredients.');
+  if(!Array.isArray(data?.recipes)||!data.recipes.length)throw new Error(data?.message||'The AI could not find a sensible recipe for that combination. Try adding one or two more ingredients.');
   const generated=data.recipes.map((r,i)=>({
    ...r,id:'ai-'+Date.now()+'-'+i,
    name:String(r.name||'New recipe idea'),desc:String(r.desc||'Created from your ingredients.'),
@@ -797,14 +835,14 @@ async function createAIRecipes(){
   if(!generated.length)throw new Error('The AI returned incomplete recipes. Please try again.');
   recipes=[...generated,...recipes];
   renderRecipes();
-  $('recipeResultsSummary').textContent=`AI created ${generated.length} new recipe ideas using your ingredients. Review the ingredients and any extras before cooking.`;
-  if(status)status.textContent=`Created ${generated.length} fresh recipe ideas. Select a recipe to see quantities, instructions and what you may still need.`;
+  $('recipeResultsSummary').textContent=`AI created ${generated.length} fresh recipe ideas. It returns 5–8 where that many sensible options exist; it will not pad the list with unsuitable recipes. Review extras before cooking.`;
+  if(status)status.textContent=`Created ${generated.length} fresh recipe ideas. ${data?.message||'Five or more are targeted whenever enough sensible options exist.'} Select one for quantities, instructions and missing ingredients.`;
   $('recipeGrid').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){
   if(status)status.textContent='Recipe creation could not complete: '+(e.message||'Unknown service error')+'. Your existing recipes are still available.';
   console.error('AI recipe creation failed:',e);
  }finally{
-  if(button){button.disabled=false;button.textContent='Create recipe ideas'}
+  if(button){button.disabled=false;button.textContent='Create 5+ recipe ideas'}
  }
 }
 
@@ -828,9 +866,15 @@ async function saveSavingLog(){
  if(!name)return toast('Add a food description first');
  try{
   const entry={event_type:kind,description:name,estimated_value:value,event_date:new Date().toISOString().slice(0,10),created_by:currentUser.id};
-  await cloudInsert('food_saving_events',entry);
-  closeModal();await renderSavingsStats();toast('Food-saving win recorded');
- }catch(e){toast('Could not save this yet. Apply the food-saving database migration first.')}
+  const saved=await cloudInsert('food_saving_events',entry);
+  closeModal();await renderSavingsStats();
+  try{
+   const action=kind==='donated'?'donated_food':'saved_food';
+   const reward=await awardUseItUpPoints(action,`${kind==='donated'?'Donated':'Used'}: ${name}`,saved?.id||crypto.randomUUID());
+   await renderRewards();
+   toast(`Food-saving win recorded${reward?.points_awarded?` · +${reward.points_awarded} points`:''}`);
+  }catch(rewardError){toast('Food-saving win saved. Rewards will activate after the Version 11 migration is installed.')}
+ }catch(e){toast('Could not save this yet. Check your household database connection.')}
 }
 async function renderSavingsStats(){
  try{
@@ -841,6 +885,57 @@ async function renderSavingsStats(){
   $('savedUsedCount').textContent=used.length;$('savedDonatedCount').textContent=donated.length;
   $('savedEstimate').textContent='$'+rows.reduce((n,x)=>n+(Number(x.estimated_value)||0),0).toFixed(0);
  }catch(e){$('savedUsedCount').textContent='—';$('savedDonatedCount').textContent='—';$('savedEstimate').textContent='—';}
+}
+
+async function awardUseItUpPoints(action,description,referenceKey){
+ if(!currentUser||!householdId||!supabaseClient?.rpc)throw new Error('Your household account is not connected.');
+ const {data,error}=await supabaseClient.rpc('award_useitup_points',{
+  p_action:action,p_description:description,p_reference_key:String(referenceKey||crypto.randomUUID())
+ });
+ if(error)throw error;
+ return Array.isArray(data)?data[0]:data;
+}
+async function recordRecipeCooked(id){
+ const recipe=recipes.find(r=>r.id===id);if(!recipe)return;
+ try{
+  const result=await awardUseItUpPoints('cooked_recipe',`Cooked ${recipe.name}`,crypto.randomUUID());
+  closeModal();toast(result?.points_awarded?`Lovely work! +${result.points_awarded} household points.`:'This cooking win has already been recorded.');
+  await renderRewards();
+ }catch(e){toast('Could not award points yet. The Version 11 rewards migration needs to be installed.')}
+}
+async function renderRewards(){
+ const blank='<div class="empty">No rewards yet. Log a food-saving win or cook a recipe to get started.</div>';
+ try{
+  if(!householdId){$('rewardHistory').innerHTML=blank;return}
+  const {data,error}=await supabaseClient.from('uiu_reward_events').select('action,description,points,created_at,user_id').eq('household_id',householdId).order('created_at',{ascending:false}).limit(100);
+  if(error)throw error;
+  const rows=data||[],total=rows.reduce((n,r)=>n+(Number(r.points)||0),0);
+  const used=rows.filter(r=>r.action==='saved_food').length,cooked=rows.filter(r=>r.action==='cooked_recipe').length,donated=rows.filter(r=>r.action==='donated_food').length;
+  const level=total>=2000?'Food Saving Champion':total>=1000?'Waste Warrior':total>=500?'Kitchen Helper':'Fresh Start';
+  const next=total>=2000?2500:total>=1000?2000:total>=500?1000:500,base=next===2500?2000:next===2000?1000:next===1000?500:0;
+  $('rewardPointsTotal').textContent=total.toLocaleString('en-AU');
+  $('rewardProgressFill').style.width=Math.max(0,Math.min(100,((total-base)/(next-base))*100))+'%';
+  $('rewardLevelText').textContent=`${level} · ${Math.max(0,next-total)} points to next level`;
+  $('rewardActions').textContent=rows.length;
+  const badges=[{name:'First food win',icon:'🥕',desc:'Record your first food-saving action',earned:rows.length>=1},{name:'Home Cook',icon:'🍲',desc:'Cook a recipe using your kitchen',earned:cooked>=1},{name:'Waste Warrior',icon:'🌱',desc:'Record five food-saving actions',earned:used>=5},{name:'Kind Neighbour',icon:'💚',desc:'Record a food donation',earned:donated>=1},{name:'Kitchen Champion',icon:'🏆',desc:'Reach 500 household points',earned:total>=500}];
+  $('rewardBadges').textContent=badges.filter(b=>b.earned).length;
+  $('rewardStreak').textContent=calculateRewardStreak(rows)+' days';
+  $('rewardBadgeList').innerHTML=badges.map(b=>`<div class="reward-badge"><span>${b.icon}</span><div><b>${b.name} ${b.earned?'✓':''}</b><small>${b.desc}</small></div><span class="tag ${b.earned?'':'muted'}">${b.earned?'Earned':'Locked'}</span></div>`).join('');
+  const update=(id,count,target)=>{const el=$(id);if(el)el.style.width=Math.min(100,count/target*100)+'%'};
+  update('challengeUseProgress',used,3);$('challengeUseLabel').textContent=`${Math.min(used,3)} of 3 completed`;
+  update('challengeCookProgress',cooked,2);$('challengeCookLabel').textContent=`${Math.min(cooked,2)} of 2 completed`;
+  update('challengeDonateProgress',donated,1);$('challengeDonateLabel').textContent=`${Math.min(donated,1)} of 1 completed`;
+  $('rewardHistory').innerHTML=rows.length?rows.map(r=>`<div class="reward-history-row"><div><b>${esc(r.description||'Food-saving win')}</b><small>${new Date(r.created_at).toLocaleDateString('en-AU')}</small></div><strong>+${Number(r.points)||0} pts</strong></div>`).join(''):blank;
+ }catch(e){
+  $('rewardHistory').innerHTML='<div class="notice">Rewards need the Version 11 Supabase migration to be run before points can be collected.</div>';
+  console.warn('Rewards are not configured yet:',e);
+ }
+}
+function calculateRewardStreak(rows){
+ const days=new Set(rows.map(r=>new Date(r.created_at).toISOString().slice(0,10)));
+ let streak=0,d=new Date();d.setHours(0,0,0,0);
+ while(days.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1)}
+ return streak;
 }
 function ingredientAliases(value){let n=String(value||'').toLowerCase().trim().replace(/\s+/g,' ');const a={'courgette':'zucchini','bell pepper':'capsicum','sweet pepper':'capsicum','red pepper':'capsicum','green pepper':'capsicum','arugula':'rocket','rocket leaves':'rocket','cilantro':'coriander','aubergine':'eggplant','yoghurt':'yogurt','all purpose flour':'plain flour','all-purpose flour':'plain flour','chick peas':'chickpeas','spring onion':'spring onions','scallion':'spring onions','green onion':'spring onions','ground beef':'beef mince','minced beef':'beef mince','ground pork':'pork mince','powdered sugar':'icing sugar','heavy cream':'thickened cream'};return a[n]||n;}
 function normFood(value){return ingredientAliases(value).toLowerCase().replace(/\b(fresh|raw|cooked|chopped|diced|sliced|grated|large|small|ripe|plain|canned|tinned)\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\btomatoes\b/g,'tomato').replace(/\beggs\b/g,'egg').replace(/\bcarrots\b/g,'carrot').replace(/\bpotatoes\b/g,'potato').replace(/\bapples\b/g,'apple').replace(/\bbananas\b/g,'banana').replace(/\bonions\b/g,'onion').replace(/\bcapsicums\b/g,'capsicum');}
@@ -862,7 +957,7 @@ function previewProfilePhoto(e){profilePhotoFile=e.target.files?.[0]||null;if(!p
 async function saveProfile(){let display_name=$('profileName').value.trim();try{let avatar_url=currentUser.user_metadata?.avatar_url||'',avatar_choice=currentUser.user_metadata?.avatar_choice||'';if(profilePhotoFile){avatar_url=await uploadImage(profilePhotoFile,'profile');avatar_choice=''}else{let selected=document.querySelector('.avatar-choice.selected');if(selected){avatar_choice=selected.dataset.avatar||'';avatar_url=''}}let {data,error}=await supabaseClient.auth.updateUser({data:{display_name,avatar_url,avatar_choice}});if(error)throw error;currentUser=data.user;renderSidebarAvatar();$('familyProfileName').textContent=display_name||currentUser.email;closeModal();toast('Profile updated')}catch(e){toast('Profile could not be updated: '+e.message)}}
 function openInvite(){openCustomModal('Invite someone to your kitchen',`<div class="profile-form"><p class="sub">Send a household invitation by email. The person will need to accept it and create or sign in to their Use It Up account.</p><div class="field"><label>Family member email</label><input id="inviteEmail" type="email" placeholder="family@example.com"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="sendHouseholdInvite()">Send invitation</button></div></div>`)}
 async function sendHouseholdInvite(){let email=$('inviteEmail').value.trim();if(!email)return toast('Enter an email address');try{let {data,error}=await supabaseClient.functions.invoke('invite-household-member',{body:{email}});if(error)throw error;closeModal();toast('Invitation sent to '+email)}catch(e){toast('Invitation service is not deployed yet. See the setup guide included with this update.')}}
-function openRecipe(id){let r=recipes.find(x=>x.id===id);if(!r)return;let selected=Number($('recipeServes')?.value)||people||r.serves;selected=Math.max(1,Math.min(20,selected));let scale=selected/r.serves,match=recipeMatch(r);let amountList=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'';let shown=amt===undefined?x:((amt*scale)%1===0?(amt*scale):Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('');openCustomModal(r.name,`<div style="height:12px;background:#edf2e8;border-radius:12px;margin-bottom:14px"></div><p class="sub">${r.time} · ${r.difficulty} · Ingredient amounts scale with servings</p><div class="serving-control"><b>Servings</b><button onclick="changeRecipeServings(-1,'${r.id}')">−</button><strong id="recipeServingValue">${selected}</strong><button onclick="changeRecipeServings(1,'${r.id}')">+</button></div><h4>Ingredients</h4><ul>${amountList}</ul><h4>Let's make it</h4><ol>${r.steps.map(x=>`<li style="padding:5px 0;font-size:13px;line-height:1.5">${x}</li>`).join('')}</ol>${r.safety?`<div class="notice"><b>Safety note:</b> ${r.safety}</div>`:''}<div class="modal-actions"><button class="btn outline" onclick="closeModal()">Close</button><button class="btn primary" onclick="addRecipeMissing('${r.id}')">Add missing ingredients</button></div>`)}
+function openRecipe(id){let r=recipes.find(x=>x.id===id);if(!r)return;let selected=Number($('recipeServes')?.value)||people||r.serves;selected=Math.max(1,Math.min(20,selected));let scale=selected/r.serves,match=recipeMatch(r);let amountList=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'';let shown=amt===undefined?x:((amt*scale)%1===0?(amt*scale):Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('');openCustomModal(r.name,`<div style="height:12px;background:#edf2e8;border-radius:12px;margin-bottom:14px"></div><p class="sub">${r.time} · ${r.difficulty} · Ingredient amounts scale with servings</p><div class="serving-control"><b>Servings</b><button onclick="changeRecipeServings(-1,'${r.id}')">−</button><strong id="recipeServingValue">${selected}</strong><button onclick="changeRecipeServings(1,'${r.id}')">+</button></div><h4>Ingredients</h4><ul>${amountList}</ul><h4>Let's make it</h4><ol>${r.steps.map(x=>`<li style="padding:5px 0;font-size:13px;line-height:1.5">${x}</li>`).join('')}</ol>${r.safety?`<div class="notice"><b>Safety note:</b> ${r.safety}</div>`:''}<div class="modal-actions"><button class="btn outline" onclick="closeModal()">Close</button><button class="btn soft" onclick="recordRecipeCooked('${r.id}')">I cooked this +20 pts</button><button class="btn primary" onclick="addRecipeMissing('${r.id}')">Add missing ingredients</button></div>`)}
 function changeRecipeServings(delta,id){let el=$('recipeServingValue');let next=Math.max(1,Math.min(20,Number(el.textContent)+delta));$('recipeServes').value='all';let r=recipes.find(x=>x.id===id);if(!r)return;let scale=next/r.serves;el.textContent=next;let ul=$('modalContent').querySelector('ul');ul.innerHTML=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'',shown=amt===undefined?x:((amt*scale)%1===0?amt*scale:Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('')}
 async function addRecipeMissing(id){let r=recipes.find(x=>x.id===id);let have=food.map(x=>x.name.toLowerCase());let missing=r.ingredients.filter(x=>!have.includes(x.toLowerCase()));for(const n of missing){try{let row=await cloudInsert('grocery_items',{name:n,quantity:'',added_by:currentUser.id});groceries.push({id:row.id,name:n,qty:'',by:'You',done:false})}catch(e){}}save();closeModal();toast(missing.length?missing.length+' missing ingredients added to your shared list':'You already have all listed ingredients!');renderList()}
 function renderTips(){$('tipsGrid').innerHTML=tips.map(t=>`<div class="tip"><div class="tip-icon">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p></div>`).join('');renderReminders();$('leftoverList').innerHTML=leftovers.length?leftovers.map(x=>`<div class="food-row"><div class="food-emoji">🍱</div><div class="food-info"><b>${esc(x.name)}</b><small>Made ${esc(x.date)} · ${esc(x.note)}</small></div><button class="text-link" onclick="deleteLeft(${x.id})">×</button></div>`).join(''):'<div class="empty">No leftovers saved yet. Add them after your next meal.</div>'}
