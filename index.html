@@ -37,7 +37,10 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
 @media(max-width:720px){.app{display:block}.sidebar{display:none}main{padding:20px 15px 90px}.topbar{margin-bottom:20px}.top-actions .pill{display:none}.hero{padding:23px;min-height:210px}.hero:after{right:0;font-size:100px}.two{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr 1fr}.recipe-grid{grid-template-columns:1fr 1fr}.tips-grid{grid-template-columns:1fr 1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{background:none;color:#78847b;font-size:10px;display:grid;gap:3px;justify-items:center;padding:4px}.mobile-nav span{font-size:19px}.mobile-nav .active{color:var(--green);font-weight:800}.household-panel{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.recipe-grid{grid-template-columns:1fr 1fr}.recipe-cover{height:100px}.recipe-cover{font-size:43px}.recipe-body{padding:11px}.recipe-body h4{font-size:13px}.recipe-meta{font-size:9px}.tips-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
 </style>
-<link rel="manifest" href="manifest.webmanifest"></head>
+<link rel="manifest" href="manifest.webmanifest"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.auth-gate{position:fixed;inset:0;background:rgba(31,48,38,.58);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}.auth-card{width:min(440px,100%);background:#fffefa;border-radius:26px;padding:28px;box-shadow:0 25px 90px #15271d55}.auth-card .brand{padding:0;margin-bottom:22px}.auth-card h2{font-size:25px;letter-spacing:-1px;margin:6px 0}.auth-card p{font-size:13px;color:#748078;line-height:1.55}.auth-tabs{display:flex;background:#f1f2ea;padding:4px;border-radius:12px;margin:18px 0}.auth-tabs button{flex:1;padding:9px;border-radius:9px;background:transparent;color:#66736a;font-weight:700}.auth-tabs button.active{background:white;color:#356b50;box-shadow:0 2px 8px #243b2c12}.auth-error{font-size:12px;color:#a34d3f;background:#fff0ed;padding:10px 12px;border-radius:10px;display:none;margin-top:10px}.auth-status{font-size:12px;color:#356b50;background:#e3efe5;padding:10px 12px;border-radius:10px;display:none;margin-top:10px}
+</style></head>
 <body>
 <div class="app">
 <aside class="sidebar">
@@ -130,7 +133,7 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
    <div class="member"><div class="avatar">J</div><div><b>Jamie</b><small>You · Household admin</small></div><span class="tag" style="margin-left:auto">You</span></div>
    <div class="member"><div class="avatar">M</div><div><b>Morgan</b><small>Can add and tick off groceries</small></div></div>
    <div class="member"><div class="avatar">S</div><div><b>Sam</b><small>Can add and tick off groceries</small></div></div>
-   <div class="notice">This is a local preview. Real invitations, simultaneous list updates and private household accounts require the online backend.</div>
+   <div class="notice">You are using your Supabase household account. Real invitations for additional family members are the next connection step.</div><button class="btn outline" style="margin-top:14px" onclick="signOut()">Sign out</button>
   </div>
  </section>
 </main>
@@ -139,8 +142,103 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
  <button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="list"><span>☑</span>List</button><button data-page="food"><span>🥬</span>Food</button><button data-page="recipes"><span>🍲</span>Recipes</button><button data-page="family"><span>♡</span>Family</button>
 </div>
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Add item</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalContent"></div></div></div>
+
+<div class="auth-gate" id="authGate">
+ <div class="auth-card">
+  <div class="brand"><div class="logo">🥕</div><div><strong>use it up</strong><small>YOUR KITCHEN, TOGETHER</small></div></div>
+  <div class="eyebrow">WELCOME TO YOUR KITCHEN</div>
+  <h2 id="authHeading">Your kitchen, wherever you are.</h2>
+  <p id="authIntro">Create an account or sign in to access your household's shared food inventory and grocery list.</p>
+  <div class="auth-tabs"><button id="signInTab" class="active" onclick="setAuthMode('signin')">Sign in</button><button id="signUpTab" onclick="setAuthMode('signup')">Create account</button></div>
+  <div class="field" id="authNameField" style="display:none"><label>Your name</label><input id="authName" placeholder="e.g. Jamie"></div>
+  <div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+  <button class="btn primary" id="authSubmit" style="width:100%;margin-top:6px" onclick="submitAuth()">Sign in to Use It Up</button>
+  <div class="auth-error" id="authError"></div><div class="auth-status" id="authStatus"></div>
+  <p style="font-size:10px;margin-top:16px">Your household data is stored in your private Supabase project. Family sharing invitations will be added in the next step.</p>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
+/* Supabase connection. The publishable key is intended for browser use.
+   Database Row Level Security protects household records. */
+const SUPABASE_URL = 'https://iqjawdrekljkazqtxier.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5ZfYXdtrP7HlpXcJebgCgw_MxMw5Ihr';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null, householdId=null, authMode='signin', cloudReady=false;
+
+function setAuthMode(mode){
+ authMode=mode;
+ $('signInTab').classList.toggle('active',mode==='signin');
+ $('signUpTab').classList.toggle('active',mode==='signup');
+ $('authNameField').style.display=mode==='signup'?'grid':'none';
+ $('authHeading').textContent=mode==='signup'?'Let’s set up your kitchen.':'Your kitchen, wherever you are.';
+ $('authIntro').textContent=mode==='signup'?'Create your own account. You can invite the rest of your household once your account is ready.':'Sign in to access your household’s shared food inventory and grocery list.';
+ $('authSubmit').textContent=mode==='signup'?'Create my account':'Sign in to Use It Up';
+ $('authError').style.display='none';$('authStatus').style.display='none';
+}
+function authMessage(id,msg){$(id).textContent=msg;$(id).style.display='block'}
+async function submitAuth(){
+ const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName').value.trim();
+ $('authError').style.display='none';$('authStatus').style.display='none';
+ if(!email||!password)return authMessage('authError','Enter your email address and password.');
+ if(password.length<8)return authMessage('authError','Please use a password with at least 8 characters.');
+ $('authSubmit').disabled=true;$('authSubmit').textContent='Please wait…';
+ try{
+  if(authMode==='signup'){
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0]}}});
+   if(error)throw error;
+   if(!data.session){authMessage('authStatus','Account created. Check your email for the confirmation link, then return here and sign in.');}
+   else {await activateSession(data.session);}
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;await activateSession(data.session);
+  }
+ }catch(e){authMessage('authError',e.message||'Could not sign in. Please try again.')}
+ finally{$('authSubmit').disabled=false;$('authSubmit').textContent=authMode==='signup'?'Create my account':'Sign in to Use It Up'}
+}
+async function activateSession(session){
+ if(!session)return;
+ currentUser=session.user;
+ await ensureHousehold();
+ await loadCloudData();
+ $('authGate').style.display='none';
+ cloudReady=true;
+ toast('You’re signed in. Your kitchen is connected!');
+ renderHome();renderList();renderFood();renderTips();
+}
+async function ensureHousehold(){
+ const {data:members,error}=await supabaseClient.from('household_members').select('household_id,role').eq('user_id',currentUser.id).limit(1);
+ if(error)throw error;
+ if(members&&members.length){householdId=members[0].household_id;return}
+ const {data:h,error:he}=await supabaseClient.from('households').insert({name:'My Household',created_by:currentUser.id}).select('id').single();
+ if(he)throw he;
+ const {error:me}=await supabaseClient.from('household_members').insert({household_id:h.id,user_id:currentUser.id,role:'owner'});
+ if(me)throw me;householdId=h.id;
+}
+async function loadCloudData(){
+ const [fr,gr,lr]=await Promise.all([
+  supabaseClient.from('pantry_items').select('*').eq('household_id',householdId).order('created_at',{ascending:false}),
+  supabaseClient.from('grocery_items').select('*').eq('household_id',householdId).order('created_at',{ascending:true}),
+  supabaseClient.from('leftovers').select('*').eq('household_id',householdId).order('created_at',{ascending:false})
+ ]);
+ if(fr.error)throw fr.error;if(gr.error)throw gr.error;if(lr.error)throw lr.error;
+ food=(fr.data||[]).map(x=>({id:x.id,name:x.name,qty:x.quantity||'',place:x.storage_location,dueDate:x.use_by||'',due:x.use_by||'No date set',note:x.storage_note||'',emoji:x.emoji||foodEmoji(x.name),status:x.use_by?'soon':''}));
+ groceries=(gr.data||[]).map(x=>({id:x.id,name:x.name,qty:x.quantity||'',by:x.added_by===currentUser.id?'You':'Household member',done:x.is_collected}));
+ leftovers=(lr.data||[]).map(x=>({id:x.id,name:x.name,date:x.made_on,note:x.storage_note||''}));
+ save();
+}
+async function cloudInsert(table,row){if(!householdId||!currentUser)return;const {data,error}=await supabaseClient.from(table).insert({...row,household_id:householdId}).select().single();if(error){toast('Cloud save failed: '+error.message);throw error}return data}
+async function cloudUpdate(table,id,values){if(!householdId)return;const {error}=await supabaseClient.from(table).update(values).eq('id',id).eq('household_id',householdId);if(error)toast('Cloud update failed: '+error.message)}
+async function cloudDelete(table,id){if(!householdId)return;const {error}=await supabaseClient.from(table).delete().eq('id',id).eq('household_id',householdId);if(error)toast('Cloud delete failed: '+error.message)}
+async function signOut(){await supabaseClient.auth.signOut();location.reload()}
+async function bootAuth(){
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(session){try{await activateSession(session)}catch(e){authMessage('authError','Database connection issue: '+e.message)}}
+ supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){location.reload()}});
+}
+
 const seedFood=[
  {id:1,name:'Baby spinach',qty:'1 bag',place:'Fridge',emoji:'🥬',due:'Today',status:'soon'},
  {id:2,name:'Ripe tomatoes',qty:'4',place:'Fridge',emoji:'🍅',due:'Tomorrow',status:'soon'},
@@ -193,19 +291,19 @@ function foodDueLabel(x){if(!x.dueDate)return x.due||'No date set';let d=dateDif
 function renderReminders(){let dated=food.filter(x=>x.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));$('reminderList').innerHTML=dated.length?dated.map(x=>`<div class="food-row"><div class="food-emoji">${x.emoji||'🥗'}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.place)} · ${esc(foodDueLabel(x))}</small></div><span class="tag ${isDueSoon(x)?'warn':''}">${dateDiff(x.dueDate)<0?'Check this item':'Use soon'}</span></div>`).join(''):'<div class="empty">Add use-by dates to ingredients and they will appear here.</div>'}
 async function enableReminders(){if(!('Notification' in window)){toast('This browser does not support notifications.');return}let permission=Notification.permission;if(permission==='default')permission=await Notification.requestPermission();if(permission!=='granted'){toast('Notifications were not enabled. You can still see reminders in the app.');return}toast('Browser notifications enabled while Use It Up is open.');sendDueNotifications()}
 function sendDueNotifications(){if(!('Notification' in window)||Notification.permission!=='granted')return;let today=new Date().toISOString().slice(0,10);food.filter(x=>x.dueDate&&x.dueDate<=today).forEach(x=>{let key='uiu_notified_'+x.id+'_'+today;if(!localStorage.getItem(key)){new Notification('Use It Up: '+x.name,{body:'This item is due for attention. Check your fridge or pantry.'});localStorage.setItem(key,'1')}})}
-function addPhotoIngredients(){let raw=$('photoIngredients')?.value||'';let names=raw.split(',').map(x=>x.trim()).filter(Boolean);if(!names.length)return toast('Type the ingredients you can see first');names.forEach(n=>food.unshift({id:Date.now()+Math.random(),name:n,qty:'1',place:'Fridge',emoji:foodEmoji(n),dueDate:'',due:'Added from photo notes',note:storageAdvice(n,'Fridge'),status:''}));save();$('photoIngredients').value='';renderFood();renderHome();toast(names.length+' ingredients added. Please check quantities and storage.')}
+async function addPhotoIngredients(){let raw=$('photoIngredients')?.value||'';let names=raw.split(',').map(x=>x.trim()).filter(Boolean);if(!names.length)return toast('Type the ingredients you can see first');let added=0;for(const n of names){try{let note=storageAdvice(n,'Fridge'),emoji=foodEmoji(n);let row=await cloudInsert('pantry_items',{name:n,quantity:'1',storage_location:'Fridge',storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:n,qty:'1',place:'Fridge',emoji,due:'Added from photo notes',note,status:''});added++}catch(e){}}save();$('photoIngredients').value='';renderFood();renderHome();toast(added+' ingredients added to your kitchen. Check quantities.')}
 
 function renderHome(){let soon=food.filter(x=>x.status==='soon'||isDueSoon(x));$('statFood').textContent=food.length;$('statSoon').textContent=soon.length;$('statList').textContent=groceries.filter(x=>!x.done).length;$('statPeople').textContent=people;$('memberCount').textContent=people;$('listBadge').textContent=groceries.filter(x=>!x.done).length;$('soonList').innerHTML=soon.slice(0,4).map(x=>`<div class="food-row"><div class="food-emoji">${x.emoji||'🥗'}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}</small></div><span class="tag warn">${esc(x.due||'Use soon')}</span></div>`).join('')||'<div class="empty">Nothing urgent. Nice work! 🌿</div>'}
 function renderList(){let q=($('listSearch')?.value||'').toLowerCase(),f=$('listFilter')?.value||'all';let arr=groceries.filter(x=>x.name.toLowerCase().includes(q)&&(f==='all'||(f==='mine'&&x.by==='Jamie')||(f==='open'&&!x.done)||(f==='done'&&x.done)));$('groceryList').innerHTML=arr.length?arr.map(x=>`<div class="list-item"><button class="check ${x.done?'done':''}" onclick="toggleList(${x.id})">${x.done?'✓':''}</button><div class="list-copy"><b class="${x.done?'done-text':''}">${esc(x.name)}</b><small>${esc(x.qty||'Add quantity')}</small></div><span class="added-by">${esc(x.by||'Household')}</span><button class="text-link" onclick="deleteList(${x.id})">×</button></div>`).join(''):'<div class="empty">Your list is clear. Add something when you run low! 🛒</div>';renderHome()}
-function toggleList(id){let x=groceries.find(x=>x.id===id);if(x)x.done=!x.done;save();renderList();toast(x.done?'Marked as collected':'Added back to the list')}
-function deleteList(id){groceries=groceries.filter(x=>x.id!==id);save();renderList()}
+async function toggleList(id){let x=groceries.find(x=>x.id===id);if(x){x.done=!x.done;save();await cloudUpdate('grocery_items',id,{is_collected:x.done,collected_by:x.done?currentUser?.id:null});}renderList();toast(x.done?'Marked as collected':'Added back to the list')}
+async function deleteList(id){groceries=groceries.filter(x=>x.id!==id);save();await cloudDelete('grocery_items',id);renderList()}
 function renderFood(){let q=($('foodSearch')?.value||'').toLowerCase(),p=$('foodPlace')?.value||'all';let arr=food.filter(x=>x.name.toLowerCase().includes(q)&&(p==='all'||x.place===p));$('foodList').innerHTML=arr.map(x=>`<div class="food-row"><div class="food-emoji">${x.emoji||'🥗'}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}${x.note?' · '+esc(x.note):''}</small></div><span class="tag ${isDueSoon(x)?'warn':''}">${esc(foodDueLabel(x))}</span><button class="text-link" onclick="removeFood(${x.id})">×</button></div>`).join('')||'<div class="empty">No matching ingredients yet.</div>'}
-function removeFood(id){food=food.filter(x=>x.id!==id);save();renderFood();renderHome()}
+async function removeFood(id){food=food.filter(x=>x.id!==id);save();await cloudDelete('pantry_items',id);renderFood();renderHome()}
 function renderRecipes(){let q=($('recipeSearch')?.value||'').toLowerCase(),t=$('recipeType')?.value||'all',s=$('recipeServes')?.value||'all';let arr=recipes.filter(r=>(r.name+' '+r.ingredients.join(' ')).toLowerCase().includes(q)&&(t==='all'||r.types.includes(t)||r.difficulty===t)&&(s==='all'||r.serves===Number(s)));$('recipeGrid').innerHTML=arr.map(r=>`<div class="card recipe-card"><div class="recipe-cover ${r.bg}"><span class="tag">${r.difficulty}</span>${r.emoji}</div><div class="recipe-body"><h4>${r.name}</h4><p>${r.desc}</p><div class="recipe-meta"><span>◷ ${r.time}</span><span>♧ Serves ${r.serves}</span></div><button class="btn soft small" onclick="openRecipe('${r.id}')">View recipe →</button></div></div>`).join('')||'<div class="empty">No recipes match those filters. Try another combination.</div>'}
 function openRecipe(id){let r=recipes.find(x=>x.id===id);if(!r)return;let scale=people/r.serves;openCustomModal(r.name,`<div style="font-size:45px;text-align:center;background:#f2f4e9;border-radius:16px;padding:15px">${r.emoji}</div><p class="sub">${r.time} · ${r.difficulty} · Makes about ${people} serves for your household</p><h4>Ingredients</h4><ul>${r.ingredients.map(x=>`<li style="padding:4px 0;font-size:13px">${x}</li>`).join('')}</ul><h4>Let's make it</h4><ol>${r.steps.map(x=>`<li style="padding:5px 0;font-size:13px;line-height:1.5">${x}</li>`).join('')}</ol><div class="notice">Serving quantities are a guide. Adjust portions and ingredient amounts to suit appetites and dietary needs.</div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Close</button><button class="btn primary" onclick="addRecipeMissing('${r.id}')">Add missing ingredients</button></div>`)}
-function addRecipeMissing(id){let r=recipes.find(x=>x.id===id);let have=food.map(x=>x.name.toLowerCase());let missing=r.ingredients.filter(x=>!have.includes(x.toLowerCase()));missing.forEach(n=>groceries.push({id:Date.now()+Math.random(),name:n,qty:'',by:'Jamie',done:false}));save();closeModal();toast(missing.length?missing.length+' ingredients added to your list':'You already have all listed ingredients!');renderHome()}
+async function addRecipeMissing(id){let r=recipes.find(x=>x.id===id);let have=food.map(x=>x.name.toLowerCase());let missing=r.ingredients.filter(x=>!have.includes(x.toLowerCase()));for(const n of missing){try{let row=await cloudInsert('grocery_items',{name:n,quantity:'',added_by:currentUser.id});groceries.push({id:row.id,name:n,qty:'',by:'You',done:false})}catch(e){}}save();closeModal();toast(missing.length?missing.length+' missing ingredients added to your shared list':'You already have all listed ingredients!');renderList()}
 function renderTips(){$('tipsGrid').innerHTML=tips.map(t=>`<div class="tip"><div class="tip-icon">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p></div>`).join('');renderReminders();$('leftoverList').innerHTML=leftovers.length?leftovers.map(x=>`<div class="food-row"><div class="food-emoji">🍱</div><div class="food-info"><b>${esc(x.name)}</b><small>Made ${esc(x.date)} · ${esc(x.note)}</small></div><button class="text-link" onclick="deleteLeft(${x.id})">×</button></div>`).join(''):'<div class="empty">No leftovers saved yet. Add them after your next meal.</div>'}
-function deleteLeft(id){leftovers=leftovers.filter(x=>x.id!==id);save();renderTips()}
+async function deleteLeft(id){leftovers=leftovers.filter(x=>x.id!==id);save();await cloudDelete('leftovers',id);renderTips()}
 function setPeople(v){people=Math.max(1,Math.min(20,Number(v)||1));localStorage.setItem('uiu_people',people);$('familyCount').textContent=people;renderHome();toast('Household size updated')}
 function openModal(which){let forms={
  foodModal:['Add kitchen item',`<div class="field"><label>Ingredient</label><input id="fName" placeholder="e.g. Capsicum"></div><div class="field-row"><div class="field"><label>Quantity</label><input id="fQty" placeholder="e.g. 2"></div><div class="field"><label>Where is it?</label><select id="fPlace"><option>Fridge</option><option>Pantry</option><option>Freezer</option></select></div></div><div class="field-row"><div class="field"><label>Use by / remind me on</label><input id="fDue" type="date"></div><div class="field"><label>Emoji (optional)</label><input id="fEmoji" placeholder="🥗"></div></div>
@@ -215,19 +313,29 @@ function openModal(which){let forms={
 };$('modalTitle').textContent=forms[which][0];$('modalContent').innerHTML=forms[which][1];$('modalBackdrop').classList.add('show')}
 function openCustomModal(title,content){$('modalTitle').textContent=title;$('modalContent').innerHTML=content;$('modalBackdrop').classList.add('show')}
 function closeModal(){$('modalBackdrop').classList.remove('show')}
-function addFood(){
+async function addFood(){
  let n=$('fName').value.trim(); if(!n)return toast('Add an ingredient name first');
- let date=$('fDue').value||'';
- food.unshift({id:Date.now(),name:n,qty:$('fQty').value||'1',place:$('fPlace').value,dueDate:date,due:date||'No date set',note:$('fNote').value||storageAdvice(n,$('fPlace').value),emoji:$('fEmoji').value||foodEmoji(n),status:date?'soon':''});
- save();closeModal();renderFood();renderHome();toast('Added to your kitchen');
+ let date=$('fDue').value||'', item={id:'local-'+Date.now(),name:n,qty:$('fQty').value||'1',place:$('fPlace').value,dueDate:date,due:date||'No date set',note:$('fNote').value||storageAdvice(n,$('fPlace').value),emoji:$('fEmoji').value||foodEmoji(n),status:date?'soon':''};
+ try{let row=await cloudInsert('pantry_items',{name:n,quantity:item.qty,storage_location:item.place,use_by:date||null,storage_note:item.note,emoji:item.emoji,created_by:currentUser.id});item.id=row.id;food.unshift(item);save();closeModal();renderFood();renderHome();toast('Saved to your shared kitchen')}
+ catch(e){toast('Could not save ingredient to the cloud.')}
 }
-function addList(){let n=$('lName').value.trim();if(!n)return toast('What should we add?');groceries.push({id:Date.now(),name:n,qty:$('lQty').value,by:$('lBy').value,done:false});save();closeModal();renderList();toast('Added to the family list')}
-function addLeft(){let n=$('leftName').value.trim();if(!n)return toast('Give your leftovers a name');leftovers.unshift({id:Date.now(),name:n,date:$('leftDate').value,note:$('leftNote').value||'Storage details not added'});save();closeModal();renderTips();toast('Leftovers saved')}
+async function addList(){
+ let n=$('lName').value.trim();if(!n)return toast('What should we add?');
+ let qty=$('lQty').value,by=$('lBy').value;
+ try{let row=await cloudInsert('grocery_items',{name:n,quantity:qty,added_by:currentUser.id});groceries.push({id:row.id,name:n,qty,by:'You',done:false});save();closeModal();renderList();toast('Added to the shared family list')}
+ catch(e){toast('Could not add item to the cloud list.')}
+}
+async function addLeft(){
+ let n=$('leftName').value.trim();if(!n)return toast('Give your leftovers a name');
+ let date=$('leftDate').value,note=$('leftNote').value||'Storage details not added';
+ try{let row=await cloudInsert('leftovers',{name:n,made_on:date,storage_note:note,created_by:currentUser.id});leftovers.unshift({id:row.id,name:n,date,note});save();closeModal();renderTips();toast('Leftovers saved to your household')}
+ catch(e){toast('Could not save leftovers to the cloud.')}
+}
 function previewPhotos(e){let files=[...e.target.files];$('photoPreview').innerHTML='';files.forEach(f=>{let url=URL.createObjectURL(f),img=document.createElement('img');img.src=url;img.alt='Kitchen photo preview';$('photoPreview').appendChild(img)});if(files.length)toast('Photo preview ready. Add the ingredients you can identify below.')}
 function toast(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('dateLine').textContent=new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase()+' · A LITTLE LESS WASTE, EVERY DAY';
-$('peopleInput').value=people;$('familyCount').textContent=people;renderHome();renderList();renderFood();renderRecipes();renderTips();if('Notification' in window&&Notification.permission==='granted')sendDueNotifications();
+$('peopleInput').value=people;$('familyCount').textContent=people;renderHome();renderList();renderFood();renderRecipes();renderTips();bootAuth();if('Notification' in window&&Notification.permission==='granted')sendDueNotifications();
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
 </script>
 </body>
