@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f5ed">
-<title>Use It Up | Your happy little kitchen helper</title>
+<title>Use It Up | Make the most of your food</title>
 <style>
 :root{--ink:#26352e;--muted:#748078;--cream:#f7f5ed;--paper:#fffefa;--green:#356b50;--mint:#e3efe5;--lime:#d9ed9d;--orange:#f2a65a;--peach:#fff0df;--pink:#f7dfd8;--line:#e9e8de;--shadow:0 12px 34px rgba(40,60,45,.07);--radius:22px}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -128,22 +128,91 @@ function searchFoodSupport(){const loc=$('communityLocationInput')?.value||'';op
 @media(max-width:1000px){.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.sidebar{display:none}main{padding:16px 14px calc(100px + env(safe-area-inset-bottom))}.hero{min-height:0;padding:19px;border-radius:20px}.hero h2{font-size:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.recipe-grid{grid-template-columns:1fr}.recipe-cover{height:105px}.finder-actions{align-items:flex-start;flex-direction:column}.finder-buttons{width:100%}.finder-buttons .btn{flex:1}.mobile-nav{justify-content:space-around;gap:2px}}
 
-/* Use It Up refinement: compact kitchen inventory and recipe cards */
-#foodList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:12px}
-#foodList .food-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:5px 10px;padding:12px;border:1px solid var(--line);border-radius:15px;background:#fffefa;min-width:0}
-#foodList .food-emoji{grid-row:1 / span 2;width:42px;height:42px}
-#foodList .food-info{grid-column:2;grid-row:1 / span 2;min-width:0}
-#foodList .food-info b{font-size:14px;overflow-wrap:anywhere}
-#foodList .food-info small{display:block;line-height:1.4;margin-top:3px}
-#foodList .food-edit{grid-column:3;grid-row:1;align-self:center;padding:7px 9px}
-#foodList .text-link{grid-column:3;grid-row:2;justify-self:center}
-.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.recipe-cover{display:flex;align-items:center;justify-content:flex-start;gap:8px}
-.recipe-visual{font-size:48px!important;line-height:1;display:block!important;filter:drop-shadow(0 3px 4px #00000016)}
-.recipe-cover:after{display:none!important}
-@media(max-width:1100px){.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){#foodList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.recipe-cover{height:100px!important;padding:10px!important}.recipe-visual{font-size:36px!important}.recipe-body{padding:11px!important}.recipe-body h4{font-size:13px!important}.recipe-body p{font-size:11px;line-height:1.4}.recipe-match{font-size:10px;padding:6px}.recipe-card .btn{font-size:11px;padding:8px}}
-@media(max-width:390px){#foodList{grid-template-columns:1fr}.recipe-grid{grid-template-columns:1fr}}
+/* Use It Up premium editorial redesign */
+:root{--ink:#24352c;--muted:#718078;--cream:#f6f5ef;--paper:#fffefa;--green:#315f49;--mint:#e8efe7;--lime:#dce9c5;--line:#e5e7de;--shadow:0 10px 28px rgba(35,53,44,.055);--radius:20px}
+body{background:#f6f5ef;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{background:var(--cream)}
+.sidebar{background:#fbfaf6;border-right:1px solid #e6e7df;padding:24px 15px;gap:18px}
+.brand{padding:0 9px 12px}
+.nav-label{font-size:10px;letter-spacing:.11em;font-weight:800;color:#929b93;padding:8px 12px 3px}
+.nav-btn{border-radius:12px;min-height:43px;padding:10px 12px;gap:10px;font-size:13px;font-weight:650;color:#53645a;transition:background .15s,color .15s}
+.nav-btn:hover{background:#eef2eb;color:var(--green)}
+.nav-btn.active{background:#e8efe7;color:var(--green);box-shadow:inset 3px 0 0 var(--green)}
+.nav-btn span:first-child{width:22px;min-width:22px;text-align:center}
+main{padding:26px clamp(18px,3vw,42px) 56px;max-width:1600px}
+.topbar{margin-bottom:24px}
+.topbar h1{font-size:25px;letter-spacing:-.7px}
+.card,.stat{border:1px solid #e9eae3;border-radius:20px;box-shadow:0 4px 18px rgba(35,53,44,.035);background:#fffefa}
+.card{padding:20px}
+.hero{background:linear-gradient(115deg,#315f49 0%,#3e7357 100%);border-radius:24px;padding:26px 30px;min-height:166px;box-shadow:0 12px 28px rgba(49,95,73,.12)}
+.hero:after{content:"";display:none}
+.hero h2{font-size:clamp(25px,2.4vw,32px);line-height:1.15;letter-spacing:-1.1px}
+.hero p{max-width:510px;font-size:14px;line-height:1.6;color:#e2eee5}
+.stats{gap:12px;margin:14px 0}
+.stat{padding:15px 17px}
+.stat strong{font-size:25px}
+.section-head{align-items:flex-start}
+.section-head h3{font-size:17px;letter-spacing:-.3px}
+.section-head p{line-height:1.5}
+.quick{border-radius:17px;border:1px solid #e7e9e1;background:#fffefa;box-shadow:0 3px 14px rgba(35,53,44,.03)}
+.quick:hover{border-color:#cbd8ca;transform:translateY(-1px)}
+.food-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.food-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:4px 10px;padding:12px;border:1px solid #e8eae2;border-radius:15px;background:#fffefa;min-width:0}
+.food-row .food-emoji{grid-row:1/3;width:40px;height:40px;border-radius:13px;background:#f0f3eb;font-size:21px}
+.food-info{grid-column:2;grid-row:1/3}
+.food-info b{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.food-info small{display:block;line-height:1.4;margin-top:2px}
+.food-row .food-edit{grid-column:3;grid-row:1;align-self:start;font-size:11px;padding:4px 7px}
+.food-row .text-link{grid-column:3;grid-row:2;justify-self:end}
+.condition-tag{display:inline-block;margin-top:4px}
+.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.recipe-card{border-radius:18px;border:1px solid #e8eae3;box-shadow:0 4px 16px rgba(35,53,44,.035)}
+.recipe-cover{height:142px;font-size:46px}
+.recipe-body{padding:16px}
+.recipe-body h4{font-size:15px;line-height:1.35}
+.recipe-body p{font-size:12px;line-height:1.5}
+.recipe-match{font-size:11px;line-height:1.5}
+.ingredient-finder{background:#f8f8f3;border:1px solid #e6e9df;border-radius:18px}
+.ingredient-finder textarea{border-radius:13px;background:#fffefa;min-height:92px;font-size:15px;line-height:1.55}
+.finder-buttons{display:flex;gap:9px;align-items:center}
+#recipeResultsSummary{padding:12px 0;color:var(--green);font-weight:700;line-height:1.5}
+#page-explore .card{min-height:160px}
+#page-explore .card h3{margin-bottom:5px}
+#page-help .card{margin-bottom:14px}
+.btn{border-radius:12px;font-weight:700}
+input,select,textarea{border-radius:12px}
+.mobile-nav{background:rgba(255,254,250,.96);border-top:1px solid #e4e7de;backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:1000px){.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ #foodList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main{padding:15px 13px calc(96px + env(safe-area-inset-bottom))}
+ .hero{padding:21px;border-radius:20px;min-height:0}
+ .hero h2{font-size:25px}
+ .hero p{font-size:13px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:12px}
+ .stat strong{font-size:22px}
+ .two{grid-template-columns:1fr}
+ .food-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .food-row{grid-template-columns:32px minmax(0,1fr);padding:9px;gap:4px 8px}
+ .food-row .food-emoji{width:32px;height:32px;font-size:18px}
+ .food-info{grid-column:2;grid-row:1/3}
+ .food-row .food-edit{grid-column:1;grid-row:3;justify-self:start}
+ .food-row .text-link{grid-column:2;grid-row:3;justify-self:end}
+ .recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .recipe-cover{height:105px;font-size:34px}
+ .recipe-body{padding:12px}
+ .recipe-body h4{font-size:13px}
+ .recipe-body p{font-size:11px}
+ .card{padding:15px}
+}
+@media(max-width:370px){#foodList,.recipe-grid{grid-template-columns:1fr}}
+
+.ai-recipe-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px;padding:15px;border:1px solid #dfe7dc;border-radius:15px;background:#f0f5ed}
+.ai-recipe-panel b{display:block;font-size:13px;color:#315f49}
+.ai-recipe-panel small{display:block;color:#718078;font-size:11px;line-height:1.5;margin-top:4px;max-width:520px}
+.ai-recipe-panel p{margin:0}
+@media(max-width:720px){.ai-recipe-panel{align-items:stretch;flex-direction:column}.ai-recipe-panel .btn{width:100%}}
 </style></head>
 <body>
 <div class="app">
@@ -205,7 +274,7 @@ function searchFoodSupport(){const loc=$('communityLocationInput')?.value||'';op
 
  <section class="page" id="page-recipes">
   <div class="card"><div class="section-head"><div><h3>Find your next favourite</h3><p>Recipes that fit your ingredients, time and way of eating.</p></div><span class="tag">Made for your household</span></div>
-   <div class="card ingredient-finder"><div class="section-head"><div><h3>What ingredients have you got left?</h3><p>Type a few ingredients and find recipes you can make, including small-ingredient meals.</p></div></div><textarea id="manualIngredients" rows="3" placeholder="e.g. eggs, capsicum, plain flour, cottage cheese" oninput="renderRecipes()"></textarea><div class="finder-actions"><span class="sub">Separate ingredients with commas or put each on a new line.</span><div class="finder-buttons"><button class="btn primary" type="button" onclick="findRecipesFromIngredients()">Find recipes</button><button class="text-link" type="button" onclick="clearManualIngredients()">Clear</button></div></div><label class="inventory-toggle"><input type="checkbox" id="includePantryStaples" checked onchange="renderRecipes()"> Include basic pantry staples (oil, salt, pepper)</label></div>
+   <div class="card ingredient-finder"><div class="section-head"><div><h3>What ingredients have you got left?</h3><p>Type a few ingredients and find recipes you can make, including small-ingredient meals.</p></div></div><textarea id="manualIngredients" rows="3" placeholder="e.g. eggs, capsicum, plain flour, cottage cheese" oninput="renderRecipes()"></textarea><div class="finder-actions"><span class="sub">Separate ingredients with commas or put each on a new line.</span><div class="finder-buttons"><button class="btn primary" type="button" onclick="findRecipesFromIngredients()">Find recipes</button><button class="text-link" type="button" onclick="clearManualIngredients()">Clear</button></div></div><label class="inventory-toggle"><input type="checkbox" id="includePantryStaples" checked onchange="renderRecipes()"> Include basic pantry staples (oil, salt, pepper)</label><div class="ai-recipe-panel"><div><b>Create something from what you have</b><small>Get fresh recipe ideas from your ingredients, even when they are an unusual combination.</small></div><button class="btn soft" type="button" onclick="createAIRecipes()">Create recipe ideas</button><p id="aiRecipeStatus" class="sub" aria-live="polite"></p></div></div>
    <div class="toolbar"><input class="search" id="recipeSearch" placeholder="Search recipe names or ingredients…" oninput="renderRecipes()"><select class="filter" id="recipeType" onchange="renderRecipes()"><option value="all">All recipes</option><option value="Easy">Easy recipes</option><option value="Slow cooker">Slow cooker</option><option value="High protein">High protein</option><option value="Low calorie">Lower calorie</option><option value="Dairy-free">Dairy-free</option><option value="Vegan">Vegan</option><option value="Vegetarian">Vegetarian</option><option value="Gluten-free">Gluten-free</option><option value="Limited ingredients">Limited ingredients</option><option value="Baby">Baby food</option><option value="Dog">Dog treats</option><option value="Cat">Cat treats</option></select><select class="filter" id="recipeServes" onchange="renderRecipes()"><option value="all">Any servings</option><option value="1">1 serving</option><option value="2">2 servings</option><option value="3">3 servings</option><option value="4">4 servings</option><option value="5">5 servings</option><option value="6">6 servings</option><option value="7">7 servings</option><option value="8">8 servings</option></select></div>
    <div id="recipeResultsSummary" class="sub" aria-live="polite"></div><div class="grid recipe-grid" id="recipeGrid"></div>
   </div>
@@ -248,7 +317,7 @@ function searchFoodSupport(){const loc=$('communityLocationInput')?.value||'';op
     <div class="help-step"><div class="help-num">♡</div><div><b>Set up your household</b><p class="sub">Open Our family to set the household size and manage members. Invitations require the invitation service to be configured.</p></div></div>
     <div class="help-step"><div class="help-num">✓</div><div><b>Tick off shopping</b><p class="sub">When an item is in the trolley, tick its box. Use Edit to change its name, quantity or photo.</p></div></div>
     <div class="help-step"><div class="help-num">↻</div><div><b>Keep information current</b><p class="sub">Update quantities when you use something. The recipe suggestions are only as accurate as your inventory.</p></div></div>
-    <div class="help-step"><div class="help-num">⌕</div><div><b>Find recipes from leftovers</b><p class="sub">Type ingredients separated by commas or new lines, then choose Find recipes. Check the ingredients you have, what is missing and the recipe instructions. Flexible suggestions are ideas, so use your judgement and check food is safe to eat.</p></div></div><div class="help-step"><div class="help-num">◎</div><div><b>Scan your kitchen</b><p class="sub">Take or upload a photo and choose Fridge, Pantry or Freezer. Photos can be saved to your scan library. Automatic ingredient recognition depends on the server-side AI scanning service being configured and available. Always confirm suggestions before adding them.</p></div></div><div class="help-step"><div class="help-num">▦</div><div><b>Weekly specials and nearby shops</b><p class="sub">Open Specials & local help to visit Woolworths, Coles, ALDI and IGA specials pages, or search for nearby supermarkets and food shops by suburb or postcode.</p></div></div><div class="help-step"><div class="help-num">♡</div><div><b>Donate or find food support</b><p class="sub">Use the local help area to find community food pantries, donation points and food assistance services. Check with each organisation before travelling or donating perishable food.</p></div></div><div class="notice">Some features depend on connected services. Automatic ingredient recognition, shared household invitations and live membership billing must be configured and tested before they can be relied on. Check ingredients, allergens, dates and food safety yourself.</div>
+    <div class="notice">Some features are still being connected. In particular, automatic ingredient recognition from photos and background notifications are not yet active. Check ingredients, allergens, dates and food safety yourself.</div>
    </div>
    <div class="card"><div class="section-head"><div><h3>What each section does</h3><p>A quick map of the kitchen</p></div></div>
     <div class="food-row"><div class="food-emoji">⌂</div><div class="food-info"><b>Kitchen home</b><small>Your overview, reminders and shortcuts</small></div></div>
@@ -277,16 +346,16 @@ function searchFoodSupport(){const loc=$('communityLocationInput')?.value||'';op
     <div class="card">
      <div class="eyebrow">A LITTLE MORE HELP IN YOUR KITCHEN</div>
      <h2 style="margin:7px 0 6px;font-size:25px">Use It Up Plus ✨</h2>
-     <p class="sub">One affordable subscription for the whole household. The owner pays once and can share Plus with up to five other household members.</p>
+     <p class="sub">More clever kitchen help, when you need it. Try Plus free for 14 days. No card required.</p>
      <div style="background:#eaf3e9;border-radius:14px;padding:16px;margin:16px 0">
       <div style="font-size:11px;font-weight:850;color:#356b50;text-transform:uppercase;letter-spacing:1px">Your membership</div>
       <div id="membershipStatus" style="font-size:21px;font-weight:850;margin:6px 0">Checking your plan…</div>
       <div id="membershipDetail" class="sub">Your trial and membership details will appear here.</div>
      </div>
      <div id="membershipAction">
-      <button class="btn primary" type="button" onclick="startPlusCheckout()">Choose Family Plus · $5.99 AUD/month</button>
+      <button class="btn primary" type="button" onclick="startPlusCheckout()">Choose Plus · $5.99/month</button>
      </div>
-     <p class="sub" style="font-size:11px;margin-top:12px">14-day trial per household, not per person. The trial does not require a payment card and will not automatically charge you. After the trial, the household owner must actively subscribe. If they do nothing, the household moves to Free and its accounts and kitchen data remain available. On cancellation, Plus continues until the paid period ends.</p><div class="notice"><b>How household billing works</b><br>One household owner pays $5.99 AUD per month for up to six members total, including the owner. Adult members share the kitchen and lists. The owner manages invitations and billing. Joining with another account does not restart the household trial.</div>
+     <p class="sub" style="font-size:11px;margin-top:12px">Your trial does not require a payment card and will not automatically charge you. At the end of 14 days, choose whether to subscribe. If you do nothing, your account moves to Free and your kitchen data stays yours.</p>
     </div>
     <div class="card">
      <h3 style="margin-top:0">What's included in Plus?</h3>
@@ -630,25 +699,35 @@ function conditionBadge(x){let c=foodCondition(x),labels={good:'✓ Good to use'
 function renderFood(){let q=($('foodSearch')?.value||'').toLowerCase(),p=$('foodPlace')?.value||'all';let arr=food.filter(x=>x.name.toLowerCase().includes(q)&&(p==='all'||x.place===p));$('foodList').innerHTML=arr.map(x=>`<div class="food-row"><div class="food-emoji">${foodEmoji(x.name)}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}</small>${conditionBadge(x)}<small>${esc(foodDueLabel(x))}</small></div><button class="list-action food-edit" onclick="editFood('${esc(x.id)}')">Edit</button><button class="text-link" onclick="removeFood('${esc(x.id)}')">×</button></div>`).join('')||'<div class="empty">No matching ingredients yet.</div>'}
 async function removeFood(id){food=food.filter(x=>x.id!==id);save();await cloudDelete('pantry_items',id);renderFood();renderHome()}
 function clearManualIngredients(){if($('manualIngredients'))$('manualIngredients').value='';renderRecipes()}
+
+async function createAIRecipes(){
+ const ingredients=splitManualIngredients();
+ const status=$('aiRecipeStatus');
+ if(!ingredients.length){toast('Add a few ingredients first');$('manualIngredients')?.focus();return;}
+ if(status)status.textContent='Creating recipe ideas…';
+ try{
+  if(!window.supabaseClient?.functions?.invoke)throw new Error('AI recipe service is not connected yet.');
+  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients,category:$('recipeType')?.value||'all',servings:Number($('recipeServes')?.value)||2,locale:'en-AU'}});
+  if(error)throw error;
+  if(!data?.recipes?.length)throw new Error('The recipe service did not return any suitable ideas.');
+  const generated=data.recipes.map((r,i)=>({...r,id:r.id||('ai-'+Date.now()+'-'+i),types:r.types||['AI created'],difficulty:r.difficulty||'Easy',serves:r.serves||2,time:r.time||'20 min',amounts:r.amounts||[],units:r.units||[],bg:r.bg||'greenbg',aiGenerated:true}));
+  recipes=[...generated,...recipes];
+  renderRecipes();
+  if(status)status.textContent=`Created ${generated.length} recipe ideas from your ingredients. Check any extra ingredients and allergy information before cooking.`;
+ }catch(e){
+  renderRecipes();
+  if(status)status.textContent='Your saved recipe collection is shown below. AI recipe creation needs the secure Supabase create-recipes-from-ingredients function to be deployed. It has not been connected in this project yet.';
+  console.warn('AI recipe creation unavailable:',e);
+ }
+}
 function ingredientAliases(value){let n=String(value||'').toLowerCase().trim().replace(/\s+/g,' ');const a={'courgette':'zucchini','bell pepper':'capsicum','sweet pepper':'capsicum','red pepper':'capsicum','green pepper':'capsicum','arugula':'rocket','rocket leaves':'rocket','cilantro':'coriander','aubergine':'eggplant','yoghurt':'yogurt','all purpose flour':'plain flour','all-purpose flour':'plain flour','chick peas':'chickpeas','spring onion':'spring onions','scallion':'spring onions','green onion':'spring onions','ground beef':'beef mince','minced beef':'beef mince','ground pork':'pork mince','powdered sugar':'icing sugar','heavy cream':'thickened cream'};return a[n]||n;}
-function normFood(value){return ingredientAliases(value).toLowerCase().replace(/\b(fresh|raw|cooked|chopped|diced|sliced|grated|large|small|ripe|plain|canned|tinned)\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\btomatoes\b/g,'tomato').replace(/\beggs\b/g,'egg').replace(/\bcarrots\b/g,'carrot').replace(/\bpotatoes\b/g,'potato').replace(/\bapples\b/g,'apple').replace(/\bbananas\b/g,'banana').replace(/\bonions\b/g,'onion').replace(/\bcapsicums\b/g,'capsicum').replace(/\bzucchinis\b/g,'zucchini').replace(/\bpotatoes\b/g,'potato').replace(/\bchickpeas\b/g,'chickpea');}
+function normFood(value){return ingredientAliases(value).toLowerCase().replace(/\b(fresh|raw|cooked|chopped|diced|sliced|grated|large|small|ripe|plain|canned|tinned)\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\btomatoes\b/g,'tomato').replace(/\beggs\b/g,'egg').replace(/\bcarrots\b/g,'carrot').replace(/\bpotatoes\b/g,'potato').replace(/\bapples\b/g,'apple').replace(/\bbananas\b/g,'banana').replace(/\bonions\b/g,'onion').replace(/\bcapsicums\b/g,'capsicum');}
 function splitManualIngredients(){return ($('manualIngredients')?.value||'').split(/[\n,;]+/).map(x=>x.replace(/^\s*\d+(?:[./]\d+)?\s*/,'').replace(/^(half|a|an|one|two)\s+/i,'').trim()).filter(Boolean).map(ingredientAliases);}
 function ingredientEquivalent(a,b){let x=normFood(a),y=normFood(b);return !!x&&!!y&&(x===y||x.includes(y)||y.includes(x));}
 function getRecipeMatch(r,manual){let pantry=food.map(x=>x.name);let have=r.ingredients.filter(i=>pantry.some(n=>ingredientEquivalent(n,i))||manual.some(n=>ingredientEquivalent(n,i)));let missing=r.ingredients.filter(i=>!have.some(h=>ingredientEquivalent(h,i)));let staples=['oil','salt','pepper','water'];let missingCore=missing.filter(i=>!($('includePantryStaples')?.checked&&staples.some(st=>ingredientEquivalent(i,st))));return {have:have.length,missing:missingCore,score:have.length/Math.max(1,r.ingredients.length),manualCount:r.ingredients.filter(i=>manual.some(n=>ingredientEquivalent(n,i))).length};}
 function recipeMatch(r){return getRecipeMatch(r,splitManualIngredients());}
 function findRecipesFromIngredients(){if(!splitManualIngredients().length){toast('Enter a few ingredients first');$('manualIngredients')?.focus();return;}renderRecipes();$('recipeResultsSummary').scrollIntoView({behavior:'smooth',block:'nearest'});}
-function recipeIcon(r){if(r.emoji)return r.emoji;const n=r.name.toLowerCase();if(/pasta|spaghetti|macaroni/.test(n))return '🍝';if(/soup|broth/.test(n))return '🍲';if(/fritter|pikelet|pancake/.test(n))return '🥞';if(/frittata|omelette|egg/.test(n))return '🍳';if(/salad|bowl/.test(n))return '🥗';if(/bread|flatbread/.test(n))return '🫓';if(/cake|muffin|biscuit|cookie/.test(n))return '🧁';if(/chicken|turkey/.test(n))return '🍗';if(/fish|salmon/.test(n))return '🐟';if(/lentil|bean|chickpea/.test(n))return '🥘';if(/apple|pear|fruit/.test(n))return '🍎';if(/dog/.test(n))return '🐕';if(/cat/.test(n))return '🐈';if(/baby|puree|mash/.test(n))return '🥣';if(/carrot/.test(n))return '🥕';if(/tomato/.test(n))return '🍅';return '🍽️'}
-function buildFlexibleRecipeIdeas(manual){if(!manual.length)return [];const has=(s)=>manual.some(x=>ingredientEquivalent(x,s));const veg=manual.filter(x=>/capsicum|zucchini|carrot|spinach|rocket|broccoli|cauliflower|pumpkin|corn|mushroom|tomato|onion|peas|potato/.test(normFood(x)));const ideas=[];const add=(id,name,emoji,ingredients,desc,time,steps)=>{if(ideas.some(x=>x.id===id))return;ideas.push({id,name,emoji,time,difficulty:'Flexible idea',serves:2,types:['Easy','Limited ingredients','Vegetarian'],desc,ingredients,amounts:[],units:[],steps})};
- if(has('egg')&&has('plain flour')&&veg.length){let v=veg[0];add('flex-fritters','Use-what-you-have vegetable fritters','🥞',[v,'Eggs','Plain flour'],`A flexible savoury fritter using ${v}, egg and flour. Cottage cheese can be folded through if you have it.`, '20 min',[`Grate or finely chop ${v}.`,`Mix with egg and enough plain flour to make a thick spoonable batter. Add cottage cheese or herbs if available.`,`Pan-fry small spoonfuls in a little oil over medium heat until golden and cooked through.`,`Serve with yoghurt, chutney or any suitable sauce you have.`]);}
- if(has('egg')&&has('plain flour'))add('flex-pancakes','Quick savoury pantry pancakes','🥞',['Eggs','Plain flour',...(veg.slice(0,1))], 'A simple batter that can take finely chopped leftover vegetables.','15 min',['Whisk egg with plain flour and enough water or milk to make a pourable batter.','Fold through finely chopped vegetables and season.','Cook small pancakes in a lightly oiled pan until set and golden on both sides.']);
- if(has('egg')&&veg.length)add('flex-omelette','Leftover vegetable omelette','🍳',['Eggs',...veg.slice(0,2)],'Use one or two vegetables with eggs for a quick meal.','10 min',['Chop the vegetables into small pieces and soften in a pan.','Beat eggs with a splash of water and pour into the pan.','Cook gently until set all the way through. Add cheese if you have some.']);
- if(has('zucchini')&&has('plain flour'))add('flex-zucchini','Simple zucchini fritters','🥞',['Zucchini','Plain flour',...(has('egg')?['Eggs']:[])],'A small-batch way to use a zucchini and a little flour.','18 min',['Grate zucchini and squeeze out excess moisture.','Mix with flour and egg if available; season lightly.','Pan-fry small patties until golden and cooked through.']);
- if(has('capsicum')&&has('cottage cheese')&&has('egg'))add('flex-capsicum-cottage','Capsicum and cottage cheese egg bake','🍳',['Capsicum','Cottage cheese','Eggs'],'A simple protein-rich bake using the ingredients you entered.','20 min',['Dice capsicum and soften in an oven-safe pan.','Whisk eggs and stir through cottage cheese.','Pour over capsicum and cook gently, then finish under a grill until set.']);
- if(has('flour')&&has('egg'))add('flex-basic','Basic egg and flour savoury batter','🫓',['Eggs','Plain flour'], 'A versatile base for thin pancakes, fritters or a quick savoury bake.','12 min',['Whisk egg with flour and enough water to make a smooth batter.','Add any finely chopped vegetable, cheese or herbs you have.','Cook in a lightly oiled pan until cooked through.']);
- if(ideas.length<3&&veg.length)add('flex-veg-pan','Quick mixed vegetable pan','🥘',veg.slice(0,3),'A simple way to turn odds and ends of vegetables into a side or light meal.','15 min',['Cut vegetables into similar-sized pieces.','Cook the firmest vegetables first in a pan with a little oil and a splash of water.','Add softer vegetables and cook until tender. Season to taste.']);
- return ideas;}
-function renderRecipes(){let q=($('recipeSearch')?.value||'').toLowerCase().trim(),t=$('recipeType')?.value||'all',s=$('recipeServes')?.value||'all',manual=splitManualIngredients();let base=recipes.filter(r=>(r.name+' '+r.ingredients.join(' ')+' '+r.desc).toLowerCase().includes(q)&&(t==='all'||r.types.includes(t)||r.difficulty===t)&&(s==='all'||Number(r.serves)>=Number(s)));let generated=manual.length&&t==='all'&&!q?buildFlexibleRecipeIdeas(manual):[];let arr=[...generated,...base];let scored=arr.map(r=>({r,m:getRecipeMatch(r,manual)}));if(manual.length)scored.sort((a,b)=>b.m.manualCount-a.m.manualCount||a.m.missing.length-b.m.missing.length||b.m.score-a.m.score);let exact=scored.filter(x=>x.m.missing.length===0&&x.m.have>0).length,close=scored.filter(x=>x.m.missing.length>0&&x.m.missing.length<=2&&x.m.have>0).length;$('recipeResultsSummary').textContent=manual.length?`${scored.length} recipe ideas · ${exact} close matches with what you have · ${close} need only 1–2 extra ingredients. Flexible ideas are generated from your ingredient list.`:`Showing ${scored.length} recipes. Add leftover ingredients above to see the closest matches first.`;$('recipeGrid').innerHTML=scored.map(({r,m})=>`<div class="card recipe-card"><div class="recipe-cover ${r.bg||''}"><span class="recipe-visual">${esc(recipeIcon(r))}</span><span class="tag">${r.types.includes('Baby')?'Baby food':r.types.includes('Dog')?'Dog treats':r.types.includes('Cat')?'Cat treats':r.types.includes('Limited ingredients')?'Few ingredients':r.difficulty}</span></div><div class="recipe-body"><h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p><div class="recipe-meta"><span>${esc(r.time)}</span><span>Serves ${r.serves}</span></div><div class="recipe-match">${m.have} of ${r.ingredients.length} ingredients available · ${m.missing.length?`Need: ${m.missing.map(esc).join(', ')}`:'You appear to have everything'}</div><button class="btn soft small" onclick="openRecipe('${r.id}')">View recipe</button></div></div>`).join('')||'<div class="empty">No recipes match those filters yet. Try All recipes or clear the text search.</div>';}
-
+function renderRecipes(){let q=($('recipeSearch')?.value||'').toLowerCase().trim(),t=$('recipeType')?.value||'all',s=$('recipeServes')?.value||'all',manual=splitManualIngredients();let arr=recipes.filter(r=>(r.name+' '+r.ingredients.join(' ')+' '+r.desc).toLowerCase().includes(q)&&(t==='all'||r.types.includes(t)||r.difficulty===t)&&(s==='all'||Number(r.serves)>=Number(s)));let scored=arr.map(r=>({r,m:getRecipeMatch(r,manual)}));if(manual.length)scored.sort((a,b)=>b.m.manualCount-a.m.manualCount||a.m.missing.length-b.m.missing.length||b.m.score-a.m.score);let exact=scored.filter(x=>x.m.missing.length===0&&x.m.have>0).length,close=scored.filter(x=>x.m.missing.length>0&&x.m.missing.length<=2&&x.m.have>0).length;$('recipeResultsSummary').textContent=manual.length?`${scored.length} recipe ideas · ${exact} you can make with listed ingredients · ${close} need only 1–2 extra ingredients.`:`Showing ${scored.length} recipes. Add leftover ingredients above to see the closest matches first.`;$('recipeGrid').innerHTML=scored.map(({r,m})=>`<div class="card recipe-card"><div class="recipe-cover ${r.bg||''}"><span class="recipe-visual">${esc(r.emoji||'')}</span><span class="tag">${r.types.includes('Baby')?'Baby food':r.types.includes('Dog')?'Dog treats':r.types.includes('Cat')?'Cat treats':r.types.includes('Limited ingredients')?'Few ingredients':r.difficulty}</span></div><div class="recipe-body"><h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p><div class="recipe-meta"><span>${esc(r.time)}</span><span>Serves ${r.serves}</span></div><div class="recipe-match">${m.have} of ${r.ingredients.length} ingredients available · ${m.missing.length?`Need: ${m.missing.map(esc).join(', ')}`:'You appear to have everything'}</div><button class="btn soft small" onclick="openRecipe('${r.id}')">View recipe</button></div></div>`).join('')||'<div class="empty">No recipes match those filters yet. Try All recipes or clear the text search.</div>';}
 
 const profileAvatarChoices=['fox','frog','panda','cat','unicorn','bear','koala','tiger','penguin','avocado','lemon','strawberry','octopus','raccoon','cloud','toast'];
 const avatarPalette={fox:['#f6b36d','#b85d37','#fff2df'],frog:['#9bd7a2','#397a58','#efffe9'],panda:['#d9e5ed','#354653','#ffffff'],cat:['#d7c4ef','#69528c','#fff7e8'],unicorn:['#f6c8df','#8c5d9d','#fff4fc'],bear:['#c99a75','#684b3b','#fff0dc'],koala:['#b8c9d3','#526b7b','#f5fbff'],tiger:['#f3a15f','#8c4c2a','#fff1dc'],penguin:['#a9d5e6','#314e62','#f7fcff'],avocado:['#a6c982','#477347','#f4f3c7'],lemon:['#f5dc69','#9c8525','#fff9d7'],strawberry:['#ef8e9c','#a83d56','#fff0ed'],octopus:['#c7a1e7','#76509a','#fff3ff'],raccoon:['#b8c2cc','#53606c','#f7f9fb'],cloud:['#b7d9ed','#5e8da8','#f7fdff'],toast:['#d9a56d','#895a35','#fff0d8']};
@@ -749,7 +828,7 @@ async function analyseKitchenPhotos(){
     body:JSON.stringify({image:data,mimeType:'image/jpeg',location:$('scanLocation')?.value||'Fridge'})
    });
    const j=await resp.json();
-   if(!resp.ok){let detail=j.error||`Photo recognition failed (${resp.status}).`;if(/model|gemini|high demand|not available|not found/i.test(detail))detail='The photo was saved, but the AI recognition service is unavailable or its configured Gemini model is not accessible. The server-side recognition function needs its model setting checked. Please try again later or add ingredients manually.';throw new Error(detail+' Your photo is saved in the scan library.');}
+   if(!resp.ok)throw new Error(j.error||`Photo recognition failed (${resp.status}). Your photo is saved in the scan library.`);
    results.push(...(j.items||[]));
   }
   pendingScanItems=results;renderScanReview();
