@@ -264,7 +264,8 @@ async function activateSession(session){
  currentUser=session.user;
  await ensureHousehold();
  await loadCloudData();
- await loadLastKitchenScan();\n await loadKitchenScanLibrary();
+ await loadLastKitchenScan();
+ await loadKitchenScanLibrary();
  $('authGate').style.display='none';
  let nm=currentUser.user_metadata?.display_name||currentUser.email||'U';$('profileButton').innerHTML=currentUser.user_metadata?.avatar_url?`<img src="${esc(currentUser.user_metadata.avatar_url)}" alt="Profile photo">`:esc(nm.slice(0,1).toUpperCase());$('familyProfileName').textContent=nm; $('sidebarHouseholdName').textContent='Your kitchen'; renderSidebarAvatar();
  cloudReady=true;
