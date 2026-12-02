@@ -1,0 +1,72 @@
+USE IT UP - LAUNCH OVERHAUL V10
+================================
+
+This package is a development update for the useit-up-new-features branch.
+It is NOT a production release and must not be merged to main until the checklist below is completed.
+
+WHAT IS INCLUDED IN THIS UPDATE
+-------------------------------
+1. Updated Use It Up brand mark and wordmark assets in /assets.
+2. Revised Plus page with household pricing, one household membership, 14-day trial explanation, up to six members, and no automatic charge after trial.
+3. AI recipe creation Edge Function source:
+   supabase/functions/create-recipes-from-ingredients/index.ts
+4. AI dinner idea feature on the dashboard. It uses the household's entered inventory and asks the AI service for up to three sensible ideas.
+5. Household food-saving activity panel. It counts only activities the household explicitly records and labels estimated dollar values as estimates.
+6. Database migration for food-saving events:
+   supabase/migrations/20261202_food_saving_events.sql
+
+USER DECISION RESPECTED
+-----------------------
+The app does NOT automatically decide that a shopper needs more of an ingredient.
+No automatic removal of food or shopping-list items has been added.
+
+REQUIRED SETUP FOR AI RECIPES
+-----------------------------
+1. In Supabase, add the secret GEMINI_API_KEY (never put this key in index.html or GitHub).
+2. Optional: add GEMINI_MODEL with a model name available to your Google AI Studio API key. The function default is gemini-2.5-flash; if that model is unavailable to your key, set GEMINI_MODEL to a supported model.
+3. Deploy the function:
+   supabase functions deploy create-recipes-from-ingredients
+4. Ensure the function is called with a signed-in user's access token. The function validates the user before calling Gemini.
+5. Test with: eggs, capsicum, flour, cottage cheese.
+6. Test a deliberately odd combination and confirm the AI returns no recipe rather than forcing an unsafe or nonsensical result.
+
+REQUIRED DATABASE SETUP
+-----------------------
+Run supabase/migrations/20261202_food_saving_events.sql in Supabase SQL Editor before using the food-saving log.
+
+LAUNCH PRIORITY STATUS
+----------------------
+Critical:
+- Home/navigation redesign: improved, but requires further visual and mobile review.
+- Reliable recipe matching + AI recipe generation: existing local recipe matching remains; AI Edge Function source added but must be deployed and tested.
+- Gemini photo scanning: NOT FIXED. The supplied project did not contain the deployed recognise-kitchen-photo function source. Retrieve that exact function from Supabase before changing it. Keep photo storage independent from recognition success.
+- Household sharing/synchronisation: NOT COMPLETE. The current front end still keeps some state in localStorage and the existing cloud-backed tables do not by themselves guarantee full multi-device synchronisation. Audit every data path before launch.
+- Recipe photos/library: NOT COMPLETE. Existing recipe cards still use emoji-style placeholders in places. A vetted image library and consistent image mapping are still required.
+
+High:
+- Specials/catalogues: existing retailer links are present, but verified live catalogue data, regional availability and expiry dates are not integrated.
+- Nearby shops/donation directory: current map search opens external map searches; a verified directory, distances, opening hours and accepted-food rules are not integrated.
+- Meal planning and budget: NOT COMPLETE. Do not present these as available paid features until built and tested.
+
+Medium:
+- Household savings: event logging and totals are added, but values depend on user-entered estimates and should not be presented as independently verified savings.
+- Barcode scanning: NOT COMPLETE. Needs camera support plus a reliable product/barcode lookup data source and fallback manual entry.
+
+PLUS / PAYPAL
+--------------
+The UI describes the agreed household plan: AUD $5.99 per month, up to six people, one 14-day household trial, no automatic charge at trial end. Existing PayPal integration is still Sandbox. Do not enable live billing until checkout, webhook handling, cancellation, membership limits and access enforcement are tested end to end.
+
+TEST BEFORE MERGING
+------------------
+- Open the Vercel preview for useit-up-new-features.
+- Check desktop and iPhone widths.
+- Test sign-in, pantry, grocery list and family functions.
+- Deploy and test the recipe Edge Function.
+- Run the food-saving SQL migration and test household access.
+- Confirm photos remain in the scan library after recognition errors.
+- Test all dietary and pet/baby recipe restrictions.
+- Do not merge to main or switch PayPal to Live until all launch-critical tests pass.
+
+IMPORTANT
+---------
+This update contains frontend work, a new Edge Function source file and a database migration. Uploading the ZIP to GitHub does not automatically deploy the Supabase function or run the SQL migration. Those are separate steps.
