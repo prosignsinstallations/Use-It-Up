@@ -254,7 +254,7 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
      <div class="food-row"><div class="food-emoji">🍲</div><div class="food-info"><b>Personalised recipe ideas</b><small>Find meals using what you already have and prioritise food marked Use soon.</small></div></div>
      <div class="food-row"><div class="food-emoji">📅</div><div class="food-info"><b>Meal planning</b><small>Plan meals and servings around your household.</small></div></div>
      <div class="food-row"><div class="food-emoji">🌱</div><div class="food-info"><b>Food-saving insights</b><small>See food rescued and estimated savings over time.</small></div></div>
-     <div class="notice">The membership page is ready for testing. Paid access is not activated until the Stripe checkout and payment-confirmation functions are deployed.</div>
+     <div class="notice">Your membership is managed securely through PayPal. Payments are not live while the PayPal integration is in Sandbox mode.</div>
     </div>
    </div>
   </section>
@@ -362,7 +362,7 @@ async function loadMembership(){
   if(data.status==='active'){
    statusEl.textContent='Use It Up Plus';detailEl.textContent='Your Plus membership is active.';actionEl.innerHTML='<button class="btn soft" type="button" onclick="managePlusBilling()">Manage subscription</button>';
   }else if(data.status==='trialing'&&days>0){
-   statusEl.textContent='Your free Plus trial';detailEl.textContent=days+' day'+(days===1?'':'s')+' remaining. No payment card required.';actionEl.innerHTML='<span class="membership-pill">✨ Plus trial active</span><p class="sub" style="font-size:11px;margin-top:8px">We’ll invite you to subscribe when your trial finishes. No automatic payment.</p>';
+   statusEl.textContent='Your free Plus trial';detailEl.textContent=days+' day'+(days===1?'':'s')+' remaining. No payment card required.';actionEl.innerHTML='<span class="sub">You can choose Plus after your free trial ends. You will not be charged automatically.</span>';
   }else{
    statusEl.textContent='Free plan';detailEl.textContent='Your free trial has ended. Your kitchen data remains available. Subscribe whenever you are ready.';actionEl.innerHTML='<button class="btn primary" type="button" onclick="startPlusCheckout()">Upgrade to Plus · $5.99/month</button>';
   }
@@ -374,10 +374,11 @@ async function startPlusCheckout(){
   if(error)throw error;
   if(!data?.url)throw new Error(data?.error||'Checkout link was not returned.');
   location.href=data.url;
- }catch(e){toast('Subscription checkout is not connected yet. Please finish the Stripe setup steps first.');console.error(e)}
+ }catch(e){toast(e?.message||'PayPal checkout is not connected yet. Please check the PayPal setup.');console.error(e)}
 }
 async function managePlusBilling(){
  try{
+  toast('Subscription management will be available after the PayPal webhook and cancellation flow are configured.');return;
   const {data,error}=await supabaseClient.functions.invoke('create-plus-portal',{body:{}});
   if(error)throw error;if(!data?.url)throw new Error('Billing portal link was not returned.');
   location.href=data.url;
@@ -434,7 +435,7 @@ async function bootAuth(){
   $('authSubmit').onclick=updateRecoveredPassword;
   $('signInTab').style.display='none';$('signUpTab').style.display='none';
  }
- if(session && new URLSearchParams(location.search).get('reset')!=='1'){try{await activateSession(session)}catch(e){authMessage('authError','Database connection issue: '+e.message)}}
+ if(session){try{await activateSession(session)}catch(e){authMessage('authError','Database connection issue: '+e.message)}}
  supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){location.reload()}});
 }
 
