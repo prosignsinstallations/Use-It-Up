@@ -24,9 +24,37 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
 .recipe-mini{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0efe8}.recipe-art{width:68px;height:62px;border-radius:15px;display:grid;place-items:center;font-size:30px;background:var(--peach)}.recipe-mini b{font-size:13px}.recipe-mini small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 .quick-actions{grid-template-columns:repeat(3,1fr);margin-top:18px}.quick{padding:16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);text-align:left}.quick span{font-size:24px}.quick b{display:block;font-size:13px;margin:9px 0 3px}.quick small{font-size:11px;color:var(--muted)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.search{flex:1;min-width:180px;border:1px solid var(--line);background:var(--paper);padding:11px 14px;border-radius:12px;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:#8fb39a;box-shadow:0 0 0 3px #dcebdd}
+
+.grocery-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
+.grocery-summary-card{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fff}
+.grocery-summary-card.open{background:#fffaf0;border-color:#ead9b5}
+.grocery-summary-card.collected{background:#edf6ef;border-color:#c8dfce}
+.grocery-summary-card strong{display:block;font-size:24px;line-height:1.1}
+.grocery-summary-card span{display:block;font-size:11px;font-weight:750;margin-top:4px;color:var(--muted)}
+.grocery-group-title{display:flex;align-items:center;gap:8px;margin:18px 0 5px;font-size:13px;font-weight:850;color:var(--ink)}
+.grocery-group-title .count{font-size:10px;padding:3px 8px;border-radius:99px;background:#f0f1eb;color:var(--muted)}
+.list-item{border-radius:12px;padding:13px 10px;margin:5px 0;background:#fff;border:1px solid #eeeee7;transition:background .15s,border-color .15s}
+.list-item.pending{border-left:4px solid #d7a33d;background:#fffdf8}
+.list-item.collected{border-left:4px solid #43835f;background:#f2f8f3;opacity:.88}
+.list-item .check{width:27px;height:27px;border-radius:8px;font-size:17px}
+.list-item .list-copy b{font-size:14px}
+.list-status{display:inline-flex;align-items:center;font-size:10px;font-weight:800;padding:4px 8px;border-radius:99px;margin-top:5px}
+.list-status.pending{background:#fff0ce;color:#825711}
+.list-status.collected{background:#dceee0;color:#286344}
+.list-delete{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#fff4f2;color:#a23e35;border:1px solid #f0d2cd;border-radius:9px;padding:7px 9px;font-size:11px;font-weight:800;min-height:34px}
+.list-delete:hover{background:#ffe7e2}
+@media(max-width:720px){.grocery-summary{gap:8px}.grocery-summary-card{padding:10px}.grocery-summary-card strong{font-size:21px}.list-item{gap:8px}.list-status{margin-left:0}.list-delete{padding:7px 8px}}
 .list-item{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #f0efe8}.list-item:last-child{border:0}.check{width:22px;height:22px;border:1.5px solid #c7d0c6;border-radius:7px;background:white;display:grid;place-items:center;color:white;flex:none}.check.done{background:var(--green);border-color:var(--green)}.list-copy{flex:1}.list-copy b{font-size:13px}.list-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.done-text{text-decoration:line-through;color:#9aa39b}.added-by{font-size:10px;color:var(--muted);background:#f3f2eb;padding:5px 8px;border-radius:99px}.list-actions{display:flex;align-items:center;gap:4px}.list-action{background:#f4f5ef;color:var(--green);border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12px;font-weight:750}.list-action:hover{background:var(--mint)}
 .filter{border:1px solid var(--line);background:var(--paper);padding:9px 12px;border-radius:12px;color:#68736b;font-size:12px}
 .recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recipe-card{padding:0;overflow:hidden}.recipe-cover{height:135px;display:grid;place-items:center;font-size:58px;background:var(--peach);position:relative}.recipe-cover.greenbg{background:#e4efdc}.recipe-cover.pinkbg{background:#f6e2df}.recipe-cover .tag{position:absolute;left:12px;top:12px}.recipe-body{padding:15px}.recipe-body h4{margin:0 0 6px;font-size:15px}.recipe-body p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 12px}.recipe-meta{display:flex;gap:10px;color:#6e796f;font-size:10px;font-weight:700}.recipe-body .btn{margin-top:13px;width:100%}
+
+.scan-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scan-library-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.scan-library-card img{width:100%;height:145px;object-fit:cover;display:block;background:#f2f3e9}
+.scan-library-meta{padding:10px 11px}.scan-library-meta b{display:block;font-size:12px}
+.scan-library-meta small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}
+.scan-library-card button{margin:0 10px 10px}
+@media(max-width:720px){.scan-library{grid-template-columns:1fr 1fr}.scan-library-card img{height:115px}}
 .photo-zone{border:1.5px dashed #b8c9b7;background:#f6f8f1;border-radius:20px;padding:25px;text-align:center}.photo-zone .big{font-size:42px}.photo-zone h3{margin:8px 0 5px}.photo-zone p{font-size:12px;color:var(--muted);max-width:440px;margin:0 auto 15px;line-height:1.5}.preview{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}.preview img{width:110px;height:90px;object-fit:cover;border-radius:12px}.image-thumb{width:48px;height:48px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex:none}.upload-label{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px dashed #9ab49b;border-radius:12px;background:#f6f8f1;color:var(--green);font-size:12px;font-weight:750;cursor:pointer}.profile-preview{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--mint);display:grid;place-items:center;font-size:28px;margin:auto;border:3px solid white;box-shadow:var(--shadow)}.avatar-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:10px}.avatar-choice{height:54px;border-radius:16px;background:linear-gradient(145deg,#e4efdc,#d8e7ef);font-size:27px;border:2px solid transparent;box-shadow:0 3px 9px #26352e10}.avatar-choice:nth-child(3n){background:linear-gradient(145deg,#ffe9d5,#f7dcd8)}.avatar-choice:nth-child(3n + 1){background:linear-gradient(145deg,#e7e1f6,#dcebf0)}.avatar-choice.selected{border-color:var(--green);box-shadow:0 0 0 3px #dcebdd}.profile-avatar-fallback{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:42px;background:linear-gradient(145deg,#e4efdc,#d8e7ef);border:3px solid white;box-shadow:var(--shadow)}
 .tips-grid{grid-template-columns:repeat(3,1fr)}.tip{padding:17px;border-radius:18px;background:#f2f4e9;border:1px solid #e7eadc}.tip .tip-icon{font-size:25px}.tip h4{margin:9px 0 5px;font-size:14px}.tip p{font-size:11px;line-height:1.55;color:#68736b;margin:0}
 .household-panel{display:flex;align-items:center;justify-content:space-between;gap:15px}.member{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0efe8}.member .avatar{width:36px;height:36px;margin:0;border:0}.member b{font-size:13px}.member small{display:block;color:var(--muted);font-size:11px}
@@ -89,7 +117,7 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
  <section class="page" id="page-list">
   <div class="card"><div class="section-head"><div><h3>One list, the whole family</h3><p>Anyone can add things. Tick them off when they're in the trolley.</p></div><button class="btn primary small" onclick="openModal('listModal')">＋ Add item</button></div>
    <div class="toolbar"><input class="search" id="listSearch" placeholder="Find something on the list…" oninput="renderList()"><select class="filter" id="listFilter" onchange="renderList()"><option value="all">Everyone's items</option><option value="mine">Added by me</option><option value="open">Still needed</option><option value="done">Collected</option></select></div>
-   <div id="groceryList"></div><div class="notice">In this preview, list changes are saved on this device. Live sharing between family members will be enabled when we connect household accounts and cloud sync.</div>
+   <div id="grocerySummary" class="grocery-summary" aria-live="polite"></div><div id="groceryList"></div><div class="notice">Tick an item when it is in the trolley. Collected items move into their own section so nothing gets missed.</div>
   </div>
  </section>
 
@@ -117,7 +145,7 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
     <button class="btn soft" onclick="addPhotoIngredients()">Add these to my kitchen</button></div>
     <div class="notice">AI suggestions are estimates. Check every item, quantity and date before saving. Never rely on a photo to verify food safety.</div>
    </div>
-   <div class="card"><div class="section-head"><div><h3>Recent kitchen scan</h3><p id="lastScanSummary">No kitchen photos have been scanned yet.</p></div></div><div id="lastScanDetails" class="notice">When a household member scans the fridge or pantry, their name and scan time will appear here.</div></div><div class="card"><div class="section-head"><div><h3>How smart scan works</h3><p>Suggestions first, confirmation before saving.</p></div></div>
+   <div class="card"><div class="section-head"><div><h3>Recent kitchen scan</h3><p id="lastScanSummary">No kitchen photos have been scanned yet.</p></div></div><div id="lastScanDetails" class="notice">When a household member scans the fridge or pantry, their name and scan time will appear here.</div></div><div class="card"><div class="section-head"><div><h3>Kitchen scan library</h3><p>Your past fridge, pantry and freezer photos, newest first.</p></div><button class="btn soft small" type="button" onclick="loadKitchenScanLibrary()">↻ Refresh</button></div><div id="kitchenScanLibrary" class="scan-library"><div class="empty">Your saved kitchen photos will appear here.</div></div></div><div class="card"><div class="section-head"><div><h3>How smart scan works</h3><p>Suggestions first, confirmation before saving.</p></div></div>
     <div class="food-row"><div class="food-emoji">🔎</div><div class="food-info"><b>Spot ingredients</b><small>Suggest likely fruit, vegetables, jars and leftovers</small></div></div>
     <div class="food-row"><div class="food-emoji">📝</div><div class="food-info"><b>Ask you to confirm</b><small>Check quantities and dates before saving</small></div></div>
     <div class="food-row"><div class="food-emoji">🍳</div><div class="food-info"><b>Find matching recipes</b><small>Suggest meals based on what you already have</small></div></div>
@@ -236,7 +264,7 @@ async function activateSession(session){
  currentUser=session.user;
  await ensureHousehold();
  await loadCloudData();
- await loadLastKitchenScan();
+ await loadLastKitchenScan();\n await loadKitchenScanLibrary();
  $('authGate').style.display='none';
  let nm=currentUser.user_metadata?.display_name||currentUser.email||'U';$('profileButton').innerHTML=currentUser.user_metadata?.avatar_url?`<img src="${esc(currentUser.user_metadata.avatar_url)}" alt="Profile photo">`:esc(nm.slice(0,1).toUpperCase());$('familyProfileName').textContent=nm; $('sidebarHouseholdName').textContent='Your kitchen'; renderSidebarAvatar();
  cloudReady=true;
@@ -336,9 +364,30 @@ function sendDueNotifications(){if(!('Notification' in window)||Notification.per
 async function addPhotoIngredients(){let raw=$('photoIngredients')?.value||'';let names=raw.split(',').map(x=>x.trim()).filter(Boolean);if(!names.length)return toast('Type the ingredients you can see first');let added=0;for(const n of names){try{let note=storageAdvice(n,'Fridge'),emoji=foodEmoji(n);let row=await cloudInsert('pantry_items',{name:n,quantity:'1',storage_location:'Fridge',storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:n,qty:'1',place:'Fridge',emoji,due:'Added from photo notes',note,status:''});added++}catch(e){}}save();$('photoIngredients').value='';renderFood();renderHome();toast(added+' ingredients added to your kitchen. Check quantities.')}
 
 function renderHome(){let soon=food.filter(x=>x.status==='soon'||isDueSoon(x));$('statFood').textContent=food.length;$('statSoon').textContent=soon.length;$('statList').textContent=groceries.filter(x=>!x.done).length;$('statPeople').textContent=people;$('memberCount').textContent=people;$('listBadge').textContent=groceries.filter(x=>!x.done).length;$('soonList').innerHTML=soon.slice(0,4).map(x=>`<div class="food-row"><div class="food-emoji">${x.emoji||'🥗'}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}</small></div><span class="tag warn">${esc(x.due||'Use soon')}</span></div>`).join('')||'<div class="empty">Nothing urgent. Nice work! 🌿</div>'}
-function renderList(){let q=($('listSearch')?.value||'').toLowerCase(),f=$('listFilter')?.value||'all';let arr=groceries.filter(x=>x.name.toLowerCase().includes(q)&&(f==='all'||(f==='mine'&&x.by==='You')||(f==='open'&&!x.done)||(f==='done'&&x.done)));$('groceryList').innerHTML=arr.length?arr.map(x=>`<div class="list-item"><button class="check ${x.done?'done':''}" onclick="toggleList('${esc(x.id)}')">${x.done?'✓':''}</button>${x.imageUrl?`<img class="image-thumb" src="${esc(x.imageUrl)}" alt="${esc(x.name)}">`:`<div class="food-emoji">🛒</div>`}<div class="list-copy"><b class="${x.done?'done-text':''}">${esc(x.name)}</b><small>${esc(x.qty||'Add quantity')}</small></div><span class="added-by">${esc(x.by||'Household')}</span><div class="list-actions"><button class="list-action" onclick="editList('${esc(x.id)}')" title="Edit item">✎ Edit</button><button class="text-link" onclick="deleteList('${esc(x.id)}')" title="Remove item">×</button></div></div>`).join(''):'<div class="empty">Your list is clear. Add something when you run low! 🛒</div>';renderHome()}
+
+function renderList(){
+ let q=($('listSearch')?.value||'').toLowerCase(),f=$('listFilter')?.value||'all';
+ let filtered=groceries.filter(x=>x.name.toLowerCase().includes(q));
+ let openAll=groceries.filter(x=>!x.done).length,doneAll=groceries.filter(x=>x.done).length;
+ if($('grocerySummary'))$('grocerySummary').innerHTML=`<div class="grocery-summary-card open"><strong>${openAll}</strong><span>🛒 STILL TO COLLECT</span></div><div class="grocery-summary-card collected"><strong>${doneAll}</strong><span>✓ COLLECTED</span></div>`;
+ let arr=filtered.filter(x=>(f==='all'||(f==='mine'&&x.by==='You')||(f==='open'&&!x.done)||(f==='done'&&x.done)));
+ const row=x=>`<div class="list-item ${x.done?'collected':'pending'}">
+  <button class="check ${x.done?'done':''}" aria-label="${x.done?'Mark as still needed':'Mark as collected'}" title="${x.done?'Mark as still needed':'Mark as collected'}" onclick="toggleList('${esc(x.id)}')">${x.done?'✓':''}</button>
+  ${x.imageUrl?`<img class="image-thumb" src="${esc(x.imageUrl)}" alt="${esc(x.name)}">`:`<div class="food-emoji">🛒</div>`}
+  <div class="list-copy"><b>${esc(x.name)}</b><small>${esc(x.qty||'Quantity not specified')}</small><span class="list-status ${x.done?'collected':'pending'}">${x.done?'✓ COLLECTED':'● STILL TO COLLECT'}</span></div>
+  <span class="added-by">${esc(x.by||'Household')}</span>
+  <div class="list-actions"><button class="list-action" onclick="editList('${esc(x.id)}')" title="Edit item">✎ Edit</button><button class="list-delete" onclick="deleteList('${esc(x.id)}')" title="Delete grocery item"><span aria-hidden="true">🗑</span> Delete</button></div>
+ </div>`;
+ let pending=arr.filter(x=>!x.done),collected=arr.filter(x=>x.done);
+ let content='';
+ if((f==='all'||f==='open'||f==='mine')&&pending.length)content+=`<div class="grocery-group-title">🛒 Still to collect <span class="count">${pending.length}</span></div>${pending.map(row).join('')}`;
+ if((f==='all'||f==='done'||f==='mine')&&collected.length)content+=`<div class="grocery-group-title">✓ Collected <span class="count">${collected.length}</span></div>${collected.map(row).join('')}`;
+ $('groceryList').innerHTML=content||'<div class="empty">No items in this view. Add something when you run low! 🛒</div>';
+ renderHome();
+}
+
 async function toggleList(id){let x=groceries.find(x=>String(x.id)===String(id));if(x){x.done=!x.done;save();await cloudUpdate('grocery_items',id,{is_collected:x.done,collected_by:x.done?currentUser?.id:null});}renderList();toast(x?.done?'Marked as collected':'Added back to the list')}
-async function deleteList(id){groceries=groceries.filter(x=>String(x.id)!==String(id));save();await cloudDelete('grocery_items',id);renderList()}
+async function deleteList(id){let x=groceries.find(x=>String(x.id)===String(id));if(!x)return;if(!confirm(`Delete ${x.name} from the grocery list?`))return;groceries=groceries.filter(x=>String(x.id)!==String(id));save();await cloudDelete('grocery_items',id);renderList();toast('Grocery item deleted')}
 function editList(id){let x=groceries.find(x=>String(x.id)===String(id));if(!x)return;groceryPhotoFile=null;let current=x.imageUrl||'';openCustomModal('Edit grocery item',`<div class="field"><label>Product name</label><input id="editListName" value="${esc(x.name)}" placeholder="e.g. Strawberries"></div><div class="field"><label>Quantity or size</label><input id="editListQty" value="${esc(x.qty||'')}" placeholder="e.g. 2 packs, 500 g, 1 bottle"></div><div class="field"><label>Product photo</label>${current?`<div class="preview"><img src="${esc(current)}" alt="Current ${esc(x.name)} photo"></div>`:'<small class="sub">No photo attached yet.</small>'}<label class="upload-label">📷 Take a new photo or choose image<input id="editGroceryPhotoInput" type="file" accept="image/*" capture="environment" hidden onchange="previewEditGroceryPhoto(event)"></label><div class="preview" id="editGroceryPhotoPreview"></div><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px"><input id="removeGroceryPhoto" type="checkbox" ${current?'':'disabled'}> Remove existing photo</label></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveEditedList('${esc(x.id)}')">Save changes</button></div>`)}
 function previewEditGroceryPhoto(e){groceryPhotoFile=e.target.files?.[0]||null;let box=$('editGroceryPhotoPreview');box.innerHTML='';if(groceryPhotoFile){let img=document.createElement('img');img.src=URL.createObjectURL(groceryPhotoFile);img.alt='New product photo preview';box.appendChild(img)}}
 async function saveEditedList(id){let x=groceries.find(x=>String(x.id)===String(id));if(!x)return;let name=$('editListName').value.trim();if(!name)return toast('Please enter a product name');let quantity=$('editListQty').value.trim();try{let image_url=x.imageUrl||null;if(groceryPhotoFile)image_url=await uploadImage(groceryPhotoFile,'grocery');else if($('removeGroceryPhoto')?.checked)image_url=null;await cloudUpdate('grocery_items',id,{name,quantity,image_url});x.name=name;x.qty=quantity;x.imageUrl=image_url||'';groceryPhotoFile=null;save();closeModal();renderList();toast('Grocery item updated')}catch(e){toast('Could not update item: '+e.message)}}
@@ -391,14 +440,115 @@ async function addLeft(){
  catch(e){toast('Could not save leftovers to the cloud.')}
 }
 function previewGroceryPhoto(e){groceryPhotoFile=e.target.files?.[0]||null;let box=$('groceryPhotoPreview');box.innerHTML='';if(groceryPhotoFile){let img=document.createElement('img');img.src=URL.createObjectURL(groceryPhotoFile);img.alt='Grocery item photo preview';box.appendChild(img)}}
-function previewPhotos(e){kitchenPhotoFiles=[...e.target.files].slice(0,4);$('photoPreview').innerHTML='';kitchenPhotoFiles.forEach(f=>{let url=URL.createObjectURL(f),img=document.createElement('img');img.src=url;img.alt='Kitchen photo preview';$('photoPreview').appendChild(img)});if(kitchenPhotoFiles.length)analyseKitchenPhotos()}
-async function analyseKitchenPhotos(){let status=$('scanStatus');status.style.display='block';status.textContent='Looking closely at your photo…';$('scanResults').innerHTML='';try{let results=[];for(const f of kitchenPhotoFiles){let data=await fileToBase64(f);let {data:sessionData}=await supabaseClient.auth.getSession();let resp=await fetch(`${SUPABASE_URL}/functions/v1/recognise-kitchen-photo`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${sessionData.session.access_token}`,'apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({image:data,mimeType:f.type||'image/jpeg',location:$('scanLocation')?.value||'Fridge'})});let j=await resp.json();if(!resp.ok)throw new Error(j.error||'Photo recognition is not configured yet');results.push(...(j.items||[]))}pendingScanItems=results;renderScanReview();status.textContent=results.length?'Please check the suggested ingredients and quantities before saving.':'No clear ingredients were recognised. Try a closer, brighter photo.';await recordKitchenScan()}catch(e){status.textContent='Photo assistant is not connected yet: '+e.message+' You can still type ingredients below.'}}
+
+function previewPhotos(e){
+ kitchenPhotoFiles=[...(e.target.files||[])].slice(0,4);
+ $('photoPreview').innerHTML='';
+ kitchenPhotoFiles.forEach(f=>{let url=URL.createObjectURL(f),img=document.createElement('img');img.src=url;img.alt='Kitchen photo preview';$('photoPreview').appendChild(img)});
+ if(kitchenPhotoFiles.length)analyseKitchenPhotos();
+}
+async function compressKitchenPhoto(file){
+ const source=URL.createObjectURL(file);
+ try{
+  const img=new Image();
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=source});
+  const max=1600,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+  canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.76));
+  if(!blob)throw new Error('Could not prepare this photo. Please try another image.');
+  return blob;
+ }finally{URL.revokeObjectURL(source)}
+}
+async function saveKitchenPhoto(blob,location){
+ const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+ const path=`${currentUser.id}/kitchen-scans/${stamp}-${Math.random().toString(36).slice(2,8)}.jpg`;
+ const {error:uploadError}=await supabaseClient.storage.from('uiu-images').upload(path,blob,{contentType:'image/jpeg',upsert:false});
+ if(uploadError)throw new Error('Photo upload failed: '+uploadError.message);
+ const {data:publicData}=supabaseClient.storage.from('uiu-images').getPublicUrl(path);
+ const name=currentUser?.user_metadata?.display_name||currentUser?.email||'Household member';
+ const {data:row,error}=await supabaseClient.from('kitchen_scans').insert({
+  household_id:householdId,scanned_by:currentUser.id,scanned_by_name:name,
+  location,photo_url:publicData.publicUrl,image_path:path
+ }).select('id,location,scanned_by_name,created_at,photo_url').single();
+ if(error)throw new Error('Photo saved, but scan history could not be recorded: '+error.message);
+ return row;
+}
+async function analyseKitchenPhotos(){
+ const status=$('scanStatus');status.style.display='block';status.textContent='Preparing and saving your photo…';$('scanResults').innerHTML='';
+ try{
+  if(!currentUser||!householdId)throw new Error('Please sign in before scanning.');
+  let results=[];
+  for(const original of kitchenPhotoFiles){
+   const blob=await compressKitchenPhoto(original);
+   const saved=await saveKitchenPhoto(blob,$('scanLocation')?.value||'Fridge');
+   await loadKitchenScanLibrary();
+   const data=await fileToBase64(blob);
+   const {data:sessionData}=await supabaseClient.auth.getSession();
+   if(!sessionData.session?.access_token)throw new Error('Your session has expired. Please sign in again.');
+   const resp=await fetch(`${SUPABASE_URL}/functions/v1/recognise-kitchen-photo`,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':`Bearer ${sessionData.session.access_token}`,'apikey':SUPABASE_PUBLISHABLE_KEY},
+    body:JSON.stringify({image:data,mimeType:'image/jpeg',location:$('scanLocation')?.value||'Fridge'})
+   });
+   const j=await resp.json();
+   if(!resp.ok)throw new Error(j.error||`Photo recognition failed (${resp.status}). Your photo is saved in the scan library.`);
+   results.push(...(j.items||[]));
+  }
+  pendingScanItems=results;renderScanReview();
+  status.textContent=results.length?'Please check the suggested ingredients and quantities before saving.':'No clear ingredients were recognised. Your photo is saved in the scan library; try a closer, brighter photo.';
+  await loadLastKitchenScan();
+ }catch(e){
+  status.textContent=e.message+' Your photo may still be saved in the Kitchen Scan Library if the upload completed.';
+  console.error('Kitchen scan failed',e);
+  await loadKitchenScanLibrary();
+ }
+}
 function fileToBase64(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file)})}
+async function recordKitchenScan(){return loadLastKitchenScan()}
+function formatScanDate(value){return new Date(value).toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'})}
+async function loadKitchenScanLibrary(){
+ const box=$('kitchenScanLibrary');if(!box||!householdId)return;
+ box.innerHTML='<div class="empty">Loading saved kitchen photos…</div>';
+ try{
+  const {data,error}=await supabaseClient.from('kitchen_scans')
+   .select('id,location,scanned_by_name,created_at,photo_url')
+   .eq('household_id',householdId).order('created_at',{ascending:false}).limit(60);
+  if(error)throw error;
+  if(!data?.length){box.innerHTML='<div class="empty">No saved kitchen photos yet. Your future scans will be stored here.</div>';return}
+  box.innerHTML=data.map(x=>`<article class="scan-library-card">
+   ${x.photo_url?`<a href="${esc(x.photo_url)}" target="_blank" rel="noopener"><img src="${esc(x.photo_url)}" alt="${esc(x.location)} scan photo" loading="lazy"></a>`:'<div class="empty">Photo unavailable</div>'}
+   <div class="scan-library-meta"><b>${esc(x.location)} scan</b><small>${esc(formatScanDate(x.created_at))}</small><small>Scanned by ${esc(x.scanned_by_name)}</small></div>
+   ${x.photo_url?`<button class="btn outline small" type="button" onclick="window.open('${esc(x.photo_url)}','_blank','noopener')">View full photo</button>`:''}
+  </article>`).join('');
+ }catch(e){box.innerHTML=`<div class="notice">Could not load scan library: ${esc(e.message)}. Check the kitchen_scans table and photo storage permissions.</div>`}
+}
 function renderScanReview(){let box=$('scanResults');if(!pendingScanItems.length){box.innerHTML='';return}box.innerHTML='<h4>Check what the photo found</h4>'+pendingScanItems.map((x,i)=>`<div class="scan-row"><label><input type="checkbox" id="scanKeep${i}" checked> <b>${esc(x.name)}</b></label><input id="scanQty${i}" value="${esc(x.quantity||'Approx. 1 item')}" aria-label="Quantity"><small>Suggested reminder: ${esc(x.suggested_days||'Check packaging')} days. Confirm the package date where available.</small></div>`).join('')+'<button class="btn primary" onclick="saveRecognisedIngredients()">Add checked ingredients</button>'}
 async function saveRecognisedIngredients(){let count=0,place=$('scanLocation')?.value||'Fridge';for(let i=0;i<pendingScanItems.length;i++){if(!$(`scanKeep${i}`)?.checked)continue;let x=pendingScanItems[i],qty=$(`scanQty${i}`).value,days=Number(x.suggested_days)||null,date='';if(days){let d=new Date();d.setDate(d.getDate()+days);date=d.toISOString().slice(0,10)}try{let emoji=foodEmoji(x.name),note=storageAdvice(x.name,place),row=await cloudInsert('pantry_items',{name:x.name,quantity:qty,storage_location:place,use_by:date||null,storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:x.name,qty,place,dueDate:date,due:date||'Check package date',note,emoji});count++}catch(e){toast('Could not save '+x.name+': '+e.message)}}save();renderFood();renderHome();$('scanResults').innerHTML='';pendingScanItems=[];toast(count+' confirmed ingredients added')}
 async function recordKitchenScan(){let name=currentUser?.user_metadata?.display_name||currentUser?.email||'Household member';let when=new Date().toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'});let loc=$('scanLocation')?.value||'Kitchen';localStorage.setItem('uiu_last_scan',JSON.stringify({name,when,location:loc}));try{await cloudInsert('kitchen_scans',{location:loc,scanned_by_name:name})}catch(e){console.warn('Scan activity could not sync',e)}renderLastScan()}
-function renderLastScan(){let x;try{x=JSON.parse(localStorage.getItem('uiu_last_scan')||'null')}catch{}if($('lastScanSummary'))$('lastScanSummary').textContent=x?`${x.location} photographed by ${x.name}`:'No kitchen photos have been scanned yet.';if($('lastScanDetails'))$('lastScanDetails').textContent=x?`Last updated ${x.when}. This activity is shared with your household.`:'The most recent kitchen photo scan will appear here.'}
-async function loadLastKitchenScan(){try{let {data,error}=await supabaseClient.from('kitchen_scans').select('location,scanned_by_name,created_at').eq('household_id',householdId).order('created_at',{ascending:false}).limit(1).maybeSingle();if(error)throw error;if(data){let when=new Date(data.created_at).toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'});let x={location:data.location,name:data.scanned_by_name,when};localStorage.setItem('uiu_last_scan',JSON.stringify(x))}}catch(e){console.warn('Could not load scan activity',e)}renderLastScan()}
+
+function renderLastScan(){
+ let x;try{x=JSON.parse(localStorage.getItem('uiu_last_scan')||'null')}catch{}
+ if($('lastScanSummary'))$('lastScanSummary').textContent=x?`${x.location} photographed by ${x.name}`:'No kitchen photos have been scanned yet.';
+ if($('lastScanDetails'))$('lastScanDetails').innerHTML=x?`<div>${esc(x.when)} · ${esc(x.name)}</div>${x.photo_url?`<a href="${esc(x.photo_url)}" target="_blank" rel="noopener"><img src="${esc(x.photo_url)}" alt="Most recent kitchen scan" style="display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin-top:10px"></a>`:''}`:'The most recent kitchen photo scan will appear here.';
+}
+async function loadLastKitchenScan(){
+ try{
+  let {data,error}=await supabaseClient.from('kitchen_scans')
+   .select('location,scanned_by_name,created_at,photo_url')
+   .eq('household_id',householdId).order('created_at',{ascending:false}).limit(1).maybeSingle();
+  if(error)throw error;
+  if(data){
+   let x={location:data.location,name:data.scanned_by_name,when:formatScanDate(data.created_at),photo_url:data.photo_url||''};
+   localStorage.setItem('uiu_last_scan',JSON.stringify(x));
+  }
+ }catch(e){console.warn('Could not load scan activity',e)}
+ renderLastScan();
+}
+
 
 function toast(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
