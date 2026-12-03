@@ -16,6 +16,19 @@ serve(async req=>{if(req.method==="OPTIONS")return new Response("ok",{headers:co
  const token=await accessToken();const response=await fetch(`${paypalBase()}/v1/billing/subscriptions`,{method:"POST",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json","PayPal-Request-Id":crypto.randomUUID()},body:JSON.stringify({plan_id:plan,custom_id:m.household_id,subscriber:{email_address:u.user.email},application_context:{brand_name:"Use It Up",locale:"en-AU",shipping_preference:"NO_SHIPPING",user_action:"SUBSCRIBE_NOW",return_url:`${origin.replace(/\/$/,"")}/?billing=success`,cancel_url:`${origin.replace(/\/$/,"")}/?billing=cancelled`}})});
  const payload=await response.json();if(!response.ok)throw new Error(payload?.message||payload?.details?.[0]?.description||"PayPal could not create the subscription.");
  const approval=payload.links?.find((x:any)=>x.rel==="approve")?.href;if(!approval)throw new Error("PayPal did not return an approval link.");
- await admin.from("uiu_memberships").update({paypal_subscription_id:payload.id,pending_subscription_id:payload.id,updated_at:new Date().toISOString()}).eq("household_id",m.household_id);
+ if(typeof payload.id!=="string"||!payload.id.trim())throw new Error("PayPal did not return a valid subscription reference.");
+ // Persist the PayPal subscription reference before returning the approval link.
+ // The signed webhook uses this pending reference to map activation/payment events
+ // to the correct household. Never send the user to PayPal if this link failed.
+ const {error:linkError}=await admin.from("uiu_memberships")
+   .update({paypal_subscription_id:payload.id,pending_subscription_id:payload.id,updated_at:new Date().toISOString()})
+   .eq("household_id",m.household_id);
+ if(linkError){
+   try{await fetch(`${paypalBase()}/v1/billing/subscriptions/${encodeURIComponent(payload.id)}/cancel`,{
+     method:"POST",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},
+     body:JSON.stringify({reason:"Use It Up could not securely link this subscription to the household."})
+   });}catch{/* best-effort cleanup */}
+   throw new Error("The subscription could not be linked to your household. No approval link was issued. Please try again or contact support.");
+ }
  return reply({url:approval,subscriptionId:payload.id,message:"Continue to PayPal to actively approve the household subscription."});
 }catch(error){console.error("create-plus-checkout failed:",error);return reply({error:error instanceof Error?error.message:"Could not start PayPal checkout."},500)}});
