@@ -119,27 +119,45 @@ create index if not exists uiu_meal_plans_created_by_idx on public.uiu_meal_plan
 create index if not exists uiu_reward_events_user_id_idx on public.uiu_reward_events(user_id);
 
 
--- Catch every remaining direct auth.uid() reference in public-schema policies,
--- not just the original set identified by the advisor snapshot.
-do $
-declare p record; new_using text; new_check text; role_list text;
-begin
-  for p in
-    select * from pg_policies
-    where schemaname = 'public'
-      and (coalesce(qual,'') like '%auth.uid()%' or coalesce(with_check,'') like '%auth.uid()%')
-  loop
-    new_using := case when p.qual is null then null else replace(p.qual, 'auth.uid()', '(select auth.uid())') end;
-    new_check := case when p.with_check is null then null else replace(p.with_check, 'auth.uid()', '(select auth.uid())') end;
-    role_list := array_to_string(p.roles, ', ');
-    execute format('drop policy %I on %I.%I', p.policyname, p.schemaname, p.tablename);
-    execute format(
-      'create policy %I on %I.%I as %s for %s to %s%s%s',
-      p.policyname, p.schemaname, p.tablename, upper(p.permissive), upper(p.cmd), role_list,
-      case when new_using is not null then format(' using (%s)', new_using) else '' end,
-      case when new_check is not null then format(' with check (%s)', new_check) else '' end
-    );
-  end loop;
-end $;
+
+-- Complete the init-plan optimization explicitly for every remaining policy.
+drop policy if exists leftovers_insert_household on public.leftovers;
+create policy leftovers_insert_household on public.leftovers for insert to authenticated
+  with check (public.is_household_member(household_id) and created_by = (select auth.uid()));
+
+drop policy if exists pantry_insert_household on public.pantry_items;
+create policy pantry_insert_household on public.pantry_items for insert to authenticated
+  with check (public.is_household_member(household_id) and created_by = (select auth.uid()));
+
+drop policy if exists uiu_household_settings_insert on public.uiu_household_settings;
+create policy uiu_household_settings_insert on public.uiu_household_settings for insert to authenticated
+  with check (public.is_household_member(household_id) and updated_by = (select auth.uid()));
+
+drop policy if exists uiu_household_settings_update on public.uiu_household_settings;
+create policy uiu_household_settings_update on public.uiu_household_settings for update to authenticated
+  using (public.is_household_member(household_id))
+  with check (public.is_household_member(household_id) and updated_by = (select auth.uid()));
+
+drop policy if exists uiu_meals_insert on public.uiu_meal_plans;
+create policy uiu_meals_insert on public.uiu_meal_plans for insert to authenticated
+  with check (public.is_household_member(household_id) and created_by = (select auth.uid()));
+
+-- A single household SELECT policy avoids duplicate permissive-policy evaluation.
+drop policy if exists household_select_creator on public.households;
+drop policy if exists household_select_member on public.households;
+create policy household_select_member on public.households for select to authenticated
+  using (created_by = (select auth.uid()) or public.is_household_member(id));
+
+-- Remove the duplicate legacy scan policy even if its earlier alias is present.
+drop policy if exists kitchen_scans_delete_own on public.kitchen_scans;
+drop policy if exists kitchen_scans_member_insert on public.kitchen_scans;
+drop policy if exists kitchen_scans_member_select on public.kitchen_scans;
+
+-- One membership SELECT policy: household members can view their household's plan.
+drop policy if exists "Users can read their own membership" on public.uiu_memberships;
+drop policy if exists uiu_membership_select_household on public.uiu_memberships;
+create policy uiu_membership_select_household on public.uiu_memberships for select to authenticated
+  using (public.is_household_member(household_id));
+
 
 commit;
