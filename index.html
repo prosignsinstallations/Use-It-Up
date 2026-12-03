@@ -275,6 +275,31 @@ input,select,textarea{border-radius:12px}
 .food-row .list-action,.food-edit{white-space:nowrap}.food-row{min-width:0}.sidebar{scrollbar-width:thin}.household{flex-shrink:0}
 @media(max-width:720px){.sidebar{display:none}main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}.food-row{flex-wrap:wrap}.food-info{min-width:0}.topbar{gap:8px}.top-actions{flex-shrink:0}}
 </style>
+
+<style id="use-it-up-v12-2-stability-polish">
+/* V12.2 layout and visual tidy-up */
+html,body{max-width:100%;overflow-x:hidden}
+.app,main,.page,.grid,.card{min-width:0}
+#page-mealplanner .mealplanner-top{
+  grid-template-columns:minmax(0,1.3fr) minmax(280px,.9fr);
+  align-items:stretch;
+  gap:18px;
+}
+#page-mealplanner .mealplanner-top>.card{min-width:0;display:flex;flex-direction:column}
+#page-mealplanner .mealplanner-top>.card>.btn{align-self:flex-start;margin-top:auto}
+#page-mealplanner .field-row{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+#page-mealplanner .field-row>*{min-width:0}
+#page-mealplanner .field-row .btn{white-space:nowrap}
+#page-mealplanner .budget-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#page-mealplanner .meal-plan-list{min-width:0;overflow:hidden}
+.recipe-cover{position:relative;overflow:hidden;background-image:linear-gradient(125deg,rgba(49,95,73,.06),rgba(226,184,118,.11))}
+.recipe-cover::after{content:"";position:absolute;right:18px;bottom:-48px;width:142px;height:142px;border:18px solid rgba(49,95,73,.09);border-radius:50%;box-shadow:0 0 0 13px rgba(49,95,73,.035)}
+.recipe-visual{display:none!important}
+.recipe-cover .tag{z-index:1}
+@media(max-width:1050px){#page-mealplanner .mealplanner-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){#page-mealplanner .field-row{grid-template-columns:minmax(0,1fr)}#page-mealplanner .field-row .btn{width:100%}#page-mealplanner .budget-summary{grid-template-columns:1fr 1fr}}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -311,7 +336,7 @@ input,select,textarea{border-radius:12px}
   </div>
   <div class="grid two">
    <div class="card"><div class="section-head"><div><h3>Give these some love</h3><p>Ingredients that should be used soon</p></div><button class="text-link" onclick="go('food')">View all →</button></div><div id="soonList"></div></div>
-   <div class="card"><div class="section-head"><div><h3>Tonight's inspiration</h3><p>A tasty idea from your kitchen</p></div><button class="text-link" onclick="go('recipes')">All recipes →</button></div><div class="recipe-mini"><div class="recipe-art">🍅</div><div><b>Cosy tomato & chickpea stew</b><small>25 min · Easy · Plant-based</small><small>Uses your tomatoes and spinach</small></div></div><button class="btn soft small" style="width:100%;margin-top:9px" onclick="openRecipe('stew')">See recipe</button></div>
+   <div class="card"><div class="section-head"><div><h3>Dinner ideas from your kitchen</h3><p>AI suggestions based on your ingredients and items marked Use soon</p></div><button class="text-link" onclick="go('recipes')">All recipes →</button></div><div id="homeDinnerIdeas" class="dinner-ideas"><div class="empty">Your dinner ideas will appear here when you choose Generate dinner ideas.</div></div><button class="btn soft small" style="width:100%;margin-top:9px" onclick="makeDinnerIdeas('homeDinnerIdeas')">Generate dinner ideas</button></div>
   </div>
   <div class="grid quick-actions">
    <button class="quick" onclick="openModal('foodModal')"><span>🥑</span><b>Add kitchen item</b><small>Keep track of what you have</small></button>
@@ -320,21 +345,12 @@ input,select,textarea{border-radius:12px}
   </div>
   
   <div class="card home-rewards-strip"><div><span class="eyebrow">YOUR HOUSEHOLD REWARDS</span><b>Every little food-saving win counts.</b><small>Earn points, build streaks and complete fun household challenges.</small></div><button class="btn soft small" onclick="go('rewards')">View rewards →</button></div>
-  <div class="grid two launch-tools">
-   <div class="card dinner-card">
-    <div class="eyebrow">TONIGHT, SORTED</div>
-    <h3>What's for dinner tonight?</h3>
-    <p class="sub">We'll look at what's in your kitchen and what's best to use soon, then create three fresh ideas.</p>
-    <button class="btn primary" onclick="makeDinnerIdeas()">Find tonight's dinner</button>
-    <div id="dinnerIdeas" class="dinner-ideas" aria-live="polite"></div>
-   </div>
-   <div class="card savings-card">
-    <div class="eyebrow">YOUR HOUSEHOLD FOOD-SAVING SCORE</div>
-    <h3>Good food, put to good use.</h3>
-    <div class="savings-metrics"><div><strong id="savedUsedCount">0</strong><small>used</small></div><div><strong id="savedDonatedCount">0</strong><small>donated</small></div><div><strong id="savedEstimate">$0</strong><small>estimated value</small></div></div>
-    <p class="sub">Only activities you record are counted. Dollar figures are estimates, not verified savings.</p>
-    <button class="btn soft small" onclick="openSavingLog()">Log food used or donated</button>
-   </div>
+  <div class="card savings-card">
+   <div class="eyebrow">YOUR HOUSEHOLD FOOD-SAVING SCORE</div>
+   <h3>Good food, put to good use.</h3>
+   <div class="savings-metrics"><div><strong id="savedUsedCount">0</strong><small>used</small></div><div><strong id="savedDonatedCount">0</strong><small>donated</small></div><div><strong id="savedEstimate">$0</strong><small>estimated value</small></div></div>
+   <p class="sub">Only activities you record are counted. Dollar figures are estimates, not verified savings.</p>
+   <button class="btn soft small" onclick="openSavingLog()">Log food used or donated</button>
   </div>
 </section>
 
@@ -357,7 +373,7 @@ input,select,textarea{border-radius:12px}
 
  <section class="page" id="page-recipes">
   <div class="card"><div class="section-head"><div><h3>Find your next favourite</h3><p>Recipes that fit your ingredients, time and way of eating.</p></div><span class="tag">Made for your household</span></div>
-   <div class="card ingredient-finder"><div class="section-head"><div><h3>What ingredients have you got left?</h3><p>Type a few ingredients and find recipes you can make, including small-ingredient meals.</p></div></div><textarea id="manualIngredients" rows="3" placeholder="e.g. eggs, capsicum, plain flour, cottage cheese" oninput="renderRecipes()"></textarea><div class="finder-actions"><span class="sub">Separate ingredients with commas or put each on a new line.</span><div class="finder-buttons"><button class="btn primary" type="button" onclick="findRecipesFromIngredients()">Find recipes</button><button class="text-link" type="button" onclick="clearManualIngredients()">Clear</button></div></div><label class="inventory-toggle"><input type="checkbox" id="includePantryStaples" checked onchange="renderRecipes()"> Include basic pantry staples (oil, salt, pepper)</label><div class="ai-recipe-panel"><div><b>Create something from what you have</b><small>Get fresh recipe ideas from your ingredients, even when they are an unusual combination.</small></div><button class="btn soft" type="button" onclick="createAIRecipes()">Create 3 recipe ideas</button><p id="aiRecipeStatus" class="sub" aria-live="polite"></p></div></div>
+   <div class="card ingredient-finder"><div class="section-head"><div><h3>What ingredients have you got left?</h3><p>Enter ingredients, and AI will create six to eight practical recipe ideas where the ingredients allow.</p></div></div><textarea id="manualIngredients" rows="3" placeholder="e.g. eggs, capsicum, plain flour, cottage cheese" oninput="renderRecipes()"></textarea><div class="finder-actions"><span class="sub">Separate ingredients with commas or put each on a new line. Your saved kitchen inventory is included too.</span><div class="finder-buttons"><button id="findAiRecipesButton" class="btn primary" type="button" onclick="findRecipesFromIngredients()">Find AI recipes</button><button class="text-link" type="button" onclick="clearManualIngredients()">Clear</button></div></div><label class="inventory-toggle"><input type="checkbox" id="includePantryStaples" checked onchange="renderRecipes()"> Include basic pantry staples (oil, salt, pepper)</label><div class="ai-recipe-panel"><div><b>Fresh ideas, made for your kitchen</b><small>AI checks your ingredients and prioritises food you have marked Use soon. Personalised AI recipes require an active household trial or Plus subscription.</small></div><p id="aiRecipeStatus" class="sub" aria-live="polite"></p></div></div>
    <div class="toolbar"><input class="search" id="recipeSearch" placeholder="Search recipe names or ingredients…" oninput="renderRecipes()"><select class="filter" id="recipeType" onchange="renderRecipes()"><option value="all">All recipes</option><option value="Easy">Easy recipes</option><option value="Slow cooker">Slow cooker</option><option value="High protein">High protein</option><option value="Low calorie">Lower calorie</option><option value="Dairy-free">Dairy-free</option><option value="Vegan">Vegan</option><option value="Vegetarian">Vegetarian</option><option value="Gluten-free">Gluten-free</option><option value="Limited ingredients">Limited ingredients</option><option value="Baby">Baby food</option><option value="Dog">Dog treats</option><option value="Cat">Cat treats</option></select><select class="filter" id="recipeServes" onchange="renderRecipes()"><option value="all">Any servings</option><option value="1">1 serving</option><option value="2">2 servings</option><option value="3">3 servings</option><option value="4">4 servings</option><option value="5">5 servings</option><option value="6">6 servings</option><option value="7">7 servings</option><option value="8">8 servings</option></select></div>
    <div id="recipeResultsSummary" class="sub" aria-live="polite"></div><div class="grid recipe-grid" id="recipeGrid"></div>
   </div>
@@ -550,7 +566,8 @@ input,select,textarea{border-radius:12px}
 const SUPABASE_URL = 'https://iqjawdrekljkazqtxier.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5ZfYXdtrP7HlpXcJebgCgw_MxMw5Ihr';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null, householdId=null, householdName='My Household', householdRole='member', authMode='signin', cloudReady=false, profilePhotoFile=null, groceryPhotoFile=null, kitchenPhotoFiles=[], pendingScanItems=[], householdRealtimeChannel=null;
+let currentUser=null, householdId=null, householdName='My Household', householdRole='member', authMode='signin', cloudReady=false, profilePhotoFile=null, groceryPhotoFile=null, kitchenPhotoFiles=[], pendingScanItems=[], householdRealtimeChannel=null, mealPlanRows=[];
+function localDateIso(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
 
 function setAuthMode(mode){
  authMode=mode;
@@ -778,7 +795,7 @@ function isDueSoon(x){let d=dateDiff(x.dueDate);return d!==null&&d<=2}
 function foodDueLabel(x){if(!x.dueDate)return x.due||'No date set';let d=dateDiff(x.dueDate);if(d<0)return 'Date passed';if(d===0)return 'Today';if(d===1)return 'Tomorrow';if(d<=7)return 'In '+d+' days';return new Date(x.dueDate+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'})}
 function renderReminders(){let dated=food.filter(x=>x.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));$('reminderList').innerHTML=dated.length?dated.map(x=>`<div class="food-row"><div class="food-emoji">${foodEmoji(x.name)}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.place)} · ${esc(foodDueLabel(x))}</small></div><span class="tag ${isDueSoon(x)?'warn':''}">${dateDiff(x.dueDate)<0?'Check this item':'Use soon'}</span></div>`).join(''):'<div class="empty">Add use-by dates to ingredients and they will appear here.</div>'}
 async function enableReminders(){if(!('Notification' in window)){toast('This browser does not support notifications.');return}let permission=Notification.permission;if(permission==='default')permission=await Notification.requestPermission();if(permission!=='granted'){toast('Notifications were not enabled. You can still see reminders in the app.');return}toast('Browser notifications enabled while Use It Up is open.');sendDueNotifications()}
-function sendDueNotifications(){if(!('Notification' in window)||Notification.permission!=='granted')return;let today=new Date().toISOString().slice(0,10);food.filter(x=>x.dueDate&&x.dueDate<=today).forEach(x=>{let key='uiu_notified_'+x.id+'_'+today;if(!localStorage.getItem(key)){new Notification('Use It Up: '+x.name,{body:'This item is due for attention. Check your fridge or pantry.'});localStorage.setItem(key,'1')}})}
+function sendDueNotifications(){if(!('Notification' in window)||Notification.permission!=='granted')return;let today=localDateIso();food.filter(x=>x.dueDate&&x.dueDate<=today).forEach(x=>{let key='uiu_notified_'+x.id+'_'+today;if(!localStorage.getItem(key)){new Notification('Use It Up: '+x.name,{body:'This item is due for attention. Check your fridge or pantry.'});localStorage.setItem(key,'1')}})}
 async function addPhotoIngredients(){let raw=$('photoIngredients')?.value||'';let names=raw.split(',').map(x=>x.trim()).filter(Boolean);if(!names.length)return toast('Type the ingredients you can see first');let added=0;for(const n of names){try{let note=storageAdvice(n,'Fridge'),emoji=foodEmoji(n);let row=await cloudInsert('pantry_items',{name:n,quantity:'1',storage_location:'Fridge',storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:n,qty:'1',place:'Fridge',emoji,due:'Added from photo notes',note,status:''});added++}catch(e){}}save();$('photoIngredients').value='';renderFood();renderHome();toast(added+' ingredients added to your kitchen. Check quantities.')}
 
 function renderHome(){renderSavingsStats();let soon=food.filter(x=>x.status==='soon'||isDueSoon(x));$('statFood').textContent=food.length;$('statSoon').textContent=soon.length;$('statList').textContent=groceries.filter(x=>!x.done).length;$('statPeople').textContent=people;$('memberCount').textContent=people;$('listBadge').textContent=groceries.filter(x=>!x.done).length;$('soonList').innerHTML=soon.slice(0,4).map(x=>`<div class="food-row"><div class="food-emoji">${foodEmoji(x.name)}</div><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}</small></div><span class="tag warn">${esc(x.due||'Use soon')}</span></div>`).join('')||'<div class="empty">Nothing urgent. Nice work! 🌿</div>'}
@@ -817,51 +834,55 @@ function clearManualIngredients(){if($('manualIngredients'))$('manualIngredients
 
 
 async function createAIRecipes(){
- const ingredients=splitManualIngredients();
+ const typedIngredients=splitManualIngredients();
+ const pantryItems=food.map(x=>({name:x.name,quantity:x.qty,location:x.place,useBy:x.dueDate||null,status:x.status||''}));
+ const ingredients=[...new Set([...typedIngredients,...pantryItems.map(x=>ingredientAliases(x.name))])].slice(0,40);
  const status=$('aiRecipeStatus');
- if(!ingredients.length){toast('Add a few ingredients first');$('manualIngredients')?.focus();return;}
- const button=document.querySelector('.ai-recipe-panel button');
- if(button){button.disabled=true;button.textContent='Creating ideas…'}
- if(status)status.textContent='The AI chef is checking your ingredients and building recipes…';
+ if(!ingredients.length){toast('Add ingredients to your kitchen or enter a few above first');$('manualIngredients')?.focus();return;}
+ const button=$('findAiRecipesButton');
+ if(button){button.disabled=true;button.textContent='Creating AI recipes…'}
+ if(status)status.textContent='The AI chef is checking your typed ingredients and saved kitchen inventory…';
  try{
-  if(!window.supabaseClient?.functions?.invoke)throw new Error('Please sign in first. AI recipe creation needs your secure account connection.');
+  if(!supabaseClient?.functions?.invoke)throw new Error('The secure recipe service is unavailable. Refresh the app and sign in again.');
   const category=$('recipeType')?.value||'all';
   const servings=Number($('recipeServes')?.value)||2;
-  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients,category,servings,locale:'en-AU',minRecipes:3,maxRecipes:3}});
-  if(error)throw new Error(error.message||'The recipe service could not be reached.');
-  if(data?.message&&!data?.recipes?.length)throw new Error(data.message);
-  if(!Array.isArray(data?.recipes)||!data.recipes.length)throw new Error(data?.message||'The AI could not find a sensible recipe for that combination. Try adding one or two more ingredients.');
+  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients,pantryItems,category,servings,locale:'en-AU',includePantryStaples:$('includePantryStaples')?.checked===true,minRecipes:6,maxRecipes:8,mode:'recipes'}});
+  if(error){let detail=error.message||'The recipe service could not be reached.';try{const payload=error.context&&typeof error.context.clone==='function'?await error.context.clone().json():null;if(payload?.error)detail=payload.error;}catch(_){}throw new Error(detail);}
+  if(data?.error)throw new Error(data.error);
+  if(!Array.isArray(data?.recipes)||!data.recipes.length)throw new Error(data?.message||'The AI could not find a sensible recipe for that combination. Try adding another ingredient.');
   const generated=data.recipes.map((r,i)=>({
-   ...r,id:'ai-'+Date.now()+'-'+i,onHandIngredients:ingredients.map(x=>ingredientAliases(x)),
+   ...r,id:'ai-'+Date.now()+'-'+i,
    name:String(r.name||'New recipe idea'),desc:String(r.desc||'Created from your ingredients.'),
    ingredients:Array.isArray(r.ingredients)?r.ingredients:[],steps:Array.isArray(r.steps)?r.steps:[],
    types:Array.isArray(r.types)&&r.types.length?r.types:['AI created'],
    difficulty:r.difficulty||'Easy',serves:Number(r.serves)||servings,time:r.time||'20 min',
    amounts:Array.isArray(r.amounts)?r.amounts:[],units:Array.isArray(r.units)?r.units:[],
-   emoji:r.emoji||'🍽️',bg:r.bg||'greenbg',aiGenerated:true,safety:r.safety||''
+   emoji:r.emoji||'🥘',bg:r.bg||'greenbg',aiGenerated:true,safety:r.safety||''
   })).filter(r=>r.ingredients.length&&r.steps.length);
   if(!generated.length)throw new Error('The AI returned incomplete recipes. Please try again.');
-  recipes=[...generated,...recipes];
+  recipes=[...generated,...recipes.filter(r=>!r.aiGenerated)];
   renderRecipes();
-  $('recipeResultsSummary').textContent=`AI created ${generated.length} fresh recipe ideas. It returns up to three sensible options and will not pad the list with unsuitable recipes.`;
-  if(status)status.textContent=`Created ${generated.length} fresh recipe ideas. ${data?.message||'Three sensible options are targeted whenever enough are possible.'} Select one for quantities, instructions and missing ingredients.`;
+  const targetMessage=generated.length>=6?'Six or more suitable ideas found.':'Fewer than six suitable ideas were possible with this ingredient combination, so the AI has not padded the list with unsuitable recipes.';
+  $('recipeResultsSummary').textContent=`AI created ${generated.length} fresh recipe ideas. ${targetMessage}`;
+  if(status)status.textContent=`Created ${generated.length} fresh recipe ideas using your ingredients and saved inventory. Select a recipe for quantities, steps and missing ingredients. ${data?.message||''}`;
   $('recipeGrid').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){
-  if(status)status.textContent='Recipe creation could not complete: '+(e.message||'Unknown service error')+'. Your existing recipes are still available.';
+  let message=e.message||'Unknown service error';
+  if(/403|plus|trial|subscription/i.test(message))message='AI recipe suggestions are part of Use It Up Plus. Check that your household trial is active or that Plus is subscribed.';
+  if(status)status.textContent='AI recipe creation could not complete: '+message;
   console.error('AI recipe creation failed:',e);
  }finally{
-  if(button){button.disabled=false;button.textContent='Create 3 recipe ideas'}
+  if(button){button.disabled=false;button.textContent='Find AI recipes'}
  }
 }
-
 async function makeDinnerIdeas(targetId='dinnerIdeas'){
  const box=$(targetId);if(!box)return;
  const items=food.map(x=>({name:x.name,quantity:x.qty,location:x.place,useBy:x.dueDate||null}));
  if(!items.length){box.innerHTML='<p class="sub">Add a few ingredients to Fridge & pantry first, then we can build dinner ideas around them.</p>';return;}
  box.innerHTML='<p class="sub">Looking through your kitchen and prioritising items marked Use soon…</p>';
  try{
-  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients:items.map(x=>x.name),pantryItems:items,mode:'dinner',category:'all',servings:people||2,locale:'en-AU'}});
-  if(error)throw new Error(error.message||'Dinner ideas are unavailable.');
+  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients:items.map(x=>x.name),pantryItems:items,mode:'dinner',category:'all',servings:people||2,locale:'en-AU',includePantryStaples:true}});
+  if(error){let detail=error.message||'Dinner ideas are unavailable.';try{const payload=error.context&&typeof error.context.clone==='function'?await error.context.clone().json():null;if(payload?.error)detail=payload.error;}catch(_){}throw new Error(detail); }
   if(!Array.isArray(data?.recipes)||!data.recipes.length)throw new Error(data?.message||'No sensible dinner ideas were returned.');
   box.innerHTML=data.recipes.slice(0,3).map((r,i)=>`<div class="dinner-idea"><b>${i+1}. ${esc(r.name||'Dinner idea')}</b><small>${esc(r.time||'') } · ${esc(r.desc||'')}</small><small>You'll need: ${esc((r.ingredients||[]).join(', '))}</small></div>`).join('');
  }catch(e){box.innerHTML=`<p class="sub">Dinner ideas need the AI recipe service to be deployed and configured. ${esc(e.message||'')}</p>`}
@@ -873,7 +894,7 @@ async function saveSavingLog(){
  const kind=$('savingKind').value,name=$('savingFood').value.trim(),value=Number($('savingValue').value)||0;
  if(!name)return toast('Add a food description first');
  try{
-  const entry={event_type:kind,description:name,estimated_value:value,event_date:new Date().toISOString().slice(0,10),created_by:currentUser.id};
+  const entry={event_type:kind,description:name,estimated_value:value,event_date:localDateIso(),created_by:currentUser.id};
   const saved=await cloudInsert('food_saving_events',entry);
   closeModal();await renderSavingsStats();
   try{
@@ -940,9 +961,9 @@ async function renderRewards(){
  }
 }
 function calculateRewardStreak(rows){
- const days=new Set(rows.map(r=>new Date(r.created_at).toISOString().slice(0,10)));
+ const days=new Set(rows.map(r=>localDateIso(new Date(r.created_at))));
  let streak=0,d=new Date();d.setHours(0,0,0,0);
- while(days.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1)}
+ while(days.has(localDateIso(d))){streak++;d.setDate(d.getDate()-1)}
  return streak;
 }
 function ingredientAliases(value){let n=String(value||'').toLowerCase().trim().replace(/\s+/g,' ');const a={'courgette':'zucchini','bell pepper':'capsicum','sweet pepper':'capsicum','red pepper':'capsicum','green pepper':'capsicum','arugula':'rocket','rocket leaves':'rocket','cilantro':'coriander','aubergine':'eggplant','yoghurt':'yogurt','all purpose flour':'plain flour','all-purpose flour':'plain flour','chick peas':'chickpeas','spring onion':'spring onions','scallion':'spring onions','green onion':'spring onions','ground beef':'beef mince','minced beef':'beef mince','ground pork':'pork mince','powdered sugar':'icing sugar','heavy cream':'thickened cream'};return a[n]||n;}
@@ -951,8 +972,8 @@ function splitManualIngredients(){return ($('manualIngredients')?.value||'').spl
 function ingredientEquivalent(a,b){let x=normFood(a),y=normFood(b);return !!x&&!!y&&(x===y||x.includes(y)||y.includes(x));}
 function getRecipeMatch(r,manual){let pantry=food.map(x=>x.name);let have=r.ingredients.filter(i=>pantry.some(n=>ingredientEquivalent(n,i))||manual.some(n=>ingredientEquivalent(n,i)));let missing=r.ingredients.filter(i=>!have.some(h=>ingredientEquivalent(h,i)));let staples=['oil','salt','pepper','water'];let missingCore=missing.filter(i=>!($('includePantryStaples')?.checked&&staples.some(st=>ingredientEquivalent(i,st))));return {have:have.length,missing:missingCore,score:have.length/Math.max(1,r.ingredients.length),manualCount:r.ingredients.filter(i=>manual.some(n=>ingredientEquivalent(n,i))).length};}
 function recipeMatch(r){return getRecipeMatch(r,splitManualIngredients());}
-function findRecipesFromIngredients(){if(!splitManualIngredients().length){toast('Enter a few ingredients first');$('manualIngredients')?.focus();return;}renderRecipes();$('recipeResultsSummary').scrollIntoView({behavior:'smooth',block:'nearest'});}
-function renderRecipes(){let q=($('recipeSearch')?.value||'').toLowerCase().trim(),t=$('recipeType')?.value||'all',s=$('recipeServes')?.value||'all',manual=splitManualIngredients();let arr=recipes.filter(r=>(r.name+' '+r.ingredients.join(' ')+' '+r.desc).toLowerCase().includes(q)&&(t==='all'||r.types.includes(t)||r.difficulty===t)&&(s==='all'||Number(r.serves)>=Number(s)));let scored=arr.map(r=>({r,m:getRecipeMatch(r,manual)}));if(manual.length)scored.sort((a,b)=>b.m.manualCount-a.m.manualCount||a.m.missing.length-b.m.missing.length||b.m.score-a.m.score);let exact=scored.filter(x=>x.m.missing.length===0&&x.m.have>0).length,close=scored.filter(x=>x.m.missing.length>0&&x.m.missing.length<=2&&x.m.have>0).length;$('recipeResultsSummary').textContent=manual.length?`${scored.length} recipe ideas · ${exact} you can make with listed ingredients · ${close} need only 1–2 extra ingredients.`:`Showing ${scored.length} recipes. Add leftover ingredients above to see the closest matches first.`;$('recipeGrid').innerHTML=scored.map(({r,m})=>`<div class="card recipe-card"><div class="recipe-cover ${r.bg||''}"><span class="recipe-visual">${esc(r.emoji||'')}</span><span class="tag">${r.types.includes('Baby')?'Baby food':r.types.includes('Dog')?'Dog treats':r.types.includes('Cat')?'Cat treats':r.types.includes('Limited ingredients')?'Few ingredients':r.difficulty}</span></div><div class="recipe-body"><h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p><div class="recipe-meta"><span>${esc(r.time)}</span><span>Serves ${r.serves}</span></div><div class="recipe-match">${m.have} of ${r.ingredients.length} ingredients available · ${m.missing.length?`Need: ${m.missing.map(esc).join(', ')}`:'You appear to have everything'}</div><button class="btn soft small" onclick="openRecipe('${r.id}')">View recipe</button></div></div>`).join('')||'<div class="empty">No recipes match those filters yet. Try All recipes or clear the text search.</div>';}
+function findRecipesFromIngredients(){if(!splitManualIngredients().length&&!food.length){toast('Add ingredients to your kitchen or enter a few above first');$('manualIngredients')?.focus();return;}createAIRecipes();}
+function renderRecipes(){let q=($('recipeSearch')?.value||'').toLowerCase().trim(),t=$('recipeType')?.value||'all',s=$('recipeServes')?.value||'all',manual=splitManualIngredients();let arr=recipes.filter(r=>(r.name+' '+r.ingredients.join(' ')+' '+r.desc).toLowerCase().includes(q)&&(t==='all'||r.types.includes(t)||r.difficulty===t)&&(s==='all'||Number(r.serves)>=Number(s)));let scored=arr.map(r=>({r,m:getRecipeMatch(r,manual)}));if(manual.length)scored.sort((a,b)=>b.m.manualCount-a.m.manualCount||a.m.missing.length-b.m.missing.length||b.m.score-a.m.score);let exact=scored.filter(x=>x.m.missing.length===0&&x.m.have>0).length,close=scored.filter(x=>x.m.missing.length>0&&x.m.missing.length<=2&&x.m.have>0).length;$('recipeResultsSummary').textContent=manual.length?`${scored.length} recipe ideas · ${exact} you can make with listed ingredients · ${close} need only 1–2 extra ingredients.`:`Showing ${scored.length} recipes. Add leftover ingredients above to see the closest matches first.`;$('recipeGrid').innerHTML=scored.map(({r,m})=>`<div class="card recipe-card"><div class="recipe-cover ${r.bg||''}"><span class="recipe-visual" aria-hidden="true"></span><span class="tag">${r.types.includes('Baby')?'Baby food':r.types.includes('Dog')?'Dog treats':r.types.includes('Cat')?'Cat treats':r.types.includes('Limited ingredients')?'Few ingredients':r.difficulty}</span></div><div class="recipe-body"><h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p><div class="recipe-meta"><span>${esc(r.time)}</span><span>Serves ${r.serves}</span></div><div class="recipe-match">${m.have} of ${r.ingredients.length} ingredients available · ${m.missing.length?`Need: ${m.missing.map(esc).join(', ')}`:'You appear to have everything'}</div><button class="btn soft small" onclick="openRecipe('${r.id}')">View recipe</button></div></div>`).join('')||'<div class="empty">No recipes match those filters yet. Try All recipes or clear the text search.</div>';}
 
 const profileAvatarChoices=['fox','frog','panda','cat','unicorn','bear','koala','tiger','penguin','avocado','lemon','strawberry','octopus','raccoon','cloud','toast'];
 const avatarPalette={fox:['#f6b36d','#b85d37','#fff2df'],frog:['#9bd7a2','#397a58','#efffe9'],panda:['#d9e5ed','#354653','#ffffff'],cat:['#d7c4ef','#69528c','#fff7e8'],unicorn:['#f6c8df','#8c5d9d','#fff4fc'],bear:['#c99a75','#684b3b','#fff0dc'],koala:['#b8c9d3','#526b7b','#f5fbff'],tiger:['#f3a15f','#8c4c2a','#fff1dc'],penguin:['#a9d5e6','#314e62','#f7fcff'],avocado:['#a6c982','#477347','#f4f3c7'],lemon:['#f5dc69','#9c8525','#fff9d7'],strawberry:['#ef8e9c','#a83d56','#fff0ed'],octopus:['#c7a1e7','#76509a','#fff3ff'],raccoon:['#b8c2cc','#53606c','#f7f9fb'],cloud:['#b7d9ed','#5e8da8','#f7fdff'],toast:['#d9a56d','#895a35','#fff0d8']};
@@ -994,7 +1015,7 @@ async function removeHouseholdMember(userId){
  try{const {error}=await supabaseClient.rpc('remove_useitup_household_member',{p_user_id:userId});if(error)throw error;await loadHouseholdMembers();toast('Household member removed.');}
  catch(e){toast(e.message||'Could not remove this member.');}
 }
-function openRecipe(id){let r=recipes.find(x=>x.id===id);if(!r)return;let selected=Number($('recipeServes')?.value)||people||r.serves;selected=Math.max(1,Math.min(20,selected));let scale=selected/r.serves,match=recipeMatch(r);let amountList=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'';let shown=amt===undefined?x:((amt*scale)%1===0?(amt*scale):Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=(r.onHandIngredients||[]).some(v=>normFood(v).includes(normFood(x))||normFood(x).includes(normFood(v)))||food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('');openCustomModal(r.name,`<div style="height:12px;background:#edf2e8;border-radius:12px;margin-bottom:14px"></div><p class="sub">${r.time} · ${r.difficulty} · Ingredient amounts scale with servings</p><div class="serving-control"><b>Servings</b><button onclick="changeRecipeServings(-1,'${r.id}')">−</button><strong id="recipeServingValue">${selected}</strong><button onclick="changeRecipeServings(1,'${r.id}')">+</button></div><h4>Ingredients</h4><ul>${amountList}</ul><h4>Let's make it</h4><ol>${r.steps.map(x=>`<li style="padding:5px 0;font-size:13px;line-height:1.5">${x}</li>`).join('')}</ol>${r.safety?`<div class="notice"><b>Safety note:</b> ${r.safety}</div>`:''}<div class="modal-actions"><button class="btn outline" onclick="closeModal()">Close</button><button class="btn soft" onclick="recordRecipeCooked('${r.id}')">I cooked this +20 pts</button><button class="btn primary" onclick="addRecipeMissing('${r.id}')">Add missing ingredients</button></div>`)}
+function openRecipe(id){let r=recipes.find(x=>x.id===id);if(!r)return;let selected=Number($('recipeServes')?.value)||people||r.serves;selected=Math.max(1,Math.min(20,selected));let scale=selected/r.serves,match=recipeMatch(r);let amountList=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'';let shown=amt===undefined||amt===null?x:((amt*scale)%1===0?(amt*scale):Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=(r.onHandIngredients||[]).some(v=>normFood(v).includes(normFood(x))||normFood(x).includes(normFood(v)))||food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('');openCustomModal(r.name,`<div style="height:12px;background:#edf2e8;border-radius:12px;margin-bottom:14px"></div><p class="sub">${r.time} · ${r.difficulty} · Ingredient amounts scale with servings</p><div class="serving-control"><b>Servings</b><button onclick="changeRecipeServings(-1,'${r.id}')">−</button><strong id="recipeServingValue">${selected}</strong><button onclick="changeRecipeServings(1,'${r.id}')">+</button></div><h4>Ingredients</h4><ul>${amountList}</ul><h4>Let's make it</h4><ol>${r.steps.map(x=>`<li style="padding:5px 0;font-size:13px;line-height:1.5">${x}</li>`).join('')}</ol>${r.safety?`<div class="notice"><b>Safety note:</b> ${r.safety}</div>`:''}<div class="modal-actions"><button class="btn outline" onclick="closeModal()">Close</button><button class="btn soft" onclick="recordRecipeCooked('${r.id}')">I cooked this +20 pts</button><button class="btn primary" onclick="addRecipeMissing('${r.id}')">Add missing ingredients</button></div>`)}
 function changeRecipeServings(delta,id){let el=$('recipeServingValue');let next=Math.max(1,Math.min(20,Number(el.textContent)+delta));$('recipeServes').value='all';let r=recipes.find(x=>x.id===id);if(!r)return;let scale=next/r.serves;el.textContent=next;let ul=$('modalContent').querySelector('ul');ul.innerHTML=r.ingredients.map((x,i)=>{let amt=r.amounts?.[i],unit=r.units?.[i]||'',shown=amt===undefined?x:((amt*scale)%1===0?amt*scale:Number((amt*scale).toFixed(1)))+' '+unit+' '+x;let present=(r.onHandIngredients||[]).some(v=>normFood(v).includes(normFood(x))||normFood(x).includes(normFood(v)))||food.some(f=>normFood(f.name).includes(normFood(x))||normFood(x).includes(normFood(f.name)));return `<li style="padding:5px 0;font-size:13px"><b>${shown}</b> <span class="tag ${present?'':'warn'}">${present?'In kitchen':'Need to buy/check'}</span></li>`}).join('')}
 async function addRecipeMissing(id){let r=recipes.find(x=>x.id===id);if(!r)return;let have=[...food.map(x=>x.name),...(r.onHandIngredients||[])].map(normFood);let explicit=Array.isArray(r.missingIngredients)?r.missingIngredients:[];let missing=explicit.length?explicit.filter(n=>!have.some(v=>v===normFood(n)||v.includes(normFood(n))||normFood(n).includes(v))):r.ingredients.filter(n=>!have.some(v=>v===normFood(n)||v.includes(normFood(n))||normFood(n).includes(v)));let added=0;for(const n of [...new Set(missing)]){try{let row=await cloudInsert('grocery_items',{name:n,quantity:'',added_by:currentUser.id});groceries.push({id:row.id,name:n,qty:'',by:'You',done:false});added++}catch(e){console.warn('Could not add missing recipe ingredient:',n,e)}}save();closeModal();toast(added?added+' missing ingredients added to your shared list':'You already have all listed ingredients!');renderList()}
 function renderTips(){$('tipsGrid').innerHTML=tips.map(t=>`<div class="tip"><div class="tip-icon">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p></div>`).join('');renderReminders();$('leftoverList').innerHTML=leftovers.length?leftovers.map(x=>`<div class="food-row"><div class="food-emoji">🍱</div><div class="food-info"><b>${esc(x.name)}</b><small>Made ${esc(x.date)} · ${esc(x.note)}</small></div><button class="text-link" onclick="deleteLeft(${x.id})">×</button></div>`).join(''):'<div class="empty">No leftovers saved yet. Add them after your next meal.</div>'}
@@ -1003,13 +1024,13 @@ function setPeople(v){people=Math.max(1,Math.min(6,Number(v)||1));localStorage.s
 function openModal(which){if(which==='listModal')groceryPhotoFile=null;let forms={
  foodModal:['Add kitchen item',foodFormMarkup()],
  listModal:['Add to grocery list',`<div class="field"><label>What do we need?</label><input id="lName" placeholder="e.g. Strawberries"></div><div class="field-row"><div class="field"><label>Quantity</label><input id="lQty" placeholder="e.g. 1 punnet"></div><div class="field"><label>Added by</label><input value="You" disabled></div></div><div class="field"><label>Product photo (optional)</label><label class="upload-label">📷 Take a photo or choose product image<input id="groceryPhotoInput" type="file" accept="image/*" capture="environment" hidden onchange="previewGroceryPhoto(event)"></label><div class="preview" id="groceryPhotoPreview"></div><small class="sub">A photo helps everyone recognise the right product.</small></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="addList()">Add to list</button></div>`],
- leftoverModal:['Save leftovers',`<div class="field"><label>What did you make?</label><input id="leftName" placeholder="e.g. Vegetable pasta bake"></div><div class="field"><label>When was it made?</label><input id="leftDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Storage note</label><input id="leftNote" placeholder="e.g. Refrigerated in a sealed container"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="addLeft()">Save leftovers</button></div>`]
+ leftoverModal:['Save leftovers',`<div class="field"><label>What did you make?</label><input id="leftName" placeholder="e.g. Vegetable pasta bake"></div><div class="field"><label>When was it made?</label><input id="leftDate" type="date" value="${localDateIso()}"></div><div class="field"><label>Storage note</label><input id="leftNote" placeholder="e.g. Refrigerated in a sealed container"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="addLeft()">Save leftovers</button></div>`]
 };$('modalTitle').textContent=forms[which][0];$('modalContent').innerHTML=forms[which][1];$('modalBackdrop').classList.add('show')}
 function openCustomModal(title,content){$('modalTitle').textContent=title;$('modalContent').innerHTML=content;$('modalBackdrop').classList.add('show')}
 function closeModal(){$('modalBackdrop').classList.remove('show')}
 function suggestedFoodDays(name,place){let n=String(name||'').toLowerCase();if(place==='Freezer')return 60;if(/chicken|fish|seafood|mince|raw meat/.test(n))return 2;if(/milk|cream|yoghurt|soft cheese/.test(n))return 5;if(/spinach|lettuce|berries|raspberr|strawberr|fresh herbs/.test(n))return 3;if(/carrot|cabbage|apple|citrus|potato|onion/.test(n))return 14;if(/rice|pasta|flour|beans|lentils|canned|tinned/.test(n))return 90;return place==='Pantry'?30:5}
-function setSuggestedFoodDate(){let name=$('fName')?.value||'',place=$('fPlace')?.value||'Fridge',days=suggestedFoodDays(name,place);let d=new Date();d.setDate(d.getDate()+days);$('fDue').value=d.toISOString().slice(0,10);$('fDue').style.display='block';$('fDuePreset').value='custom';toast('Suggested reminder set. Check the packaging and condition before relying on it.')}
-function setFoodDuePreset(){let v=$('fDuePreset').value,el=$('fDue');if(v==='suggested'){setSuggestedFoodDate();return}if(v==='custom'){el.style.display='block';el.focus()}else{el.style.display='none';if(v&&v!=='none'){let d=new Date();d.setDate(d.getDate()+Number(v));el.value=d.toISOString().slice(0,10)}else el.value=''}}
+function setSuggestedFoodDate(){let name=$('fName')?.value||'',place=$('fPlace')?.value||'Fridge',days=suggestedFoodDays(name,place);let d=new Date();d.setDate(d.getDate()+days);$('fDue').value=localDateIso(d);$('fDue').style.display='block';$('fDuePreset').value='custom';toast('Suggested reminder set. Check the packaging and condition before relying on it.')}
+function setFoodDuePreset(){let v=$('fDuePreset').value,el=$('fDue');if(v==='suggested'){setSuggestedFoodDate();return}if(v==='custom'){el.style.display='block';el.focus()}else{el.style.display='none';if(v&&v!=='none'){let d=new Date();d.setDate(d.getDate()+Number(v));el.value=localDateIso(d)}else el.value=''}}
 function foodFormMarkup(x=null){let due=x?.dueDate||'',name=x?.name||'',qty=x?.qty||'1',place=x?.place||'Fridge',emoji=x?.emoji||foodEmoji(name),note=x?.note||'';return `<div class="profile-form"><div class="field"><label>Ingredient</label><input id="fName" value="${esc(name)}" placeholder="e.g. Capsicum"></div><div class="field-row"><div class="field"><label>Quantity</label><input id="fQty" value="${esc(qty)}" placeholder="e.g. 2 or 500 g"></div><div class="field"><label>Where is it?</label><select id="fPlace"><option ${place==='Fridge'?'selected':''}>Fridge</option><option ${place==='Pantry'?'selected':''}>Pantry</option><option ${place==='Freezer'?'selected':''}>Freezer</option></select></div></div><div class="field-row"><div class="field"><label>Use by / remind me</label><select id="fDuePreset" onchange="setFoodDuePreset()"><option value="">Choose a reminder</option><option value="suggested">Suggested for this ingredient</option><option value="2">In 2 days</option><option value="3">In 3 days</option><option value="7">In 1 week</option><option value="14">In 2 weeks</option><option value="21">In 3 weeks</option><option value="custom">Choose exact date…</option><option value="none">No reminder yet</option></select><input id="fDue" type="date" value="${esc(due)}" style="${due?'display:block':'display:none'};margin-top:7px"><small class="sub">Suggested reminders are rough prompts, not food-safety or expiry guarantees. Check the label and storage conditions.</small></div><div class="field"><label>Item icon</label><select id="fEmoji">${[['🥬','Greens'],['🥕','Vegetables'],['🍎','Fruit'],['🥛','Dairy'],['🥚','Eggs'],['🍗','Meat'],['🐟','Seafood'],['🍞','Bakery'],['🥫','Pantry'],['🧊','Frozen'],['🍱','Leftovers'],['🥗','Other']].map(([v,l])=>`<option value="${v}" ${emoji===v?'selected':''}>${v} ${l}</option>`).join('')}</select></div></div><div class="field"><label>Ingredient condition</label><select id="fCondition"><option value="good" ${foodCondition(x||{})==='good'?'selected':''}>✓ Good to use</option><option value="soon" ${foodCondition(x||{})==='soon'?'selected':''}>◷ Use soon</option><option value="replace" ${foodCondition(x||{})==='replace'?'selected':''}>＋ Replace</option></select></div><div class="field"><label>Storage note (optional)</label><input id="fNote" value="${esc(note)}" placeholder="e.g. Keep in a cool, dark cupboard"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="${x?`saveFoodEdit('${esc(x.id)}')`:'addFood()'}">${x?'Save changes':'Save ingredient'}</button></div></div>`}
 function editFood(id){let x=food.find(v=>String(v.id)===String(id));if(!x)return;openCustomModal('Edit kitchen item',foodFormMarkup(x));if(x.dueDate){let d=new Date(x.dueDate+'T00:00:00');$('fDuePreset').value='custom'}}
 async function saveFoodEdit(id){let x=food.find(v=>String(v.id)===String(id));if(!x)return;let n=$('fName').value.trim();if(!n)return toast('Add an ingredient name first');let date=$('fDue').value||'',qty=$('fQty').value.trim(),place=$('fPlace').value,condition=$('fCondition')?.value||'good',baseNote=$('fNote').value.trim()||storageAdvice(n,place),note='Condition: '+(condition==='soon'?'Use soon':condition==='replace'?'Replace':'Good to use')+'. '+baseNote,emoji=$('fEmoji').value;try{await cloudUpdate('pantry_items',id,{name:n,quantity:qty,storage_location:place,use_by:date||null,storage_note:note,emoji});Object.assign(x,{name:n,qty,place,dueDate:date,due:date||'No date set',note,emoji,status:condition});save();closeModal();renderFood();renderHome();renderTips();toast('Kitchen item updated')}catch(e){toast('Could not update ingredient: '+e.message)}}
@@ -1141,7 +1162,7 @@ async function deleteKitchenScan(id){
 }
 function setScanCondition(i,status){let row=$(`scanCondition${i}`);if(!row)return;row.querySelectorAll('[data-status]').forEach(b=>b.dataset.active=String(b.dataset.status===status));row.dataset.value=status}
 function renderScanReview(){let box=$('scanResults');if(!pendingScanItems.length){box.innerHTML='';return}box.innerHTML='<div class="scan-review-head"><div><h4>Review detected ingredients</h4><p>Confirm the item, quantity and condition before adding it to your kitchen.</p></div><span class="scan-count">'+pendingScanItems.length+' found</span></div><div class="scan-review-list">'+pendingScanItems.map((x,i)=>`<article class="scan-row"><div class="scan-item-main"><label class="scan-item-name"><input type="checkbox" id="scanKeep${i}" checked><b>${esc(x.name)}</b></label><input class="scan-qty" id="scanQty${i}" value="${esc(x.quantity||'Approx. 1 item')}" aria-label="Quantity for ${esc(x.name)}" placeholder="Quantity"></div><div class="scan-condition-wrap"><span class="scan-condition-label">What is its condition?</span><div class="scan-condition-options" id="scanCondition${i}" data-value="good"><button type="button" class="scan-condition" data-status="good" data-active="true" onclick="setScanCondition(${i},'good')">✓ Good to use</button><button type="button" class="scan-condition" data-status="soon" data-active="false" onclick="setScanCondition(${i},'soon')">◷ Use soon</button><button type="button" class="scan-condition" data-status="replace" data-active="false" onclick="setScanCondition(${i},'replace')">＋ Replace</button></div></div><small class="scan-reminder">Reminder: check the packaging date and the food's condition. AI does not determine food safety or expiry.</small></article>`).join('')+'</div><button class="btn primary scan-add-btn" onclick="saveRecognisedIngredients()">Save checked ingredients</button>'}
-async function saveRecognisedIngredients(){let count=0,replaced=0,place=$('scanLocation')?.value||'Fridge';for(let i=0;i<pendingScanItems.length;i++){if(!$(`scanKeep${i}`)?.checked)continue;let x=pendingScanItems[i],qty=$(`scanQty${i}`).value.trim(),days=Number(x.suggested_days)||null,date='';if(!qty){toast('Please enter a quantity for '+x.name);continue}let condition=$(`scanCondition${i}`)?.dataset.value||'good';try{if(condition==='replace'){let row=await cloudInsert('grocery_items',{name:x.name,quantity:qty,added_by:currentUser.id});groceries.push({id:row.id,name:x.name,qty,by:'You',done:false});replaced++;continue}if(condition==='soon'&&!days)days=2;if(days){let d=new Date();d.setDate(d.getDate()+days);date=d.toISOString().slice(0,10)}let emoji=foodEmoji(x.name),note=(condition==='soon'?'Condition: Use soon. ':'Condition: Good to use. ')+storageAdvice(x.name,place),row=await cloudInsert('pantry_items',{name:x.name,quantity:qty,storage_location:place,use_by:date||null,storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:x.name,qty,place,dueDate:date,due:date||'Check package date',note,emoji});count++}catch(e){toast('Could not save '+x.name+': '+e.message)}}save();renderFood();renderList();renderHome();$('scanResults').innerHTML='';pendingScanItems=[];let msg=count+' ingredients added to your kitchen';if(replaced)msg+=' and '+replaced+' added to your shopping list';toast(msg)}
+async function saveRecognisedIngredients(){let count=0,replaced=0,place=$('scanLocation')?.value||'Fridge';for(let i=0;i<pendingScanItems.length;i++){if(!$(`scanKeep${i}`)?.checked)continue;let x=pendingScanItems[i],qty=$(`scanQty${i}`).value.trim(),days=Number(x.suggested_days)||null,date='';if(!qty){toast('Please enter a quantity for '+x.name);continue}let condition=$(`scanCondition${i}`)?.dataset.value||'good';try{if(condition==='replace'){let row=await cloudInsert('grocery_items',{name:x.name,quantity:qty,added_by:currentUser.id});groceries.push({id:row.id,name:x.name,qty,by:'You',done:false});replaced++;continue}if(condition==='soon'&&!days)days=2;if(days){let d=new Date();d.setDate(d.getDate()+days);date=localDateIso(d)}let emoji=foodEmoji(x.name),note=(condition==='soon'?'Condition: Use soon. ':'Condition: Good to use. ')+storageAdvice(x.name,place),row=await cloudInsert('pantry_items',{name:x.name,quantity:qty,storage_location:place,use_by:date||null,storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:x.name,qty,place,dueDate:date,due:date||'Check package date',note,emoji});count++}catch(e){toast('Could not save '+x.name+': '+e.message)}}save();renderFood();renderList();renderHome();$('scanResults').innerHTML='';pendingScanItems=[];let msg=count+' ingredients added to your kitchen';if(replaced)msg+=' and '+replaced+' added to your shopping list';toast(msg)}
 
 
 function renderLastScan(){
@@ -1168,13 +1189,12 @@ function toast(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');c
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('dateLine').textContent=new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase()+' · A LITTLE LESS WASTE, EVERY DAY';
 $('peopleInput').value=people;$('familyCount').textContent=people;renderHome();renderList();renderFood();renderRecipes();renderTips();renderLastScan();bootAuth();if('Notification' in window&&Notification.permission==='granted')sendDueNotifications();
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./service-worker.js?v=12.2',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
 
 // Version 12: shared weekly meal planner and household grocery budget.
-let mealPlanRows=[];
-function weekStartIso(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x.toISOString().slice(0,10)}
-function addIsoDays(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function weekStartIso(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return localDateIso(x)}
+function addIsoDays(iso,n){const [year,month,day]=iso.split('-').map(Number);const d=new Date(year,month-1,day+n);return localDateIso(d)}
 async function loadMealPlanner(){
  if(!householdId)return;
  const start=weekStartIso(),end=addIsoDays(start,7);$('mealWeekLabel').textContent='Week of '+new Date(start+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
@@ -1185,7 +1205,7 @@ async function loadMealPlanner(){
   ]);
   if(plans.error)throw plans.error;if(settings.error)throw settings.error;
   mealPlanRows=plans.data||[];$('weeklyBudgetInput').value=settings.data?.weekly_grocery_budget_aud??'';renderMealPlanner();
- }catch(e){$('mealPlanList').innerHTML=`<div class="notice">Meal planning needs the Version 12 database migration. ${esc(e.message)}</div>`}
+ }catch(e){const message=String(e?.message||e);const missingSchema=/42P01|42703|PGRST20[25]|relation .* does not exist|column .* does not exist|schema cache/i.test(message);const heading=missingSchema?'A required meal-planning table or column is missing.':'Could not load your weekly meal plan.';$('mealPlanList').innerHTML=`<div class="notice">${heading} ${esc(message)}${missingSchema?' Check that the Version 12 database migration completed successfully.':''}</div>`}
 }
 function renderMealPlanner(){
  const start=weekStartIso();let total=mealPlanRows.reduce((n,x)=>n+Number(x.estimated_cost_aud||0),0),budget=Number($('weeklyBudgetInput')?.value)||0;
