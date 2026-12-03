@@ -47,9 +47,9 @@ supabase functions deploy invite-household-member
 supabase functions deploy create-plus-checkout
 supabase functions deploy cancel-plus-subscription
 supabase functions deploy paypal-webhook
+```
 
 The PayPal webhook has an additional V13 update: it distinguishes subscription IDs from payment transaction IDs, verifies the subscription against PayPal, checks the configured plan, and ignores events it cannot safely link to a household.
-```
 
 The `supabase/config.toml` file turns JWT verification off only for `paypal-webhook`, because PayPal signs those requests. The other functions should require an authenticated Supabase session.
 
