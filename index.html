@@ -348,6 +348,31 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:720px){#page-mealplanner .meal-plan-list{grid-template-columns:1fr}.recipe-grid{grid-template-columns:1fr}.recipe-cover{height:190px!important}#page-mealplanner .meal-slot{grid-template-columns:58px minmax(0,1fr) auto;padding:8px 7px}}
 </style>
 
+
+<style id="use-it-up-home-meal-mobile-upgrade">
+.home-editorial-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);align-items:center;gap:20px;min-height:250px;padding:clamp(22px,4vw,38px);border-radius:26px;background:linear-gradient(115deg,#e5efdf 0%,#f5f0df 58%,#f8e6d9 100%);overflow:hidden;position:relative;margin-bottom:15px}
+.home-editorial-copy{max-width:650px;position:relative;z-index:1}.home-editorial-copy h2{font-size:clamp(29px,3.6vw,43px);letter-spacing:-1.7px;line-height:1.06;margin:9px 0 12px}.home-editorial-copy p{max-width:510px;color:#617064;line-height:1.6;font-size:14px}
+.home-editorial-art{min-height:175px;position:relative;display:grid;place-items:center}.home-art-main{font-size:126px;filter:drop-shadow(0 12px 12px #435c3524)}.home-art-small{position:absolute;font-size:42px}.home-art-small.one{top:8px;right:18%}.home-art-small.two{bottom:5px;left:18%}.home-art-small.three{bottom:14px;right:13%}
+.home-action-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:14px 0 23px}.home-action-tile{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:10px;text-align:left;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);min-width:0}.home-action-tile>span{grid-row:1/3;font-size:27px}.home-action-tile b{font-size:12px}.home-action-tile small{font-size:10px;color:var(--muted);line-height:1.3}.home-action-tile:hover{border-color:#cbdacb;transform:translateY(-2px)}
+.home-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:4px 0 10px}.home-section-heading h3{margin:3px 0 0}.home-compact-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}.home-stat{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--paper);min-width:0}.home-stat>span{font-size:24px}.home-stat div{display:grid;min-width:0}.home-stat strong{font-size:21px;line-height:1.1}.home-stat small{font-size:10px;color:var(--muted)}.home-stat.attention{background:#fff9ed;border-color:#f0e2c6}
+.home-feature-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px}.home-feature-grid>.card{min-width:0}.home-dinner-card h3{margin:5px 0}.home-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.home-lower-grid>.card{min-width:0}.home-lower-grid .family-challenge-card{margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mealplanner-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:5px 2px 18px}.mealplanner-intro h2{margin:5px 0;font-size:clamp(25px,3vw,34px)}.mealplanner-intro p{margin:0;color:var(--muted);font-size:13px}.mealplanner-intro .btn{flex:none}
+.meal-mood-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.meal-mood{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;text-align:left;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);min-width:0}.meal-mood>span{grid-row:1/3;font-size:21px}.meal-mood b{font-size:11px}.meal-mood small{font-size:9px;color:var(--muted);line-height:1.3}.meal-mood.selected{border-color:#7d9b7f;background:#eef4e9;box-shadow:0 0 0 2px #dce9d9}.meal-mood-results{margin-top:10px}.suggested-meal{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #eeeee7}.suggested-meal>div{display:grid;gap:3px;min-width:0}.suggested-meal-number{font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--green)}.suggested-meal b{font-size:13px}.suggested-meal small{font-size:10px;color:var(--muted);line-height:1.4}.suggested-meal .btn{flex:none}
+.recipe-cover.recipe-no-photo{background:linear-gradient(135deg,#eef2e7,#f8eee1)!important}.recipe-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.recipe-placeholder span{font-size:54px}.recipe-placeholder small{font-size:10px;color:#748176;font-weight:650}.recipe-cover.has-recipe-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:1050px){.home-action-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.home-compact-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-feature-grid{grid-template-columns:1fr}.home-lower-grid{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .home-editorial-hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:22px;margin-bottom:12px}.home-editorial-art{min-height:92px;display:flex;justify-content:center}.home-art-main{font-size:78px}.home-art-small{font-size:27px}.home-art-small.one{top:0;right:25%}.home-art-small.two{bottom:0;left:25%}.home-art-small.three{bottom:0;right:24%}
+ .home-action-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 18px}.home-action-tile{padding:10px;grid-template-columns:32px minmax(0,1fr);column-gap:7px}.home-action-tile>span{font-size:23px}.home-action-tile b{font-size:11px}.home-action-tile small{font-size:9px}
+ .home-compact-stats{gap:7px}.home-stat{padding:9px;gap:7px}.home-stat>span{font-size:20px}.home-stat strong{font-size:18px}.home-stat small{font-size:9px}
+ .home-section-heading{align-items:center}.home-section-heading h3{font-size:17px}.home-feature-grid,.home-lower-grid{grid-template-columns:1fr;gap:10px}
+ .home-lower-grid .family-challenge-card{display:grid}
+ .mealplanner-intro{display:grid;gap:12px}.mealplanner-intro .btn{width:100%}.meal-mood-grid{grid-template-columns:1fr 1fr}.meal-mood{padding:9px 7px;grid-template-columns:24px minmax(0,1fr);column-gap:5px}.meal-mood>span{font-size:18px}.meal-mood b{font-size:10px}.meal-mood small{font-size:8px}
+ .suggested-meal{align-items:flex-start}.suggested-meal .btn{font-size:10px;padding:8px}
+ .recipe-grid{grid-template-columns:1fr!important;gap:12px}.recipe-cover{height:185px!important}.recipe-body{padding:13px}.recipe-body p{min-height:0}
+ #page-mealplanner .meal-day{padding:11px}.mealplanner-top{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -367,36 +392,30 @@ html,body{max-width:100%;overflow-x:hidden}
  <header class="topbar"><div><div class="eyebrow" id="dateLine">A LITTLE LESS WASTE, EVERY DAY</div><h1 class="page-title" id="pageTitle">Your kitchen, in good shape.</h1><div class="sub" id="pageSub">Let's make something lovely with what you've got.</div></div><div class="top-actions"><button class="pill" onclick="enableReminders()">🔔 Reminders</button><div class="pill">🏡 <span id="memberCount">3</span> in your household</div><button class="profile" id="profileButton" title="Edit profile" onclick="openProfile()">J</button></div></header>
 
  <section class="page active" id="page-home">
-  <div class="family-welcome">
-   <div class="family-welcome-copy"><div class="eyebrow">YOUR HOUSEHOLD KITCHEN ✨</div><h2>Good food. Good ideas.<br>Less going to waste.</h2><p>See what you've got, find something delicious and help your household make the most of every shop.</p><div class="hero-actions"><button class="btn primary" onclick="go('food')">Explore my food <span>→</span></button><button class="btn white" onclick="go('recipes')">I'm hungry!</button></div></div>
-   <div class="family-welcome-art" aria-hidden="true">🥑<span>🍓</span><i>🥕</i></div>
+  <div class="home-editorial-hero">
+   <div class="home-editorial-copy"><div class="eyebrow">A LITTLE LESS WASTE. A LOT MORE YUM.</div><h2>Make something good<br>with what you've got.</h2><p>Your kitchen, your household and a few clever ideas. Let's make this week's food go further.</p><div class="hero-actions"><button class="btn primary" onclick="go('food')">Explore my kitchen →</button><button class="btn white" onclick="go('mealplanner')">Plan our meals</button></div></div>
+   <div class="home-editorial-art" aria-hidden="true"><span class="home-art-main">🥗</span><span class="home-art-small one">🍋</span><span class="home-art-small two">🥑</span><span class="home-art-small three">🍅</span></div>
   </div>
-  <div class="home-shortcuts">
-   <button class="home-shortcut" onclick="go('food')"><span>🥬</span><b>What's in the kitchen?</b><small>Check food and scan groceries</small></button>
-   <button class="home-shortcut" onclick="go('recipes')"><span>🍳</span><b>What can I eat?</b><small>Quick snacks, meals and ideas</small></button>
-   <button class="home-shortcut" onclick="go('list')"><span>🛒</span><b>Add to shopping</b><small>Keep everyone in the loop</small></button>
+  <div class="home-action-strip">
+   <button class="home-action-tile" onclick="go('food')"><span>🥬</span><b>My kitchen</b><small>See what we have</small></button>
+   <button class="home-action-tile" onclick="go('recipes')"><span>🍳</span><b>Find a recipe</b><small>Get fresh inspiration</small></button>
+   <button class="home-action-tile" onclick="go('mealplanner')"><span>📅</span><b>Plan the week</b><small>Take the guesswork out</small></button>
+   <button class="home-action-tile" onclick="go('list')"><span>🛒</span><b>Shopping list</b><small>Keep everyone in sync</small></button>
   </div>
-  <div class="grid stats">
-   <div class="stat"><div class="stat-top">In your kitchen <span class="stat-icon">🥦</span></div><strong id="statFood">0</strong><small>ingredients being tracked</small></div>
-   <div class="stat"><div class="stat-top">Use soon <span class="stat-icon">⏰</span></div><strong id="statSoon">0</strong><small>items to check first</small></div>
-   <div class="stat"><div class="stat-top">On your list <span class="stat-icon">🛒</span></div><strong id="statList">0</strong><small>things still to pick up</small></div>
-   <div class="stat"><div class="stat-top">Kitchen crew <span class="stat-icon">👨‍👩‍👧‍👦</span></div><strong id="statPeople">1</strong><small>sharing this kitchen</small></div>
+  <div class="home-section-heading"><div><div class="eyebrow">YOUR KITCHEN AT A GLANCE</div><h3>A few helpful things</h3></div><button class="text-link" onclick="go('food')">Open my kitchen →</button></div>
+  <div class="home-compact-stats">
+   <div class="home-stat"><span>🥦</span><div><strong id="statFood">0</strong><small>items in your kitchen</small></div></div>
+   <div class="home-stat attention"><span>⏰</span><div><strong id="statSoon">0</strong><small>to check soon</small></div></div>
+   <div class="home-stat"><span>🛒</span><div><strong id="statList">0</strong><small>still to collect</small></div></div>
+   <div class="home-stat"><span>👨‍👩‍👧‍👦</span><div><strong id="statPeople">1</strong><small>household members</small></div></div>
   </div>
-  <div class="grid two">
-   <div class="card"><div class="section-head"><div><h3>Give these some love</h3><p>Food that may need attention soon</p></div><button class="text-link" onclick="go('food')">View my food →</button></div><div id="soonList"></div></div>
-   <div class="card"><div class="section-head"><div><h3>What's for dinner?</h3><p>Ideas using food already in your kitchen</p></div><button class="text-link" onclick="go('recipes')">Explore →</button></div><div id="homeDinnerIdeas" class="dinner-ideas"><div class="empty">Your dinner ideas will appear here. Let's find something delicious.</div></div><button class="btn soft small" style="width:100%;margin-top:9px" onclick="makeDinnerIdeas('homeDinnerIdeas')">Find dinner ideas</button></div>
+  <div class="home-feature-grid">
+   <div class="card home-food-card"><div class="section-head"><div><div class="eyebrow">USE THESE FIRST</div><h3>Give these some love</h3><p>Food that may need attention soon</p></div><button class="text-link" onclick="go('food')">View all →</button></div><div id="soonList"></div></div>
+   <div class="card home-dinner-card"><div class="eyebrow">DINNER INSPIRATION</div><h3>What's good tonight?</h3><p class="sub">Ideas built around food already in your kitchen.</p><div id="homeDinnerIdeas" class="dinner-ideas"><div class="empty">Add a few kitchen items and we'll help with ideas.</div></div><button class="btn soft small" style="width:100%;margin-top:10px" onclick="makeDinnerIdeas('homeDinnerIdeas')">Find dinner ideas</button></div>
   </div>
-  <div class="card family-challenge-card"><div><div class="eyebrow">THIS WEEK'S FAMILY CHALLENGE</div><h3>Can your household rescue 3 ingredients?</h3><p>Use food that needs attention and earn points together. Every little win counts.</p></div><button class="btn soft small" onclick="go('rewards')">See the challenge →</button></div>
-  <div class="grid quick-actions">
-   <button class="quick" onclick="openModal('foodModal')"><span>🥑</span><b>Add kitchen item</b><small>Keep track of what you have</small></button>
-   <button class="quick" onclick="openModal('listModal')"><span>🛒</span><b>Add to shopping list</b><small>Everyone can chip in</small></button>
-   <button class="quick" onclick="go('photos')"><span>📷</span><b>Scan fridge or pantry</b><small>Take a photo of what you have</small></button>
-  </div>
-  <div class="card savings-card">
-   <div class="eyebrow">YOUR HOUSEHOLD FOOD-SAVING SCORE</div><h3>Good food, put to good use.</h3>
-   <div class="savings-metrics"><div><strong id="savedUsedCount">0</strong><small>used</small></div><div><strong id="savedDonatedCount">0</strong><small>donated</small></div><div><strong id="savedEstimate">$0</strong><small>estimated value</small></div></div>
-   <p class="sub">Only activities you record are counted. Dollar figures are estimates, not verified savings.</p>
-   <button class="btn soft small" onclick="openSavingLog()">Log a food-saving win</button>
+  <div class="home-lower-grid">
+   <div class="card family-challenge-card"><div><div class="eyebrow">THIS WEEK'S FAMILY CHALLENGE</div><h3>Can your household rescue 3 ingredients?</h3><p>Use food that needs attention and earn points together. Every little win counts.</p></div><button class="btn soft small" onclick="go('rewards')">See the challenge →</button></div>
+   <div class="card savings-card"><div class="eyebrow">YOUR FOOD-SAVING SCORE</div><h3>Good food, put to good use.</h3><div class="savings-metrics"><div><strong id="savedUsedCount">0</strong><small>used</small></div><div><strong id="savedDonatedCount">0</strong><small>donated</small></div><div><strong id="savedEstimate">$0</strong><small>estimated value</small></div></div><p class="sub">Only activities you record are counted. Dollar figures are estimates.</p><button class="btn soft small" onclick="openSavingLog()">Log a food-saving win</button></div>
   </div>
  </section>
 
@@ -526,9 +545,17 @@ html,body{max-width:100%;overflow-x:hidden}
 
 
  <section class="page" id="page-mealplanner">
+  <div class="mealplanner-intro"><div><div class="eyebrow">YOUR WEEK, LESS GUESSWORK</div><h2>Let's plan something delicious.</h2><p>Start with what is already in your kitchen, then fill the gaps with a few good ideas.</p></div><button class="btn primary" onclick="buildWeeklyDinnerPlan()">✨ Build my dinner week</button></div>
   <div class="grid two mealplanner-top">
-   <div class="card"><div class="eyebrow">YOUR WEEK, LESS GUESSWORK</div><h2>Meal planner</h2><p class="sub">Plan breakfast, lunch and dinner around ingredients already in your kitchen. Add a recipe or a simple meal idea.</p><div class="field"><label for="weeklyBudgetInput">Weekly grocery budget (AUD)</label><div class="field-row"><input id="weeklyBudgetInput" name="weekly-grocery-budget" type="number" inputmode="decimal" autocomplete="off" data-lpignore="true" data-1p-ignore="true" min="0" step="1" placeholder="e.g. 180"><button class="btn primary small" onclick="saveWeeklyBudget()">Save budget</button></div></div><div class="budget-summary"><div><small>Planned meal estimate</small><b id="plannedCostValue">$0.00</b></div><div><small>Budget remaining</small><b id="budgetRemainingValue">$0.00</b></div></div><p class="sub" style="font-size:11px">Meal costs are your estimates, not live supermarket prices. The budget is a planning guide, not a bank or accounting balance.</p></div>
-   <div class="card"><div class="eyebrow">DINNER TONIGHT</div><h3>Use what's already here</h3><p class="sub">AI suggests up to three dinner ideas, prioritising items you mark as Use soon.</p><div id="dinnerIdeasPlanner" class="dinner-ideas"><p class="sub">Your dinner ideas appear here.</p></div><button class="btn soft" onclick="makeDinnerIdeas('dinnerIdeasPlanner')">Refresh dinner ideas</button></div>
+   <div class="card"><div class="eyebrow">YOUR HOUSEHOLD BUDGET</div><h3>Keep the week on track</h3><p class="sub">Set a weekly grocery guide and add estimated meal costs as you plan.</p><div class="field"><label for="weeklyBudgetInput">Weekly grocery budget (AUD)</label><div class="field-row"><input id="weeklyBudgetInput" name="weekly-grocery-budget" type="number" inputmode="decimal" autocomplete="off" data-lpignore="true" data-1p-ignore="true" min="0" step="1" placeholder="e.g. 180"><button class="btn primary small" onclick="saveWeeklyBudget()">Save budget</button></div></div><div class="budget-summary"><div><small>Planned meal estimate</small><b id="plannedCostValue">$0.00</b></div><div><small>Budget remaining</small><b id="budgetRemainingValue">$0.00</b></div></div><p class="sub" style="font-size:11px">Meal costs are your estimates, not live supermarket prices. The budget is a planning guide, not a bank or accounting balance.</p></div>
+   <div class="card meal-inspiration-card"><div class="eyebrow">NEED A LITTLE INSPIRATION?</div><h3>What sounds good?</h3><p class="sub">Pick a starting point. We'll use your kitchen inventory to suggest sensible ideas.</p><div class="meal-mood-grid">
+    <button class="meal-mood selected" data-mood="use" onclick="selectMealMood(this)"><span>🥕</span><b>Use what I have</b><small>Prioritise food already here</small></button>
+    <button class="meal-mood" data-mood="quick" onclick="selectMealMood(this)"><span>⚡</span><b>Quick & easy</b><small>Weeknight-friendly ideas</small></button>
+    <button class="meal-mood" data-mood="budget" onclick="selectMealMood(this)"><span>💰</span><b>Budget meals</b><small>Keep costs in mind</small></button>
+    <button class="meal-mood" data-mood="family" onclick="selectMealMood(this)"><span>👨‍👩‍👧‍👦</span><b>Family favourites</b><small>Household-friendly meals</small></button>
+    <button class="meal-mood" data-mood="leftovers" onclick="selectMealMood(this)"><span>♻️</span><b>Rescue leftovers</b><small>Give extras another life</small></button>
+    <button class="meal-mood" data-mood="surprise" onclick="selectMealMood(this)"><span>🎲</span><b>Surprise me</b><small>Try something different</small></button>
+   </div><button class="btn primary" style="width:100%;margin-top:12px" onclick="makeMealMoodIdeas()">Find meal ideas →</button><div id="mealMoodIdeas" class="meal-mood-results" aria-live="polite"><p class="sub">Your suggestions will appear here. Add any idea straight to your week.</p></div></div>
   </div>
   <div class="card"><div class="section-head"><div><h3>This week's meals</h3><p id="mealWeekLabel">Your current week</p></div><button class="btn primary small" onclick="openMealPlanEntry()">＋ Add a meal</button></div><div id="mealPlanList" class="meal-plan-list"><div class="empty">Loading your shared weekly plan…</div></div></div>
  </section>
@@ -933,18 +960,51 @@ async function createAIRecipes(){
   if(button){button.disabled=false;button.textContent='Find AI recipes'}
  }
 }
+let selectedMealMood='use';
+function selectMealMood(button){document.querySelectorAll('.meal-mood').forEach(x=>x.classList.toggle('selected',x===button));selectedMealMood=button.dataset.mood||'use';}
+function mealMoodDescription(mood){return ({use:'Prioritise ingredients already in the household kitchen, especially those marked Use soon. Minimise extra shopping.',quick:'Suggest practical weeknight meals that take around 20 minutes where possible.',budget:'Suggest affordable everyday meals using low-cost ingredients and pantry staples. Avoid claiming exact prices.',family:'Suggest approachable, family-friendly meals with flexible ingredients and mild flavours.',leftovers:'Suggest safe, practical ways to turn suitable saved leftovers into another meal. Respect storage notes and never assume old food is safe.',surprise:'Suggest varied, interesting meals that sensibly use available ingredients.'})[mood]||'Suggest practical dinner ideas using available ingredients.';}
+async function makeMealMoodIdeas(){
+ const box=$('mealMoodIdeas');if(!box)return;
+ const items=food.map(x=>({name:x.name,quantity:x.qty,location:x.place,useBy:x.dueDate||null}));
+ if(!items.length){box.innerHTML='<p class="sub">Add a few items to My Food first, then I can build ideas around your kitchen.</p>';return;}
+ box.innerHTML='<p class="sub">Finding sensible ideas for your kitchen…</p>';
+ try{
+  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients:items.map(x=>x.name),pantryItems:items,mode:'dinner',category:'all',servings:people||2,locale:'en-AU',includePantryStaples:true,preferences:mealMoodDescription(selectedMealMood),mood:selectedMealMood}});
+  if(error){let detail=error.message||'Meal ideas are unavailable.';try{const payload=error.context&&typeof error.context.clone==='function'?await error.context.clone().json():null;if(payload?.error)detail=payload.error;}catch(_){}throw new Error(detail);}
+  if(!Array.isArray(data?.recipes)||!data.recipes.length)throw new Error(data?.message||'No suitable ideas were returned.');
+  box.innerHTML=data.recipes.slice(0,6).map((r,i)=>{const ingredients=Array.isArray(r.ingredients)?r.ingredients:[];const safeName=esc(r.name||'Meal idea');return `<article class="suggested-meal"><div><span class="suggested-meal-number">IDEA ${i+1}</span><b>${safeName}</b><small>${esc(r.time||'')} · ${esc(r.desc||'')}</small><small>You'll need: ${esc(ingredients.join(', '))}</small></div><button class="btn soft small" onclick="addSuggestedMealToPlan('${encodeURIComponent(r.name||'Meal idea')}','${encodeURIComponent(ingredients.join(', '))}')">Add to week</button></article>`;}).join('');
+ }catch(e){box.innerHTML=`<p class="sub">Meal suggestions couldn't be loaded. ${esc(e.message||'Please try again.')}</p>`;}
+}
+function addSuggestedMealToPlan(encodedName,encodedIngredients){const name=decodeURIComponent(encodedName||'');const ingredients=decodeURIComponent(encodedIngredients||'');openMealPlanEntry();$('mealName').value=name;$('mealType').value='Dinner';$('mealNotes').value=ingredients?'Ingredients: '+ingredients:'';}
+async function buildWeeklyDinnerPlan(){
+ const existing=mealPlanRows.filter(x=>String(x.meal_type).toLowerCase()==='dinner');
+ if(existing.length&& !confirm('This will add dinner suggestions to days that do not already have a dinner planned. Continue?'))return;
+ const items=food.map(x=>({name:x.name,quantity:x.qty,location:x.place,useBy:x.dueDate||null}));
+ if(!items.length){toast('Add a few items to My Food first so the weekly plan has something to work with.');go('food');return;}
+ toast('Building dinner ideas for the days without a plan…');
+ try{
+  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients:items.map(x=>x.name),pantryItems:items,mode:'dinner',category:'all',servings:people||2,locale:'en-AU',includePantryStaples:true,preferences:'Create a varied seven-day dinner plan. Return distinct sensible dinners, prioritise food marked Use soon, avoid repeating meals, and keep shopping additions modest. Only return meals genuinely possible from these ingredients plus ordinary pantry staples.'}});
+  if(error)throw error;
+  const suggestions=(data?.recipes||[]).slice(0,7);
+  if(!suggestions.length)throw new Error('No suitable weekly dinner suggestions were returned.');
+  const start=weekStartIso();let added=0;
+  for(let i=0;i<7&&added<suggestions.length;i++){const date=addIsoDays(start,i);if(existing.some(x=>x.planned_for===date))continue;const r=suggestions[added];try{const row=await cloudInsert('uiu_meal_plans',{planned_for:date,meal_type:'Dinner',meal_name:r.name||'Dinner idea',servings:Math.max(1,Math.min(12,Number(people)||2)),estimated_cost_aud:0,notes:'Suggested meal. Check ingredients and estimated cost before shopping.'});mealPlanRows.push(row);added++;}catch(e){console.warn('Could not add suggested dinner:',e);}}
+  renderMealPlanner();toast(added+' dinner ideas added. Review them and add estimated costs before shopping.');
+ }catch(e){toast('Could not build the week: '+(e.message||'Please try again.'));}
+}
 async function makeDinnerIdeas(targetId='dinnerIdeas'){
  const box=$(targetId);if(!box)return;
  const items=food.map(x=>({name:x.name,quantity:x.qty,location:x.place,useBy:x.dueDate||null}));
- if(!items.length){box.innerHTML='<p class="sub">Add a few ingredients to Fridge & pantry first, then we can build dinner ideas around them.</p>';return;}
+ if(!items.length){box.innerHTML='<p class="sub">Add a few ingredients to your kitchen first, then we can build dinner ideas around them.</p>';return;}
  box.innerHTML='<p class="sub">Looking through your kitchen and prioritising items marked Use soon…</p>';
  try{
-  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients:items.map(x=>x.name),pantryItems:items,mode:'dinner',category:'all',servings:people||2,locale:'en-AU',includePantryStaples:true}});
-  if(error){let detail=error.message||'Dinner ideas are unavailable.';try{const payload=error.context&&typeof error.context.clone==='function'?await error.context.clone().json():null;if(payload?.error)detail=payload.error;}catch(_){}throw new Error(detail); }
+  const {data,error}=await supabaseClient.functions.invoke('create-recipes-from-ingredients',{body:{ingredients:items.map(x=>x.name),pantryItems:items,mode:'dinner',category:'all',servings:people||2,locale:'en-AU',includePantryStaples:true,preferences:'Suggest up to three realistic dinners based on the ingredients listed. Prioritise items marked Use soon. Do not invent ingredients or pad with implausible recipes.'}});
+  if(error){let detail=error.message||'Dinner ideas are unavailable.';try{const payload=error.context&&typeof error.context.clone==='function'?await error.context.clone().json():null;if(payload?.error)detail=payload.error;}catch(_){}throw new Error(detail);}
   if(!Array.isArray(data?.recipes)||!data.recipes.length)throw new Error(data?.message||'No sensible dinner ideas were returned.');
-  box.innerHTML=data.recipes.slice(0,3).map((r,i)=>`<div class="dinner-idea"><b>${i+1}. ${esc(r.name||'Dinner idea')}</b><small>${esc(r.time||'') } · ${esc(r.desc||'')}</small><small>You'll need: ${esc((r.ingredients||[]).join(', '))}</small></div>`).join('');
- }catch(e){box.innerHTML=`<p class="sub">Dinner ideas need the AI recipe service to be deployed and configured. ${esc(e.message||'')}</p>`}
+  box.innerHTML=data.recipes.slice(0,3).map((r,i)=>`<div class="dinner-idea"><b>${i+1}. ${esc(r.name||'Dinner idea')}</b><small>${esc(r.time||'')} · ${esc(r.desc||'')}</small><small>You'll need: ${esc((r.ingredients||[]).join(', '))}</small></div>`).join('');
+ }catch(e){box.innerHTML=`<p class="sub">Dinner ideas need the AI recipe service to be deployed and configured. ${esc(e.message||'')}</p>`;}
 }
+
 function openSavingLog(){
  openCustomModal('Record a food-saving win',`<p class="sub">Record food your household has used or donated. The dashboard only counts entries you choose to log.</p><label>What happened?</label><select id="savingKind"><option value="used">We used food before it went to waste</option><option value="donated">We donated food</option></select><label>What food?</label><input id="savingFood" placeholder="e.g. leftover vegetables"><label>Estimated value (AUD, optional)</label><input id="savingValue" type="number" min="0" step="0.50" placeholder="e.g. 4.50"><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveSavingLog()">Save food-saving win</button></div>`);
 }
@@ -1031,7 +1091,21 @@ function ingredientEquivalent(a,b){let x=normFood(a),y=normFood(b);return !!x&&!
 function getRecipeMatch(r,manual){let pantry=food.map(x=>x.name);let have=r.ingredients.filter(i=>pantry.some(n=>ingredientEquivalent(n,i))||manual.some(n=>ingredientEquivalent(n,i)));let missing=r.ingredients.filter(i=>!have.some(h=>ingredientEquivalent(h,i)));let staples=['oil','salt','pepper','water'];let missingCore=missing.filter(i=>!($('includePantryStaples')?.checked&&staples.some(st=>ingredientEquivalent(i,st))));return {have:have.length,missing:missingCore,score:have.length/Math.max(1,r.ingredients.length),manualCount:r.ingredients.filter(i=>manual.some(n=>ingredientEquivalent(n,i))).length};}
 function recipeMatch(r){return getRecipeMatch(r,splitManualIngredients());}
 function findRecipesFromIngredients(){if(!splitManualIngredients().length&&!food.length){toast('Add ingredients to your kitchen or enter a few above first');$('manualIngredients')?.focus();return;}createAIRecipes();}
-function renderRecipes(){let q=($('recipeSearch')?.value||'').toLowerCase().trim(),t=$('recipeType')?.value||'all',s=$('recipeServes')?.value||'all',manual=splitManualIngredients();let arr=recipes.filter(r=>(r.name+' '+r.ingredients.join(' ')+' '+r.desc).toLowerCase().includes(q)&&(t==='all'||r.types.includes(t)||r.difficulty===t)&&(s==='all'||Number(r.serves)>=Number(s)));let scored=arr.map(r=>({r,m:getRecipeMatch(r,manual)}));if(manual.length)scored.sort((a,b)=>b.m.manualCount-a.m.manualCount||a.m.missing.length-b.m.missing.length||b.m.score-a.m.score);let exact=scored.filter(x=>x.m.missing.length===0&&x.m.have>0).length,close=scored.filter(x=>x.m.missing.length>0&&x.m.missing.length<=2&&x.m.have>0).length;$('recipeResultsSummary').textContent=manual.length?`${scored.length} recipe ideas · ${exact} you can make with listed ingredients · ${close} need only 1–2 extra ingredients.`:`Showing ${scored.length} recipes. Add leftover ingredients above to see the closest matches first.`;$('recipeGrid').innerHTML=scored.map(({r,m})=>{const n=(r.name+' '+r.ingredients.join(' ')).toLowerCase();const photo=/carrot|fritter|egg|frittata/.test(n)?'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=82':/pasta|spaghetti|noodle|macaroni/.test(n)?'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=82':/salad|spinach|lettuce|greens/.test(n)?'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82':/soup|stew|curry/.test(n)?'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82':/pizza/.test(n)?'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=82':/chicken|roast/.test(n)?'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=82':'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=82';return `<div class="card recipe-card"><div class="recipe-cover"><img src="${photo}" alt="Food photography for ${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="tag">${r.types.includes('Baby')?'Baby food':r.types.includes('Dog')?'Dog treats':r.types.includes('Cat')?'Cat treats':r.types.includes('Limited ingredients')?'Few ingredients':r.difficulty}</span></div><div class="recipe-body"><h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p><div class="recipe-meta"><span>${esc(r.time)}</span><span>Serves ${r.serves}</span></div><div class="recipe-match">${m.have} of ${r.ingredients.length} ingredients available · ${m.missing.length?`Need: ${m.missing.map(esc).join(', ')}`:'You appear to have everything'}</div><button class="btn soft small" onclick="openRecipe('${r.id}')">View recipe</button></div></div>`}).join('')||'<div class="empty">No recipes match those filters yet. Try All recipes or clear the text search.</div>';}
+function recipePhotoFor(r){
+ const n=(r.name+' '+(r.desc||'')).toLowerCase();
+ // Only show a photograph when the match is specific enough. An honest placeholder beats a misleading dish photo.
+ if(/zucchini fritter|courgette fritter/.test(n))return null;
+ if(/plain chicken training morsel|cat chicken/.test(n))return null;
+ if(/pizza/.test(n))return 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=82';
+ if(/spaghetti|pasta|noodle/.test(n))return 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=82';
+ if(/leafy salad|garden salad|green salad/.test(n))return 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82';
+ if(/soup|stew|curry/.test(n))return 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82';
+ if(/grilled chicken|roast chicken|chicken tray bake/.test(n))return 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=82';
+ if(/pancake/.test(n))return 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=82';
+ return null;
+}
+function recipeTypeLabel(r){if(r.types.includes('Baby'))return 'Baby food';if(r.types.includes('Dog'))return 'Dog treats';if(r.types.includes('Cat'))return 'Cat treats';if(r.types.includes('Limited ingredients'))return 'Few ingredients';return r.difficulty||'Recipe';}
+function renderRecipes(){let q=($('recipeSearch')?.value||'').toLowerCase().trim(),t=$('recipeType')?.value||'all',s=$('recipeServes')?.value||'all',manual=splitManualIngredients();let arr=recipes.filter(r=>(r.name+' '+r.ingredients.join(' ')+' '+r.desc).toLowerCase().includes(q)&&(t==='all'||r.types.includes(t)||r.difficulty===t)&&(s==='all'||Number(r.serves)>=Number(s)));let scored=arr.map(r=>({r,m:getRecipeMatch(r,manual)}));if(manual.length)scored.sort((a,b)=>b.m.manualCount-a.m.manualCount||a.m.missing.length-b.m.missing.length||b.m.score-a.m.score);let exact=scored.filter(x=>x.m.missing.length===0&&x.m.have>0).length,close=scored.filter(x=>x.m.missing.length>0&&x.m.missing.length<=2&&x.m.have>0).length;$('recipeResultsSummary').textContent=manual.length?`${scored.length} recipe ideas · ${exact} you can make with listed ingredients · ${close} need only 1–2 extra ingredients.`:`Showing ${scored.length} recipes. Add leftover ingredients above to see the closest matches first.`;$('recipeGrid').innerHTML=scored.map(({r,m})=>{const photo=recipePhotoFor(r);return `<div class="card recipe-card"><div class="recipe-cover ${photo?'has-recipe-photo':'recipe-no-photo'}">${photo?`<img src="${photo}" alt="Illustrative food photograph for ${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer">`:`<div class="recipe-placeholder"><span>${esc(r.emoji||'🍽️')}</span><small>Recipe photo coming soon</small></div>`}<span class="tag">${recipeTypeLabel(r)}</span></div><div class="recipe-body"><h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p><div class="recipe-meta"><span>${esc(r.time)}</span><span>Serves ${r.serves}</span></div><div class="recipe-match">${m.have} of ${r.ingredients.length} ingredients available · ${m.missing.length?`Need: ${m.missing.map(esc).join(', ')}`:'You appear to have everything'}</div><button class="btn soft small" onclick="openRecipe('${r.id}')">View recipe</button></div></div>`}).join('')||'<div class="empty">No recipes match those filters yet. Try All recipes or clear the text search.</div>';}
 
 const profileAvatarChoices=['fox','frog','panda','cat','unicorn','bear','koala','tiger','penguin','avocado','lemon','strawberry','octopus','raccoon','cloud','toast'];
 const avatarPalette={fox:['#f6b36d','#b85d37','#fff2df'],frog:['#9bd7a2','#397a58','#efffe9'],panda:['#d9e5ed','#354653','#ffffff'],cat:['#d7c4ef','#69528c','#fff7e8'],unicorn:['#f6c8df','#8c5d9d','#fff4fc'],bear:['#c99a75','#684b3b','#fff0dc'],koala:['#b8c9d3','#526b7b','#f5fbff'],tiger:['#f3a15f','#8c4c2a','#fff1dc'],penguin:['#a9d5e6','#314e62','#f7fcff'],avocado:['#a6c982','#477347','#f4f3c7'],lemon:['#f5dc69','#9c8525','#fff9d7'],strawberry:['#ef8e9c','#a83d56','#fff0ed'],octopus:['#c7a1e7','#76509a','#fff3ff'],raccoon:['#b8c2cc','#53606c','#f7f9fb'],cloud:['#b7d9ed','#5e8da8','#f7fdff'],toast:['#d9a56d','#895a35','#fff0d8']};
