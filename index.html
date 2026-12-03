@@ -550,7 +550,7 @@ input,select,textarea{border-radius:12px}
 const SUPABASE_URL = 'https://iqjawdrekljkazqtxier.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5ZfYXdtrP7HlpXcJebgCgw_MxMw5Ihr';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null, householdId=null, householdName='My Household', householdRole='member', authMode='signin', cloudReady=false, profilePhotoFile=null, groceryPhotoFile=null, kitchenPhotoFiles=[], pendingScanItems=[];
+let currentUser=null, householdId=null, householdName='My Household', householdRole='member', authMode='signin', cloudReady=false, profilePhotoFile=null, groceryPhotoFile=null, kitchenPhotoFiles=[], pendingScanItems=[], householdRealtimeChannel=null;
 
 function setAuthMode(mode){
  authMode=mode;
@@ -1228,7 +1228,6 @@ async function startBarcodeCamera(){
 function stopBarcodeCamera(){if(barcodeFrame)cancelAnimationFrame(barcodeFrame);barcodeFrame=null;if(barcodeStream){barcodeStream.getTracks().forEach(t=>t.stop());barcodeStream=null}const v=$('barcodeVideo');if(v){v.pause();v.srcObject=null;v.style.display='none'}}
 
 
-let householdRealtimeChannel=null;
 function setupHouseholdRealtime(){
  if(!householdId||!supabaseClient?.channel)return;
  if(householdRealtimeChannel){supabaseClient.removeChannel(householdRealtimeChannel);householdRealtimeChannel=null;}
