@@ -118,4 +118,28 @@ create index if not exists uiu_household_settings_updated_by_idx on public.uiu_h
 create index if not exists uiu_meal_plans_created_by_idx on public.uiu_meal_plans(created_by);
 create index if not exists uiu_reward_events_user_id_idx on public.uiu_reward_events(user_id);
 
+
+-- Catch every remaining direct auth.uid() reference in public-schema policies,
+-- not just the original set identified by the advisor snapshot.
+do $
+declare p record; new_using text; new_check text; role_list text;
+begin
+  for p in
+    select * from pg_policies
+    where schemaname = 'public'
+      and (coalesce(qual,'') like '%auth.uid()%' or coalesce(with_check,'') like '%auth.uid()%')
+  loop
+    new_using := case when p.qual is null then null else replace(p.qual, 'auth.uid()', '(select auth.uid())') end;
+    new_check := case when p.with_check is null then null else replace(p.with_check, 'auth.uid()', '(select auth.uid())') end;
+    role_list := array_to_string(p.roles, ', ');
+    execute format('drop policy %I on %I.%I', p.policyname, p.schemaname, p.tablename);
+    execute format(
+      'create policy %I on %I.%I as %s for %s to %s%s%s',
+      p.policyname, p.schemaname, p.tablename, upper(p.permissive), upper(p.cmd), role_list,
+      case when new_using is not null then format(' using (%s)', new_using) else '' end,
+      case when new_check is not null then format(' with check (%s)', new_check) else '' end
+    );
+  end loop;
+end $;
+
 commit;
