@@ -69,7 +69,7 @@ main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.topbar{display:flex;jus
 @media(max-width:430px){.recipe-grid{grid-template-columns:1fr 1fr}.recipe-cover{height:100px}.recipe-cover{font-size:43px}.recipe-body{padding:11px}.recipe-body h4{font-size:13px}.recipe-meta{font-size:9px}.tips-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
 @media(max-width:720px){.hero:after{width:48%;right:0;opacity:.30;background-position:right center}.hero-content{max-width:80%}.hero h2{max-width:13em}.brand-mark{object-fit:contain}}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="manifest" href="manifest.webmanifest"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <style>
 .auth-gate{position:fixed;inset:0;background:rgba(31,48,38,.58);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}.auth-card{width:min(440px,100%);background:#fffefa;border-radius:26px;padding:28px;box-shadow:0 25px 90px #15271d55}.auth-card .brand{padding:0;margin-bottom:22px}.auth-card h2{font-size:25px;letter-spacing:-1px;margin:6px 0}.auth-card p{font-size:13px;color:#748078;line-height:1.55}.auth-tabs{display:flex;background:#f1f2ea;padding:4px;border-radius:12px;margin:18px 0}.auth-tabs button{flex:1;padding:9px;border-radius:9px;background:transparent;color:#66736a;font-weight:700}.auth-tabs button.active{background:white;color:#356b50;box-shadow:0 2px 8px #243b2c12}.auth-error{font-size:12px;color:#a34d3f;background:#fff0ed;padding:10px 12px;border-radius:10px;display:none;margin-top:10px}.auth-status{font-size:12px;color:#356b50;background:#e3efe5;padding:10px 12px;border-radius:10px;display:none;margin-top:10px}
 
@@ -276,8 +276,8 @@ input,select,textarea{border-radius:12px}
 @media(max-width:720px){.sidebar{display:none}main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}.food-row{flex-wrap:wrap}.food-info{min-width:0}.topbar{gap:8px}.top-actions{flex-shrink:0}}
 </style>
 
-<style id="use-it-up-v12-2-stability-polish">
-/* V12.2 layout and visual tidy-up */
+<style id="use-it-up-v13-1-stability-polish">
+/* V13.1 layout and visual tidy-up */
 html,body{max-width:100%;overflow-x:hidden}
 .app,main,.page,.grid,.card{min-width:0}
 #page-mealplanner .mealplanner-top{
@@ -673,7 +673,7 @@ async function activateSession(session){
  cloudReady=true;
  toast('You’re signed in. Your kitchen is connected!');
  renderHome();
- if(!localStorage.getItem('uiu_onboarding_seen_v1'))setTimeout(()=>showWelcomeGuide(),450);renderList();renderFood();renderTips();loadMembership();
+ if(!localStorage.getItem('uiu_onboarding_seen_v1'))setTimeout(()=>showWelcomeGuide(),450);renderList();renderFood();renderTips();await loadMembership();await handleBillingReturn();
 }
 
 let membershipRecord=null;
@@ -695,15 +695,61 @@ async function loadMembership(){
  try{
   const {data,error}=await supabaseClient.from('uiu_memberships').select('*').eq('household_id',householdId).maybeSingle();
   if(error)throw error;membershipRecord=data;
-  if(!data){statusEl.textContent='Free plan';detailEl.textContent='Your household membership record has not been created. Run the Version 12 migration.';actionEl.innerHTML='<span class="sub">Membership setup is required.</span>';return}
+  if(!data){statusEl.textContent='Free plan';detailEl.textContent='Your household membership record has not been created. Complete the Version 13.1 database setup.';actionEl.innerHTML='<span class="sub">Membership setup is required.</span>';return}
   const now=Date.now(),trialEnd=data.trial_ends_at?new Date(data.trial_ends_at).getTime():0,paidEnd=data.paid_through?new Date(data.paid_through).getTime():0;
   const days=Math.max(0,Math.ceil((trialEnd-now)/86400000));
-  const paid=(data.status==='active'||data.status==='cancelled')&&paidEnd>now;
+  const paid=(data.status==='active'||data.status==='cancelled'||data.status==='canceled')&&paidEnd>now;
   const trial=data.status==='trialing'&&days>0;
-  if(paid){statusEl.textContent='Use It Up Plus';detailEl.textContent=data.cancel_at_period_end?'Your subscription is set not to renew. Plus access remains until '+new Date(paidEnd).toLocaleDateString('en-AU')+'.':'Your household Plus subscription is active until '+new Date(paidEnd).toLocaleDateString('en-AU')+'.';actionEl.innerHTML=householdRole==='owner'?'<button class="btn outline" type="button" onclick="managePlusBilling()">Cancel renewal</button>':'<span class="sub">Managed by your household owner.</span>';}
-  else if(trial){statusEl.textContent='Your 14-day Plus trial';detailEl.textContent=days+' day'+(days===1?'':'s')+' remaining. No payment is taken automatically when the trial ends.';actionEl.innerHTML='<span class="sub">No automatic charge. The household owner can actively subscribe after the trial.</span>';}
-  else{statusEl.textContent='Free household plan';detailEl.textContent='Your trial has ended. Your household data stays available. Upgrade is an active choice, not an automatic charge.';actionEl.innerHTML=householdRole==='owner'?'<button class="btn primary" type="button" onclick="startPlusCheckout()">Subscribe · $5.99 AUD/month</button>':'<span class="sub">Only the household owner can subscribe.</span>';}
- }catch(e){statusEl.textContent='Membership setup pending';detailEl.textContent='Could not load your household membership: '+e.message;actionEl.innerHTML='<span class="sub">Run the Version 12 database migration and deploy the billing functions.</span>';console.warn('Membership load:',e)}
+  if(paid){
+   statusEl.textContent='Use It Up Plus';
+   detailEl.textContent=data.cancel_at_period_end?'Your subscription is set not to renew. Plus access remains until '+new Date(paidEnd).toLocaleDateString('en-AU')+'.':'Your household Plus subscription is active until '+new Date(paidEnd).toLocaleDateString('en-AU')+'.';
+   actionEl.innerHTML=householdRole==='owner'?'<button class="btn outline" type="button" onclick="managePlusBilling()">Cancel renewal</button>':'<span class="sub">Managed by your household owner.</span>';
+  }else if(trial){
+   statusEl.textContent='Your 14-day Plus trial';
+   detailEl.textContent=days+' day'+(days===1?'':'s')+' remaining. No payment is taken automatically when the trial ends.';
+   actionEl.innerHTML='<span class="sub">No automatic charge. The household owner can actively subscribe after the trial.</span>';
+  }else if(data.status==='past_due'){
+   statusEl.textContent='Payment needs attention';
+   detailEl.textContent='PayPal could not confirm the latest subscription payment. Check your PayPal account. Plus access is paused until payment is confirmed.';
+   actionEl.innerHTML='<span class="sub">Do not start a second subscription while this payment is being resolved.</span>';
+  }else if(data.status==='suspended'){
+   statusEl.textContent='Subscription suspended';
+   detailEl.textContent='PayPal has suspended this subscription. Check your PayPal account before trying to subscribe again.';
+   actionEl.innerHTML='<span class="sub">Your household data remains available on the free plan.</span>';
+  }else if(data.status==='active'){
+   statusEl.textContent='Subscription confirmation pending';
+   detailEl.textContent='A PayPal subscription is linked to this household, but its paid-through date has not been confirmed yet. Please wait for the secure confirmation rather than starting another checkout.';
+   actionEl.innerHTML='<span class="sub">This status will refresh when PayPal confirms the subscription.</span>';
+  }else{
+   statusEl.textContent='Free household plan';
+   detailEl.textContent='Your trial has ended. Your household data stays available. Upgrade is an active choice, not an automatic charge.';
+   actionEl.innerHTML=householdRole==='owner'?'<button class="btn primary" type="button" onclick="startPlusCheckout()">Subscribe · $5.99 AUD/month</button>':'<span class="sub">Only the household owner can subscribe.</span>';
+  }
+ }catch(e){
+  statusEl.textContent='Membership setup pending';
+  detailEl.textContent='Could not load your household membership: '+e.message;
+  actionEl.innerHTML='<span class="sub">Check the Version 13.1 database setup and deployed billing functions.</span>';
+  console.warn('Membership load:',e);
+ }
+}
+async function handleBillingReturn(){
+ const currentUrl=new URL(location.href),billing=currentUrl.searchParams.get('billing');
+ if(!billing)return;
+ currentUrl.searchParams.delete('billing');
+ history.replaceState({},'',currentUrl.pathname+currentUrl.search+currentUrl.hash);
+ if(billing==='cancelled'){toast('PayPal approval was cancelled. No subscription was started.');return}
+ if(billing!=='success')return;
+ toast('PayPal approval received. Confirming your household subscription…');
+ for(let attempt=0;attempt<8;attempt++){
+  await new Promise(resolve=>setTimeout(resolve,1500));
+  await loadMembership();
+  const paidEnd=membershipRecord?.paid_through?new Date(membershipRecord.paid_through).getTime():0;
+  if(membershipRecord?.status==='active'&&paidEnd>Date.now()){
+   toast('Your household Use It Up Plus subscription is active.');
+   return;
+  }
+ }
+ toast('PayPal returned you to Use It Up. We are still waiting for its secure confirmation. Please do not start another checkout; your membership will update automatically once PayPal confirms it.');
 }
 async function startPlusCheckout(){
  try{
@@ -722,7 +768,7 @@ async function ensureHousehold(){
  const {data,error}=await supabaseClient.rpc('ensure_useitup_household',{p_name:'My Household'});
  if(error)throw error;
  const result=Array.isArray(data)?data[0]:data;
- if(!result?.household_id)throw new Error('The household setup function did not return a household. Run the Version 12 migration.');
+ if(!result?.household_id)throw new Error('The household setup function did not return a household. Run the Version 13.1 migration.');
  householdId=result.household_id;householdRole=result.role||'member';
  const {data:existing,error:houseError}=await supabaseClient.from('households').select('name').eq('id',householdId).single();
  if(houseError)throw houseError;householdName=existing?.name||'My Household';
@@ -960,7 +1006,7 @@ async function saveSavingLog(){
    const reward=await awardUseItUpPoints(action,`${kind==='donated'?'Donated':'Used'}: ${name}`,saved?.id||crypto.randomUUID());
    await renderRewards();
    toast(`Food-saving win recorded${reward?.points_awarded?` · +${reward.points_awarded} points`:''}`);
-  }catch(rewardError){toast('Food-saving win saved. Rewards will activate after the Version 12 database migration is installed.')}
+  }catch(rewardError){toast('Food-saving win saved. Rewards will activate after the Version 13.1 database migration is installed.')}
  }catch(e){toast('Could not save this yet. Check your household database connection.')}
 }
 async function renderSavingsStats(){
@@ -988,7 +1034,7 @@ async function recordRecipeCooked(id){
   const result=await awardUseItUpPoints('cooked_recipe',`Cooked ${recipe.name}`,crypto.randomUUID());
   closeModal();toast(result?.points_awarded?`Lovely work! +${result.points_awarded} household points.`:'This cooking win has already been recorded.');
   await renderRewards();
- }catch(e){toast('Could not award points yet. The Version 12 database migration needs to be installed.')}
+ }catch(e){toast('Could not award points yet. The Version 13.1 database migration needs to be installed.')}
 }
 async function renderRewards(){
  const blank='<div class="empty">No rewards yet. Log a food-saving win or cook a recipe to get started.</div>';
@@ -1014,7 +1060,7 @@ async function renderRewards(){
   update('challengeDonateProgress',donated,1);$('challengeDonateLabel').textContent=`${Math.min(donated,1)} of 1 completed`;
   $('rewardHistory').innerHTML=rows.length?rows.map(r=>`<div class="reward-history-row"><div><b>${esc(r.description||'Food-saving win')}</b><small>${new Date(r.created_at).toLocaleDateString('en-AU')}</small></div><strong>+${Number(r.points)||0} pts</strong></div>`).join(''):blank;
  }catch(e){
-  $('rewardHistory').innerHTML='<div class="notice">Rewards need the Version 12 database migration before points can be collected.</div>';
+  $('rewardHistory').innerHTML='<div class="notice">Rewards need the Version 13.1 database migration before points can be collected.</div>';
   console.warn('Rewards are not configured yet:',e);
  }
 }
@@ -1087,7 +1133,7 @@ function openModal(which){if(which==='listModal')groceryPhotoFile=null;let forms
 };$('modalTitle').textContent=forms[which][0];$('modalContent').innerHTML=forms[which][1];setModalAutocompleteHints();$('modalBackdrop').classList.add('show')}
 function openCustomModal(title,content){$('modalTitle').textContent=title;$('modalContent').innerHTML=content;setModalAutocompleteHints();$('modalBackdrop').classList.add('show')}
 function closeModal(){$('modalBackdrop').classList.remove('show')}
-function suggestedFoodDays(name,place){let n=String(name||'').toLowerCase();if(place==='Freezer')return 60;if(/chicken|poultry|fish|seafood|mince|raw meat|deli meat|cooked rice|leftover/.test(n))return null;if(/milk|cream|yoghurt|soft cheese|fresh pasta/.test(n))return null;if(/spinach|lettuce|berries|raspberr|strawberr|fresh herbs|mushroom/.test(n))return place==='Fridge'?3:1;if(/carrot|cabbage|apple|citrus|potato|onion|pumpkin/.test(n))return place==='Fridge'?14:place==='Pantry'?21:60;if(/bread|roll|wrap|tortilla/.test(n))return place==='Freezer'?60:3;if(/rice|pasta|flour|beans|lentils|canned|tinned|cereal|crackers/.test(n))return place==='Pantry'?90:30;if(/banana|avocado|tomato|stone fruit/.test(n))return place==='Fridge'?5:3;return place==='Pantry'?30:5}
+function suggestedFoodDays(name,place){let n=String(name||'').toLowerCase();if(place==='Freezer')return 60;if(/chicken|poultry|fish|seafood|mince|raw meat|deli meat|cooked rice|leftover/.test(n))return null;if(/milk|cream|yoghurt|soft cheese|fresh pasta/.test(n))return null;if(/egg/.test(n))return null;if(/spinach|lettuce|berries|raspberr|strawberr|fresh herbs|mushroom/.test(n))return place==='Fridge'?3:1;if(/carrot|cabbage|apple|citrus|potato|onion|pumpkin/.test(n))return place==='Fridge'?14:place==='Pantry'?21:60;if(/bread|roll|wrap|tortilla/.test(n))return place==='Freezer'?60:3;if(/rice|pasta|flour|beans|lentils|canned|tinned|cereal|crackers/.test(n))return place==='Pantry'?90:30;if(/banana|avocado|tomato|stone fruit/.test(n))return place==='Fridge'?5:3;return place==='Pantry'?30:5}
 function setSuggestedFoodDate(){let name=$('fName')?.value||'',place=$('fPlace')?.value||'Fridge',days=suggestedFoodDays(name,place);if(days===null){toast('For this product, use the printed date and storage instructions. I won’t guess a safety date.');return}let d=new Date();d.setDate(d.getDate()+days);$('fDue').value=localDateIso(d);$('fDue').style.display='block';$('fDuePreset').value='custom';toast('Estimated freshness reminder added. This is not an expiry or food-safety date.')}
 function setFoodDuePreset(){let v=$('fDuePreset').value,el=$('fDue');if(v==='suggested'){setSuggestedFoodDate();return}if(v==='custom'){el.style.display='block';el.focus()}else{el.style.display='none';if(v&&v!=='none'){let d=new Date();d.setDate(d.getDate()+Number(v));el.value=localDateIso(d)}else el.value=''}}
 function foodFormMarkup(x=null){let due=x?.dueDate||'',name=x?.name||'',qty=x?.qty||'1',place=x?.place||'Fridge',emoji=x?.emoji||foodEmoji(name),note=x?.note||'';return `<div class="profile-form"><div class="field"><label>Ingredient</label><input id="fName" value="${esc(name)}" placeholder="e.g. Capsicum"></div><div class="field-row"><div class="field"><label>Quantity</label><input id="fQty" value="${esc(qty)}" placeholder="e.g. 2 or 500 g"></div><div class="field"><label>Where is it?</label><select id="fPlace"><option ${place==='Fridge'?'selected':''}>Fridge</option><option ${place==='Pantry'?'selected':''}>Pantry</option><option ${place==='Freezer'?'selected':''}>Freezer</option></select></div></div><div class="field-row"><div class="field"><label>Food date or freshness reminder</label><select id="fDuePreset" onchange="setFoodDuePreset()"><option value="">Choose a reminder</option><option value="suggested">Estimate freshness reminder</option><option value="2">In 2 days</option><option value="3">In 3 days</option><option value="7">In 1 week</option><option value="14">In 2 weeks</option><option value="21">In 3 weeks</option><option value="custom">Choose exact date…</option><option value="none">No reminder yet</option></select><input id="fDue" type="date" value="${esc(due)}" style="${due?'display:block':'display:none'};margin-top:7px"><small class="sub">Freshness estimates are prompts only, not expiry or food-safety dates. For meat, seafood, dairy and opened ready-to-eat foods, follow the package date and storage instructions.</small></div><div class="field"><label>Item icon</label><select id="fEmoji">${[['🥬','Greens'],['🥕','Vegetables'],['🍎','Fruit'],['🥛','Dairy'],['🥚','Eggs'],['🍗','Meat'],['🐟','Seafood'],['🍞','Bakery'],['🥫','Pantry'],['🧊','Frozen'],['🍱','Leftovers'],['🥗','Other']].map(([v,l])=>`<option value="${v}" ${emoji===v?'selected':''}>${v} ${l}</option>`).join('')}</select></div></div><div class="field"><label>Ingredient condition</label><select id="fCondition"><option value="good" ${foodCondition(x||{})==='good'?'selected':''}>✓ Good to use</option><option value="soon" ${foodCondition(x||{})==='soon'?'selected':''}>◷ Use soon</option><option value="replace" ${foodCondition(x||{})==='replace'?'selected':''}>＋ Replace</option></select></div><div class="field"><label>Storage note (optional)</label><input id="fNote" value="${esc(note)}" placeholder="e.g. Keep in a cool, dark cupboard"></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="${x?`saveFoodEdit('${esc(x.id)}')`:'addFood()'}">${x?'Save changes':'Save ingredient'}</button></div></div>`}
@@ -1221,7 +1267,7 @@ async function deleteKitchenScan(id){
 }
 function setScanCondition(i,status){let row=$(`scanCondition${i}`);if(!row)return;row.querySelectorAll('[data-status]').forEach(b=>b.dataset.active=String(b.dataset.status===status));row.dataset.value=status}
 function renderScanReview(){let box=$('scanResults');if(!pendingScanItems.length){box.innerHTML='';return}box.innerHTML='<div class="scan-review-head"><div><h4>Review detected ingredients</h4><p>Confirm the item, quantity and condition before adding it to your kitchen.</p></div><span class="scan-count">'+pendingScanItems.length+' found</span></div><div class="scan-review-list">'+pendingScanItems.map((x,i)=>`<article class="scan-row"><div class="scan-item-main"><label class="scan-item-name"><input type="checkbox" id="scanKeep${i}" checked><b>${esc(x.name)}</b></label><input class="scan-qty" id="scanQty${i}" value="${esc(x.quantity||'Approx. 1 item')}" aria-label="Quantity for ${esc(x.name)}" placeholder="Quantity"></div><div class="scan-condition-wrap"><span class="scan-condition-label">What is its condition?</span><div class="scan-condition-options" id="scanCondition${i}" data-value="good"><button type="button" class="scan-condition" data-status="good" data-active="true" onclick="setScanCondition(${i},'good')">✓ Good to use</button><button type="button" class="scan-condition" data-status="soon" data-active="false" onclick="setScanCondition(${i},'soon')">◷ Use soon</button><button type="button" class="scan-condition" data-status="replace" data-active="false" onclick="setScanCondition(${i},'replace')">＋ Replace</button></div></div><small class="scan-reminder">Reminder: check the packaging date and the food's condition. AI does not determine food safety or expiry.</small></article>`).join('')+'</div><button class="btn primary scan-add-btn" onclick="saveRecognisedIngredients()">Save checked ingredients</button>'}
-async function saveRecognisedIngredients(){let count=0,replaced=0,place=$('scanLocation')?.value||'Fridge';for(let i=0;i<pendingScanItems.length;i++){if(!$(`scanKeep${i}`)?.checked)continue;let x=pendingScanItems[i],qty=$(`scanQty${i}`).value.trim(),days=Number(x.suggested_days)||null,date='';if(!qty){toast('Please enter a quantity for '+x.name);continue}let condition=$(`scanCondition${i}`)?.dataset.value||'good';try{if(condition==='replace'){let row=await cloudInsert('grocery_items',{name:x.name,quantity:qty,added_by:currentUser.id});groceries.push({id:row.id,name:x.name,qty,by:'You',done:false});replaced++;continue}if(condition==='soon'&&!days)days=2;if(days){let d=new Date();d.setDate(d.getDate()+days);date=localDateIso(d)}let emoji=foodEmoji(x.name),note=(condition==='soon'?'Condition: Use soon. ':'Condition: Good to use. ')+storageAdvice(x.name,place),row=await cloudInsert('pantry_items',{name:x.name,quantity:qty,storage_location:place,use_by:date||null,storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:x.name,qty,place,dueDate:date,due:date||'Check package date',note,emoji});count++}catch(e){toast('Could not save '+x.name+': '+e.message)}}save();renderFood();renderList();renderHome();$('scanResults').innerHTML='';pendingScanItems=[];let msg=count+' ingredients added to your kitchen';if(replaced)msg+=' and '+replaced+' added to your shopping list';toast(msg)}
+async function saveRecognisedIngredients(){let count=0,replaced=0,place=$('scanLocation')?.value||'Fridge';for(let i=0;i<pendingScanItems.length;i++){if(!$(`scanKeep${i}`)?.checked)continue;let x=pendingScanItems[i],qty=$(`scanQty${i}`).value.trim(),days=suggestedFoodDays(x.name,place),date='';if(!qty){toast('Please enter a quantity for '+x.name);continue}let condition=$(`scanCondition${i}`)?.dataset.value||'good';try{if(condition==='replace'){let row=await cloudInsert('grocery_items',{name:x.name,quantity:qty,added_by:currentUser.id});groceries.push({id:row.id,name:x.name,qty,by:'You',done:false});replaced++;continue}if(condition==='soon'&&!days)days=2;if(days){let d=new Date();d.setDate(d.getDate()+days);date=localDateIso(d)}let emoji=foodEmoji(x.name),note=(condition==='soon'?'Condition: Use soon. ':'Condition: Good to use. ')+storageAdvice(x.name,place)+(days?'':' Check the printed date and storage instructions; no automatic date estimate was added.'),row=await cloudInsert('pantry_items',{name:x.name,quantity:qty,storage_location:place,use_by:date||null,storage_note:note,emoji,created_by:currentUser.id});food.unshift({id:row.id,name:x.name,qty,place,dueDate:date,due:date||'Check package date',note,emoji});count++}catch(e){toast('Could not save '+x.name+': '+e.message)}}save();renderFood();renderList();renderHome();$('scanResults').innerHTML='';pendingScanItems=[];let msg=count+' ingredients added to your kitchen';if(replaced)msg+=' and '+replaced+' added to your shopping list';toast(msg)}
 
 
 function renderLastScan(){
@@ -1248,10 +1294,10 @@ function toast(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');c
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('dateLine').textContent=new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase()+' · A LITTLE LESS WASTE, EVERY DAY';
 $('peopleInput').value=people;$('familyCount').textContent=people;renderHome();renderList();renderFood();renderRecipes();renderTips();renderLastScan();bootAuth();if('Notification' in window&&Notification.permission==='granted')sendDueNotifications();
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./service-worker.js?v=12.2',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./service-worker.js?v=13.1',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
 
-// Version 12: shared weekly meal planner and household grocery budget.
+// Version 13.1: shared weekly meal planner and household grocery budget.
 function weekStartIso(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return localDateIso(x)}
 function addIsoDays(iso,n){const [year,month,day]=iso.split('-').map(Number);const d=new Date(year,month-1,day+n);return localDateIso(d)}
 async function loadMealPlanner(){
@@ -1264,7 +1310,7 @@ async function loadMealPlanner(){
   ]);
   if(plans.error)throw plans.error;if(settings.error)throw settings.error;
   mealPlanRows=plans.data||[];$('weeklyBudgetInput').value=settings.data?.weekly_grocery_budget_aud??'';renderMealPlanner();
- }catch(e){const message=String(e?.message||e);const missingSchema=/42P01|42703|PGRST20[25]|relation .* does not exist|column .* does not exist|schema cache/i.test(message);const heading=missingSchema?'A required meal-planning table or column is missing.':'Could not load your weekly meal plan.';$('mealPlanList').innerHTML=`<div class="notice">${heading} ${esc(message)}${missingSchema?' Check that the Version 12 database migration completed successfully.':''}</div>`}
+ }catch(e){const message=String(e?.message||e);const missingSchema=/42P01|42703|PGRST20[25]|relation .* does not exist|column .* does not exist|schema cache/i.test(message);const heading=missingSchema?'A required meal-planning table or column is missing.':'Could not load your weekly meal plan.';$('mealPlanList').innerHTML=`<div class="notice">${heading} ${esc(message)}${missingSchema?' Check that the Version 13.1 database migration completed successfully.':''}</div>`}
 }
 function renderMealPlanner(){
  const start=weekStartIso();let total=mealPlanRows.reduce((n,x)=>n+Number(x.estimated_cost_aud||0),0),budget=Number($('weeklyBudgetInput')?.value)||0;
@@ -1289,7 +1335,7 @@ async function saveWeeklyBudget(){
  catch(e){toast('Could not save your budget: '+e.message)}
 }
 
-// Version 12: barcode search uses Open Food Facts, with no key stored in the app.
+// Version 13.1: barcode search uses Open Food Facts, with no key stored in the app.
 let barcodeProduct=null,barcodeStream=null,barcodeFrame=null;
 async function lookupBarcode(){
  const code=String($('barcodeInput').value||'').replace(/\D/g,'');if(code.length<8||code.length>14)return toast('Enter a valid product barcode (8 to 14 digits).');
