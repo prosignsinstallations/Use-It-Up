@@ -287,7 +287,7 @@ create or replace function public.consume_useitup_ai_scan()
 returns table(allowed boolean,remaining integer,plus boolean)
 language plpgsql security definer set search_path=public
 as $$
-declare v_user uuid; v_plus boolean; v_limit integer; v_month date; v_count integer;
+declare v_user uuid; v_plus boolean; v_limit integer; v_month date; v_count integer; v_allowed boolean := false;
 begin
  v_user:=auth.uid(); if v_user is null then raise exception 'Sign in is required'; end if;
  v_plus:=public.has_useitup_plus(); v_limit:=case when v_plus then 100 else 3 end;
@@ -296,8 +296,13 @@ begin
  on conflict(user_id,month_start) do update set scan_count=uiu_ai_scan_usage.scan_count+1,updated_at=now()
  where uiu_ai_scan_usage.scan_count<v_limit
  returning scan_count into v_count;
- if v_count is null then select scan_count into v_count from public.uiu_ai_scan_usage where user_id=v_user and month_start=v_month; end if;
- return query select (v_count<=v_limit),greatest(0,v_limit-v_count),v_plus;
+ -- FOUND is true only when a scan slot was actually consumed. Without this
+ -- flag, a user already at the limit would keep receiving allowed=true.
+ v_allowed := found;
+ if not v_allowed then
+   select scan_count into v_count from public.uiu_ai_scan_usage where user_id=v_user and month_start=v_month;
+ end if;
+ return query select v_allowed,greatest(0,v_limit-coalesce(v_count,0)),v_plus;
 end; $$;
 revoke all on function public.consume_useitup_ai_scan() from public;
 grant execute on function public.consume_useitup_ai_scan() to authenticated;
