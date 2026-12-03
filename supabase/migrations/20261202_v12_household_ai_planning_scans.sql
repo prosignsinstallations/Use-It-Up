@@ -1,6 +1,9 @@
 -- Use It Up V12 foundation migration
 -- Run after supabase/schema.sql and the V11 rewards migration.
--- Idempotent: safe to run again. Do not run against a different Supabase project.
+-- Idempotent for the inspected legacy schema and fresh installs.
+-- Preserves existing household/user and billing rows; do not run against a different project.
+
+BEGIN;
 
 create extension if not exists pgcrypto;
 
@@ -16,38 +19,107 @@ from public.households h
 where h.id = hm.household_id and hm.role = 'member';
 
 -- One shared membership record and one trial per household.
-create unique index if not exists household_members_one_household_per_user on public.household_members(user_id);
+-- Compatibility: earlier Use It Up builds stored one billing row per user.
+-- Keep that row and its Stripe/PayPal history, while linking it to the household.
 create table if not exists public.uiu_memberships (
   household_id uuid primary key references public.households(id) on delete cascade,
-  status text not null default 'trialing' check (status in ('trialing','free','active','cancelled','suspended')),
+  user_id uuid not null unique references auth.users(id) on delete cascade,
+  status text not null default 'trialing',
   trial_started_at timestamptz not null default now(),
   trial_ends_at timestamptz not null default (now() + interval '14 days'),
   paid_through timestamptz,
-  paypal_subscription_id text unique,
+  paypal_subscription_id text,
   pending_subscription_id text,
   cancel_at_period_end boolean not null default false,
+  stripe_customer_id text,
+  stripe_subscription_id text,
+  paypal_payer_id text,
+  current_period_end timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-alter table public.uiu_memberships add column if not exists trial_started_at timestamptz not null default now();
-alter table public.uiu_memberships add column if not exists trial_ends_at timestamptz not null default (now() + interval '14 days');
+
+-- Add household-level fields to the legacy user-level table without deleting
+-- or rewriting the existing subscription identifiers or trial dates.
+alter table public.uiu_memberships add column if not exists household_id uuid;
 alter table public.uiu_memberships add column if not exists paid_through timestamptz;
-alter table public.uiu_memberships add column if not exists paypal_subscription_id text;
 alter table public.uiu_memberships add column if not exists pending_subscription_id text;
 alter table public.uiu_memberships add column if not exists cancel_at_period_end boolean not null default false;
+alter table public.uiu_memberships add column if not exists stripe_customer_id text;
+alter table public.uiu_memberships add column if not exists stripe_subscription_id text;
+alter table public.uiu_memberships add column if not exists paypal_payer_id text;
+alter table public.uiu_memberships add column if not exists current_period_end timestamptz;
 alter table public.uiu_memberships add column if not exists created_at timestamptz not null default now();
 alter table public.uiu_memberships add column if not exists updated_at timestamptz not null default now();
-create unique index if not exists uiu_memberships_paypal_subscription_unique on public.uiu_memberships(paypal_subscription_id) where paypal_subscription_id is not null;
+
+-- Link each existing billing row to the household of its existing user.
+update public.uiu_memberships m
+set household_id = hm.household_id
+from public.household_members hm
+where hm.user_id = m.user_id
+  and m.household_id is null;
+
+-- Do not silently discard or orphan a billing record if a future database
+-- differs from the inspected project. Stop with a clear message instead.
+do $$
+begin
+  if exists (select 1 from public.uiu_memberships where household_id is null) then
+    raise exception 'V12 migration stopped: a subscription row could not be matched to a household member. No household billing rows were deleted.';
+  end if;
+  if exists (
+    select household_id from public.uiu_memberships
+    group by household_id having count(*) > 1
+  ) then
+    raise exception 'V12 migration stopped: more than one subscription row maps to a household. Manual review is required.';
+  end if;
+end $$;
+
+-- Preserve Stripe/current-period data while introducing the V12 entitlement field.
+update public.uiu_memberships
+set paid_through = current_period_end
+where paid_through is null and current_period_end is not null;
+
+-- Normalise the old US spelling while allowing legacy statuses to remain valid.
+-- Drop the legacy check first because it does not yet permit 'cancelled'.
+alter table public.uiu_memberships drop constraint if exists uiu_memberships_status_check;
+update public.uiu_memberships set status = 'cancelled' where status = 'canceled';
+alter table public.uiu_memberships add constraint uiu_memberships_status_check
+  check (status in ('trialing','free','active','past_due','cancelled','canceled','suspended'));
+
+-- Ensure every billing row has exactly one household and retain the old
+-- user_id unique constraint as the billing-owner link.
+alter table public.uiu_memberships alter column household_id set not null;
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.uiu_memberships'::regclass
+      and conname = 'uiu_memberships_household_id_fkey'
+  ) then
+    alter table public.uiu_memberships
+      add constraint uiu_memberships_household_id_fkey
+      foreign key (household_id) references public.households(id) on delete cascade;
+  end if;
+end $$;
+create unique index if not exists uiu_memberships_household_id_key
+  on public.uiu_memberships(household_id);
+create unique index if not exists uiu_memberships_paypal_subscription_unique
+  on public.uiu_memberships(paypal_subscription_id)
+  where paypal_subscription_id is not null;
+
 alter table public.uiu_memberships enable row level security;
 drop policy if exists "uiu_membership_select_household" on public.uiu_memberships;
 create policy "uiu_membership_select_household" on public.uiu_memberships
   for select to authenticated using (public.is_household_member(household_id));
 grant select on public.uiu_memberships to authenticated;
 
--- Existing households created before V12 get a trial period beginning at migration time.
-insert into public.uiu_memberships(household_id,status,trial_started_at,trial_ends_at)
-select h.id,'trialing',now(),now()+interval '14 days'
+-- Existing households without a billing row receive one trial. Existing rows
+-- retain their original trial dates and payment identifiers.
+insert into public.uiu_memberships(household_id,user_id,status,trial_started_at,trial_ends_at)
+select h.id,hm.user_id,'trialing',now(),now()+interval '14 days'
 from public.households h
+join public.household_members hm
+  on hm.household_id = h.id and hm.role = 'owner'
 on conflict (household_id) do nothing;
 
 -- Atomic household setup. The trial is created only for a genuinely new household.
@@ -55,7 +127,7 @@ create or replace function public.ensure_useitup_household(p_name text default '
 returns table(household_id uuid, role text)
 language plpgsql security definer set search_path=public,extensions
 as $$
-declare v_household uuid; v_role text; v_name text;
+declare v_household uuid; v_role text; v_name text; v_billing_owner uuid;
 begin
   if auth.uid() is null then raise exception 'Sign in is required'; end if;
   perform pg_advisory_xact_lock(hashtext(auth.uid()::text));
@@ -66,12 +138,21 @@ begin
     v_name:=coalesce(nullif(trim(p_name),''),'My Household');
     insert into public.households(name,created_by) values(left(v_name,60),auth.uid()) returning id into v_household;
     insert into public.household_members(household_id,user_id,role) values(v_household,auth.uid(),'owner');
-    insert into public.uiu_memberships(household_id,status,trial_started_at,trial_ends_at)
-      values(v_household,'trialing',now(),now()+interval '14 days') on conflict(household_id) do nothing;
+    insert into public.uiu_memberships(household_id,user_id,status,trial_started_at,trial_ends_at)
+      values(v_household,auth.uid(),'trialing',now(),now()+interval '14 days') on conflict(household_id) do nothing;
     v_role:='owner';
   else
-    insert into public.uiu_memberships(household_id,status,trial_started_at,trial_ends_at)
-      values(v_household,'trialing',now(),now()+interval '14 days') on conflict(household_id) do nothing;
+    -- If a legacy household is missing its billing row, anchor it to the
+    -- household owner, not whichever adult/child happened to sign in first.
+    select hm.user_id into v_billing_owner
+    from public.household_members hm
+    where hm.household_id = v_household and hm.role = 'owner'
+    limit 1;
+    if v_billing_owner is null then
+      raise exception 'This household has no owner record. Contact support before continuing.';
+    end if;
+    insert into public.uiu_memberships(household_id,user_id,status,trial_started_at,trial_ends_at)
+      values(v_household,v_billing_owner,'trialing',now(),now()+interval '14 days') on conflict(household_id) do nothing;
   end if;
   return query select v_household,v_role;
 end; $$;
@@ -175,6 +256,7 @@ as $$
 revoke all on function public.can_view_useitup_profile(uuid) from public;
 grant execute on function public.can_view_useitup_profile(uuid) to authenticated;
 drop policy if exists "profile_select_own" on public.profiles;
+drop policy if exists "profile_select_household" on public.profiles;
 create policy "profile_select_household" on public.profiles for select to authenticated using(public.can_view_useitup_profile(id));
 
 -- Plus entitlement is household-scoped. Trial expiry never initiates a payment.
@@ -286,6 +368,14 @@ grant select,insert,delete on public.kitchen_scans to authenticated;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('uiu-images','uiu-images',false,8388608,array['image/jpeg','image/png','image/webp'])
 on conflict(id) do update set public=false,file_size_limit=8388608,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+-- Remove legacy policies discovered in the existing project. In particular,
+-- the old public-read policy would otherwise keep stored kitchen photos
+-- readable without household membership even after the bucket is made private.
+drop policy if exists "uiu_images_public_read" on storage.objects;
+drop policy if exists "uiu_images_delete_own_kitchen_scans" on storage.objects;
+drop policy if exists "uiu_images_user_delete" on storage.objects;
+drop policy if exists "uiu_images_user_update" on storage.objects;
+drop policy if exists "uiu_images_user_upload" on storage.objects;
 drop policy if exists "uiu_images_member_read" on storage.objects;
 create policy "uiu_images_member_read" on storage.objects for select to authenticated
  using(bucket_id='uiu-images' and (
@@ -324,3 +414,8 @@ end $$;
 
 -- Grants for RPCs above.
 grant usage on schema public to authenticated;
+
+-- Refresh PostgREST so the new household RPCs are immediately visible.
+NOTIFY pgrst, 'reload schema';
+
+COMMIT;
