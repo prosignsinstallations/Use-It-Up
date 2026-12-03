@@ -1,24 +1,25 @@
-# Use It Up Version 12 — Deployment Guide
+# Use It Up Version 13 — Deployment Guide
 
 This guide is for the existing Use It Up project. Keep working in the GitHub branch `useit-up-new-features`. Do not merge into `main` until the release candidate has passed live tests.
 
 ## 1. Update the GitHub branch and Vercel preview
 
-From the extracted Version 12 folder, update these files in the existing repository:
+From the extracted Version 13 folder, update these files in the existing repository:
 
 - Replace `index.html`, `manifest.webmanifest` and `service-worker.js`.
 - Add/replace the files inside `assets` from this release. The approved brand artwork is the `*-v12.png` set. Do not reuse old V10/V11 logo files.
-- Inside the existing `supabase` folder, add the Version 12 function folders and new migration file. Keep existing project files and older migrations.
+- Inside the existing `supabase` folder, add the Version 12 function folders and the V13 migration file. Keep existing project files and older migrations.
 - Keep `supabase/schema.sql` as the clean base schema for a new installation. Do not re-run it over an established live database just to deploy this update.
 
 Commit the changes to `useit-up-new-features`. Vercel should create a new Preview deployment from that branch. Open the newest deployment and confirm it is Ready before continuing.
 
 ## 2. Apply the database migrations
 
-For the existing project, open Supabase → SQL Editor and run these two files in this exact order:
+For the existing project, open Supabase → SQL Editor and run these three files in this exact order:
 
 1. `supabase/migrations/20261202_v11_rewards_and_food_saving.sql`
 2. `supabase/migrations/20261202_v12_household_ai_planning_scans.sql`
+3. `supabase/migrations/20261203_v13_security_performance_paypal.sql`
 
 Run each whole file as a separate query, in order. V13 hardens function permissions, consolidates duplicate row-security policies, improves policy performance and adds indexes for foreign-key lookups. Do not run `supabase/schema.sql` against an established project. That base schema is for a fresh project only.
 
@@ -36,7 +37,7 @@ On a Mac with Homebrew:
 brew install supabase/tap/supabase
 ```
 
-Then open Terminal, change into the extracted `Use-It-Up-Version-12-Complete-Clean` folder and run:
+Then open Terminal, change into the extracted `Use-It-Up-Version-13-Complete-Clean` folder and run:
 
 ```bash
 supabase login
