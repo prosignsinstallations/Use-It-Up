@@ -20,7 +20,7 @@ For the existing project, open Supabase → SQL Editor and run these two files i
 1. `supabase/migrations/20261202_v11_rewards_and_food_saving.sql`
 2. `supabase/migrations/20261202_v12_household_ai_planning_scans.sql`
 
-Run each whole file as a separate query. Do not run `supabase/schema.sql` against an established project. That base schema is for a fresh project only.
+Run each whole file as a separate query, in order. V13 hardens function permissions, consolidates duplicate row-security policies, improves policy performance and adds indexes for foreign-key lookups. Do not run `supabase/schema.sql` against an established project. That base schema is for a fresh project only.
 
 The V12 migration assumes the existing base schema contains `public.households`, `public.household_members`, `public.profiles`, `public.is_household_member(uuid)`, `public.pantry_items`, `public.grocery_items` and `public.leftovers`. It also adds a unique one-household-per-user index. If the live database contains duplicate household memberships for one user, the index will fail rather than silently changing that data. Stop and investigate before making manual changes.
 
@@ -47,6 +47,8 @@ supabase functions deploy invite-household-member
 supabase functions deploy create-plus-checkout
 supabase functions deploy cancel-plus-subscription
 supabase functions deploy paypal-webhook
+
+The PayPal webhook has an additional V13 update: it distinguishes subscription IDs from payment transaction IDs, verifies the subscription against PayPal, checks the configured plan, and ignores events it cannot safely link to a household.
 ```
 
 The `supabase/config.toml` file turns JWT verification off only for `paypal-webhook`, because PayPal signs those requests. The other functions should require an authenticated Supabase session.
@@ -69,7 +71,11 @@ In Supabase Authentication URL Configuration, add the Vercel Preview URL and the
 
 The Plus plan ID previously supplied for this project is `P-1ML86915DM748850HNMH42WA`. Keep PayPal in Sandbox for testing.
 
-## 5. PayPal webhook
+## 5. Supabase Auth hardening
+
+In Supabase Dashboard → Authentication → Security and Protection (password settings), enable **Leaked Password Protection**. This blocks passwords known to have appeared in data breaches. This setting is dashboard-managed and is not changed by the SQL migration.
+
+## 6. PayPal webhook
 
 In PayPal Developer Dashboard, confirm the Sandbox webhook points to:
 
@@ -79,7 +85,7 @@ Subscribe it to the billing subscription activated, re-activated, cancelled, exp
 
 Do not set `PAYPAL_MODE=live` or use live credentials until the Sandbox checkout, activation webhook, renewal/payment webhook and cancellation flow have all been tested.
 
-## 6. End-to-end test checklist
+## 7. End-to-end test checklist
 
 Use a test household and test email addresses. Do not use real PayPal payment details while in Sandbox.
 
@@ -99,7 +105,7 @@ Use a test household and test email addresses. Do not use real PayPal payment de
 14. Test PayPal Sandbox approval, webhook activation and cancellation. Confirm Plus access remains through the paid-through date after cancellation.
 15. Test the responsive layout on a real iPhone and desktop browser, including the photo and barcode camera permissions.
 
-## 7. Known release boundaries
+## 8. Known release boundaries
 
 - No direct retailer catalogue or supermarket pricing API is included. The catalogue section links to official retailer pages only.
 - Nearby shops and food-support results are map searches, not verified in-app listings.
