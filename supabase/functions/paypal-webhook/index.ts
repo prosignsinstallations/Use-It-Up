@@ -1,23 +1,154 @@
-// Use It Up V12: PayPal webhook. Set Verify JWT OFF for this function only.
+// Use It Up V13: verified, subscription-aware PayPal webhook.
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const base=()=>Deno.env.get("PAYPAL_MODE")==="live"?"https://api-m.paypal.com":"https://api-m.sandbox.paypal.com";
-async function token(){const id=Deno.env.get("PAYPAL_CLIENT_ID"),secret=Deno.env.get("PAYPAL_CLIENT_SECRET");if(!id||!secret)throw new Error("PayPal credentials are missing.");const r=await fetch(`${base()}/v1/oauth2/token`,{method:"POST",headers:{Authorization:`Basic ${btoa(`${id}:${secret}`)}`,"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=client_credentials"});const j=await r.json();if(!r.ok)throw new Error("PayPal authentication failed.");return j.access_token;}
-serve(async req=>{if(req.method!=="POST")return new Response("Method not allowed",{status:405});try{
- const url=Deno.env.get("SUPABASE_URL"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),webhookId=Deno.env.get("PAYPAL_WEBHOOK_ID");if(!url||!service||!webhookId)throw new Error("Webhook configuration is incomplete.");
- const event=await req.json();const access=await token();const h=req.headers;const verification={auth_algo:h.get("PAYPAL-AUTH-ALGO"),cert_url:h.get("PAYPAL-CERT-URL"),transmission_id:h.get("PAYPAL-TRANSMISSION-ID"),transmission_sig:h.get("PAYPAL-TRANSMISSION-SIG"),transmission_time:h.get("PAYPAL-TRANSMISSION-TIME"),webhook_id:webhookId,webhook_event:event};
- const vr=await fetch(`${base()}/v1/notifications/verify-webhook-signature`,{method:"POST",headers:{Authorization:`Bearer ${access}`,"Content-Type":"application/json"},body:JSON.stringify(verification)});const verified=await vr.json();if(!vr.ok||verified.verification_status!=="SUCCESS")return new Response("Invalid webhook signature",{status:401});
- const admin=createClient(url,service,{auth:{persistSession:false}});if(event.id){const {data:seen,error:seenError}=await admin.from("uiu_paypal_webhook_events").select("event_id").eq("event_id",event.id).maybeSingle();if(seenError)throw seenError;if(seen)return new Response(JSON.stringify({received:true,duplicate:true}),{headers:{"Content-Type":"application/json"}});}const resource=event.resource||{};const subId=resource.id||resource.billing_agreement_id||resource.supplementary_data?.related_ids?.subscription_id;let householdId=resource.custom_id||resource.custom||null;
- if(!householdId&&subId){const {data}=await admin.from("uiu_memberships").select("household_id").eq("paypal_subscription_id",subId).maybeSingle();householdId=data?.household_id||null;}
- if(!householdId)return new Response(JSON.stringify({received:true,ignored:true}),{headers:{"Content-Type":"application/json"}});
- const nextBilling=resource.billing_info?.next_billing_time||resource.billing_agreement_details?.next_billing_date||null;
- const update:any={updated_at:new Date().toISOString()};
- if(["BILLING.SUBSCRIPTION.ACTIVATED","BILLING.SUBSCRIPTION.RE-ACTIVATED"].includes(event.event_type)){update.status="active";update.paypal_subscription_id=subId;update.pending_subscription_id=null;update.cancel_at_period_end=false;if(nextBilling)update.paid_through=nextBilling;}
- else if(event.event_type==="PAYMENT.SALE.COMPLETED"||event.event_type==="PAYMENT.CAPTURE.COMPLETED"){update.status="active";if(subId)update.paypal_subscription_id=subId;if(nextBilling)update.paid_through=nextBilling;else update.paid_through=new Date(Date.now()+31*86400000).toISOString();}
- else if(["BILLING.SUBSCRIPTION.CANCELLED","BILLING.SUBSCRIPTION.EXPIRED"].includes(event.event_type)){update.status="cancelled";update.cancel_at_period_end=true;}
- else if(event.event_type==="BILLING.SUBSCRIPTION.SUSPENDED"){update.status="suspended";}
- else return new Response(JSON.stringify({received:true,ignored:true}),{headers:{"Content-Type":"application/json"}});
- const {error}=await admin.from("uiu_memberships").update(update).eq("household_id",householdId);if(error)throw error;
- if(event.id){const {error:receiptError}=await admin.from("uiu_paypal_webhook_events").insert({event_id:event.id,event_type:String(event.event_type||"unknown")});if(receiptError&&receiptError.code!=="23505")throw receiptError;}
- return new Response(JSON.stringify({received:true}),{headers:{"Content-Type":"application/json"}});
-}catch(error){console.error("paypal-webhook failed:",error);return new Response("Webhook processing failed",{status:500})}});
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
+});
+const paypalBase = () => Deno.env.get("PAYPAL_MODE") === "live"
+  ? "https://api-m.paypal.com"
+  : "https://api-m.sandbox.paypal.com";
+
+async function getAccessToken() {
+  const id = Deno.env.get("PAYPAL_CLIENT_ID");
+  const secret = Deno.env.get("PAYPAL_CLIENT_SECRET");
+  if (!id || !secret) throw new Error("PayPal credentials are not configured.");
+  const response = await fetch(paypalBase() + "/v1/oauth2/token", {
+    method: "POST",
+    headers: { Authorization: "Basic " + btoa(id + ":" + secret), "Content-Type": "application/x-www-form-urlencoded" },
+    body: "grant_type=client_credentials"
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !body.access_token) throw new Error("PayPal authentication failed.");
+  return body.access_token as string;
+}
+
+async function verifyPayPalEvent(req: Request, event: unknown, accessToken: string, webhookId: string) {
+  const headers = req.headers;
+  const verification = {
+    auth_algo: headers.get("PAYPAL-AUTH-ALGO"),
+    cert_url: headers.get("PAYPAL-CERT-URL"),
+    transmission_id: headers.get("PAYPAL-TRANSMISSION-ID"),
+    transmission_sig: headers.get("PAYPAL-TRANSMISSION-SIG"),
+    transmission_time: headers.get("PAYPAL-TRANSMISSION-TIME"),
+    webhook_id: webhookId,
+    webhook_event: event
+  };
+  if (Object.values(verification).some(value => !value)) return false;
+  const response = await fetch(paypalBase() + "/v1/notifications/verify-webhook-signature", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json" },
+    body: JSON.stringify(verification)
+  });
+  const result = await response.json().catch(() => ({}));
+  return response.ok && result.verification_status === "SUCCESS";
+}
+
+async function fetchSubscription(accessToken: string, subscriptionId: string) {
+  const response = await fetch(paypalBase() + "/v1/billing/subscriptions/" + encodeURIComponent(subscriptionId), {
+    headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json" }
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error("Could not verify the PayPal subscription details.");
+  return result;
+}
+
+serve(async req => {
+  if (req.method !== "POST") return json({ error: "Method not allowed." }, 405);
+  try {
+    const url = Deno.env.get("SUPABASE_URL");
+    const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const webhookId = Deno.env.get("PAYPAL_WEBHOOK_ID");
+    if (!url || !service || !webhookId) return json({ error: "Webhook configuration is incomplete." }, 503);
+
+    const event = await req.json();
+    const eventType = String(event?.event_type || "");
+    const eventId = String(event?.id || "");
+    if (!eventId || !eventType) return json({ error: "Malformed PayPal event." }, 400);
+
+    const accessToken = await getAccessToken();
+    if (!await verifyPayPalEvent(req, event, accessToken, webhookId)) {
+      return json({ error: "Invalid PayPal webhook signature." }, 401);
+    }
+
+    const subscriptionEvent = eventType.startsWith("BILLING.SUBSCRIPTION.");
+    const paymentEvent = eventType === "PAYMENT.SALE.COMPLETED" || eventType === "PAYMENT.CAPTURE.COMPLETED";
+    const supported = [
+      "BILLING.SUBSCRIPTION.ACTIVATED",
+      "BILLING.SUBSCRIPTION.RE-ACTIVATED",
+      "BILLING.SUBSCRIPTION.CANCELLED",
+      "BILLING.SUBSCRIPTION.EXPIRED",
+      "BILLING.SUBSCRIPTION.SUSPENDED"
+    ].includes(eventType) || paymentEvent;
+    if (!supported) return json({ received: true, ignored: true });
+
+    const resource = event.resource || {};
+    // For subscription lifecycle events resource.id is the subscription ID.
+    // For completed sale/capture events resource.id is a payment ID, NOT a subscription ID.
+    let subscriptionId = subscriptionEvent
+      ? String(resource.id || "")
+      : String(resource.billing_agreement_id || resource.supplementary_data?.related_ids?.subscription_id || resource.subscription_id || "");
+    if (!subscriptionId) return json({ received: true, ignored: true, reason: "No related subscription ID was supplied." });
+
+    const admin = createClient(url, service, { auth: { persistSession: false } });
+    const { data: priorEvent, error: priorError } = await admin.from("uiu_paypal_webhook_events")
+      .select("event_id").eq("event_id", eventId).maybeSingle();
+    if (priorError) throw priorError;
+    if (priorEvent) return json({ received: true, duplicate: true });
+
+    // Resolve the household from our own pending/active subscription record first.
+    // Do not trust a webhook's custom_id as the sole authority to update billing.
+    const { data: membership, error: membershipError } = await admin.from("uiu_memberships")
+      .select("household_id,paypal_subscription_id,pending_subscription_id")
+      .or("paypal_subscription_id.eq." + subscriptionId + ",pending_subscription_id.eq." + subscriptionId)
+      .maybeSingle();
+    if (membershipError) throw membershipError;
+    if (!membership?.household_id) return json({ received: true, ignored: true, reason: "Subscription is not linked to a Use It Up household." });
+
+    // Payment events may carry only a payment transaction ID. Fetch the canonical
+    // subscription record to confirm its plan, status and next billing date.
+    const subscription = await fetchSubscription(accessToken, subscriptionId);
+    const expectedPlan = Deno.env.get("PAYPAL_PLAN_ID");
+    if (expectedPlan && subscription.plan_id && subscription.plan_id !== expectedPlan) {
+      return json({ received: true, ignored: true, reason: "Subscription plan does not match Use It Up Plus." });
+    }
+    const householdId = membership.household_id;
+    const update: Record<string, unknown> = { updated_at: new Date().toISOString() };
+    const nextBilling = subscription.billing_info?.next_billing_time || resource.billing_info?.next_billing_time || null;
+    const payerId = subscription.subscriber?.payer_id || null;
+
+    if (eventType === "BILLING.SUBSCRIPTION.ACTIVATED" || eventType === "BILLING.SUBSCRIPTION.RE-ACTIVATED" || paymentEvent) {
+      if (subscription.status && subscription.status !== "ACTIVE") {
+        return json({ received: true, ignored: true, reason: "PayPal subscription is not active." });
+      }
+      update.status = "active";
+      update.paypal_subscription_id = subscriptionId;
+      update.pending_subscription_id = null;
+      update.cancel_at_period_end = false;
+      if (nextBilling) update.paid_through = nextBilling;
+      if (payerId) update.paypal_payer_id = payerId;
+    } else if (eventType === "BILLING.SUBSCRIPTION.CANCELLED") {
+      update.status = "cancelled";
+      update.cancel_at_period_end = true;
+      if (nextBilling) update.paid_through = nextBilling;
+    } else if (eventType === "BILLING.SUBSCRIPTION.EXPIRED") {
+      update.status = "cancelled";
+      update.cancel_at_period_end = false;
+      if (nextBilling) update.paid_through = nextBilling;
+    } else if (eventType === "BILLING.SUBSCRIPTION.SUSPENDED") {
+      update.status = "suspended";
+    }
+
+    const { error: updateError } = await admin.from("uiu_memberships")
+      .update(update).eq("household_id", householdId);
+    if (updateError) throw updateError;
+
+    const { error: receiptError } = await admin.from("uiu_paypal_webhook_events")
+      .insert({ event_id: eventId, event_type: eventType });
+    if (receiptError && receiptError.code !== "23505") throw receiptError;
+    return json({ received: true, updated: true });
+  } catch (error) {
+    console.error("paypal-webhook failed:", error);
+    return json({ error: "Webhook processing failed." }, 500);
+  }
+});
