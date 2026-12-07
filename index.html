@@ -902,7 +902,8 @@ const tips=[
  ['🥑','Avocados','Let firm avocados ripen at room temperature. Refrigerate once ripe to slow further ripening.'],
  ['🌿','Fresh herbs','Treat some soft-stem herbs like flowers in a small glass of water in the fridge, loosely covered.']
 ];
-let food=load('uiu_food',seedFood), groceries=load('uiu_list',seedList), leftovers=load('uiu_left',[]), people=Number(localStorage.getItem('uiu_people')||3);\nlet foodSelectMode=false, selectedFoodIds=new Set();
+let food=load('uiu_food',seedFood), groceries=load('uiu_list',seedList), leftovers=load('uiu_left',[]), people=Number(localStorage.getItem('uiu_people')||3);
+let foodSelectMode=false, selectedFoodIds=new Set();
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
 function save(){localStorage.setItem('uiu_food',JSON.stringify(food));localStorage.setItem('uiu_list',JSON.stringify(groceries));localStorage.setItem('uiu_left',JSON.stringify(leftovers));}
 function $(id){return document.getElementById(id)}
