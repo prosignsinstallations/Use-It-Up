@@ -1178,7 +1178,7 @@ async function loadHouseholdMembers(){
   const {data:profiles,error:profileError}=ids.length?await supabaseClient.from('profiles').select('id,display_name').in('id',ids):{data:[],error:null};
   if(profileError)throw profileError;
   const names=new Map((profiles||[]).map(p=>[p.id,p.display_name||'Household member']));
-  const count=(members||[]).length;$('familyCount').textContent=count;$('memberCount').textContent=count;$('peopleInput').value=count;people=Math.max(1,count||1);localStorage.setItem('uiu_people',people);
+  const count=(members||[]).length;const familyCountEl=$('familyCount');if(familyCountEl)familyCountEl.textContent=count;const memberCountEl=$('memberCount');if(memberCountEl)memberCountEl.textContent=count;const peopleInputEl=$('peopleInput');if(peopleInputEl)peopleInputEl.value=count;people=Math.max(1,count||1);localStorage.setItem('uiu_people',people);
   target.innerHTML=(members||[]).map(m=>`<div class="member"><div class="avatar">${m.user_id===currentUser.id?'You':'●'}</div><div><b>${esc(m.user_id===currentUser.id?(currentUser.user_metadata?.display_name||currentUser.email||'You'):(names.get(m.user_id)||'Household member'))}</b><small>${m.role==='owner'?'Household owner':m.role==='child'?'Child member':'Adult member'}</small></div><span class="tag" style="margin-left:auto">${m.role==='owner'?'Owner':m.role==='child'?'Child':'Adult'}</span>${householdRole==='owner'&&m.role!=='owner'?`<button class="invite-member-action" onclick="removeHouseholdMember('${m.user_id}')">Remove</button>`:''}</div>`).join('')||'<div class="empty">No household members found.</div>';
   $('sidebarAvatars').innerHTML=(members||[]).slice(0,5).map((m,i)=>`<div class="avatar">${i===0?'U':i+1}</div>`).join('');
   renderHome();
