@@ -397,6 +397,19 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:370px){#page-food #foodList{grid-template-columns:1fr}}
 </style>
 
+<style id="food-bulk-management">
+#page-food .food-manage-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 12px}
+#page-food #foodBulkActions{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+#page-food #foodBulkActions[hidden]{display:none}
+#page-food .food-row.food-selected{border-color:#4b8967;background:#f3f8f1}
+#page-food .food-select-check{grid-column:1;grid-row:1/3;align-self:center;display:flex;align-items:center;padding-right:3px}
+#page-food .food-select-check input{width:18px;height:18px;accent-color:#397451}
+#page-food .food-row:has(.food-select-check){grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto}
+#page-food .food-row:has(.food-select-check) .food-info{grid-column:2}
+#page-food .food-delete-one{font-size:19px;line-height:1;padding:3px 7px;border-radius:8px}
+#page-food .btn.danger{background:#f8e9e6;color:#923e32;border:1px solid #efd0ca}
+@media(max-width:720px){#page-food .food-manage-bar{align-items:flex-start}#page-food #foodBulkActions{width:100%;margin-left:0}#page-food #foodBulkActions button{flex:1}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -453,7 +466,7 @@ html,body{max-width:100%;overflow-x:hidden}
  <section class="page" id="page-food">
   <div class="grid two">
    <div class="card"><div class="section-head"><div><h3>Fridge & pantry</h3><p>Know what you've got before you shop.</p></div><button class="btn primary small" onclick="openModal('foodModal')">＋ Add food</button></div>
-    <div class="toolbar"><input class="search" id="foodSearch" placeholder="Search ingredients…" oninput="renderFood()"><select class="filter" id="foodPlace" onchange="renderFood()"><option value="all">All storage</option><option>Fridge</option><option>Pantry</option><option>Freezer</option></select></div><div id="foodList"></div>
+    <div class="toolbar"><input class="search" id="foodSearch" placeholder="Search ingredients…" oninput="renderFood()"><select class="filter" id="foodPlace" onchange="renderFood()"><option value="all">All storage</option><option>Fridge</option><option>Pantry</option><option>Freezer</option></select></div><div class="food-manage-bar"><button class="btn outline small" id="foodSelectModeBtn" type="button" onclick="toggleFoodSelectMode()">Select items</button><span id="foodSelectedCount" class="sub" aria-live="polite"></span><div id="foodBulkActions" hidden><button class="btn soft small" type="button" onclick="selectAllVisibleFood()">Select all shown</button><button class="btn danger small" type="button" onclick="deleteSelectedFood()">Delete selected</button></div></div><div id="foodList"></div>
     <div class="barcode-panel"><div class="eyebrow">BARCODE LOOKUP</div><h3>Scan a packaged product</h3><p class="sub">Look up product details using Open Food Facts. Product coverage varies by barcode and country.</p><div class="field-row"><input id="barcodeInput" inputmode="numeric" autocomplete="off" placeholder="Enter barcode number" aria-label="Product barcode"><button class="btn soft small" onclick="lookupBarcode()">Look up</button></div><div class="field-row" style="margin-top:8px"><button class="btn outline small" onclick="startBarcodeCamera()">Use camera</button><button class="btn outline small" onclick="stopBarcodeCamera()">Stop camera</button></div><video id="barcodeVideo" playsinline muted style="display:none;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px;background:#17251b"></video><div id="barcodeStatus" class="sub" aria-live="polite"></div><div id="barcodeResult"></div></div>
    </div>
    <div class="card"><div class="section-head"><div><h3>Quick kitchen scan</h3><p>Take a look inside your fridge or pantry.</p></div></div><div class="photo-zone"><div class="big">📸</div><h3>What's hiding in there?</h3><p>Take or upload a photo of your fridge or pantry. AI recognition suggests ingredients from your photo. You confirm every suggestion before anything is saved.</p><button class="btn soft" onclick="go('photos')">Open photo scanner</button></div><div class="notice">Tip: A quick inventory now can save an unnecessary trip to the shops later.</div></div>
@@ -889,7 +902,7 @@ const tips=[
  ['🥑','Avocados','Let firm avocados ripen at room temperature. Refrigerate once ripe to slow further ripening.'],
  ['🌿','Fresh herbs','Treat some soft-stem herbs like flowers in a small glass of water in the fridge, loosely covered.']
 ];
-let food=load('uiu_food',seedFood), groceries=load('uiu_list',seedList), leftovers=load('uiu_left',[]), people=Number(localStorage.getItem('uiu_people')||3);
+let food=load('uiu_food',seedFood), groceries=load('uiu_list',seedList), leftovers=load('uiu_left',[]), people=Number(localStorage.getItem('uiu_people')||3);\nlet foodSelectMode=false, selectedFoodIds=new Set();
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
 function save(){localStorage.setItem('uiu_food',JSON.stringify(food));localStorage.setItem('uiu_list',JSON.stringify(groceries));localStorage.setItem('uiu_left',JSON.stringify(leftovers));}
 function $(id){return document.getElementById(id)}
@@ -937,8 +950,12 @@ function previewEditGroceryPhoto(e){groceryPhotoFile=e.target.files?.[0]||null;l
 async function saveEditedList(id){let x=groceries.find(x=>String(x.id)===String(id));if(!x)return;let name=$('editListName').value.trim();if(!name)return toast('Please enter a product name');let quantity=$('editListQty').value.trim();try{let image_url=x.imageUrl||null;if(groceryPhotoFile)image_url=await uploadImage(groceryPhotoFile,'grocery');else if($('removeGroceryPhoto')?.checked)image_url=null;await cloudUpdate('grocery_items',id,{name,quantity,image_url});x.name=name;x.qty=quantity;x.imageUrl=image_url||'';groceryPhotoFile=null;save();closeModal();renderList();toast('Grocery item updated')}catch(e){toast('Could not update item: '+e.message)}}
 function foodCondition(x){let n=String(x.note||'');if(/condition:\s*use soon/i.test(n)||x.status==='soon')return 'soon';if(/condition:\s*replace/i.test(n)||x.status==='replace')return 'replace';return 'good'}
 function conditionBadge(x){let c=foodCondition(x),labels={good:'✓ Good to use',soon:'◷ Use soon',replace:'＋ Replace'};return `<span class="condition-tag condition-${c}">${labels[c]}</span>`}
-function renderFood(){let q=($('foodSearch')?.value||'').toLowerCase(),p=$('foodPlace')?.value||'all';let arr=food.filter(x=>x.name.toLowerCase().includes(q)&&(p==='all'||x.place===p));$('foodList').innerHTML=arr.map(x=>`<div class="food-row"><div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}</small>${conditionBadge(x)}<small>${esc(foodDueLabel(x))}</small></div><button class="list-action food-edit" onclick="editFood('${esc(x.id)}')">Edit</button><button class="text-link" onclick="removeFood('${esc(x.id)}')">×</button></div>`).join('')||'<div class="empty">No matching ingredients yet.</div>'}
-async function removeFood(id){food=food.filter(x=>x.id!==id);save();await cloudDelete('pantry_items',id);renderFood();renderHome()}
+function renderFood(){let q=($('foodSearch')?.value||'').toLowerCase(),p=$('foodPlace')?.value||'all';let arr=food.filter(x=>x.name.toLowerCase().includes(q)&&(p==='all'||x.place===p));$('foodList').innerHTML=arr.map(x=>`<div class="food-row ${selectedFoodIds.has(String(x.id))?'food-selected':''}">${foodSelectMode?`<label class="food-select-check"><input type="checkbox" ${selectedFoodIds.has(String(x.id))?'checked':''} onchange="toggleFoodItemSelection('${esc(x.id)}',this.checked)" aria-label="Select ${esc(x.name)}"></label>`:''}<div class="food-info"><b>${esc(x.name)}</b><small>${esc(x.qty)} · ${esc(x.place)}</small>${conditionBadge(x)}<small>${esc(foodDueLabel(x))}</small></div><button class="list-action food-edit" onclick="editFood('${esc(x.id)}')">Edit</button>${foodSelectMode?'':`<button class="text-link food-delete-one" aria-label="Delete ${esc(x.name)}" title="Delete item" onclick="removeFood('${esc(x.id)}')">×</button>`}</div>`).join('')||'<div class="empty">No matching ingredients yet.</div>';let count=selectedFoodIds.size;$('foodSelectModeBtn').textContent=foodSelectMode?'Done selecting':'Select items';$('foodBulkActions').hidden=!foodSelectMode;$('foodSelectedCount').textContent=foodSelectMode?count+' selected':'';$('foodBulkActions').querySelector('[onclick="deleteSelectedFood()"]').disabled=count===0}
+function toggleFoodSelectMode(){foodSelectMode=!foodSelectMode;if(!foodSelectMode)selectedFoodIds.clear();renderFood()}
+function toggleFoodItemSelection(id,checked){if(checked)selectedFoodIds.add(String(id));else selectedFoodIds.delete(String(id));renderFood()}
+function selectAllVisibleFood(){let q=($('foodSearch')?.value||'').toLowerCase(),p=$('foodPlace')?.value||'all';food.filter(x=>x.name.toLowerCase().includes(q)&&(p==='all'||x.place===p)).forEach(x=>selectedFoodIds.add(String(x.id)));renderFood()}
+async function removeFood(id){let item=food.find(x=>String(x.id)===String(id));if(!item)return;if(!confirm('Delete '+item.name+' from your kitchen?'))return;try{await cloudDelete('pantry_items',id);food=food.filter(x=>String(x.id)!==String(id));selectedFoodIds.delete(String(id));save();renderFood();renderHome();toast('Item deleted')}catch(e){toast('Could not delete item. '+e.message)}}
+async function deleteSelectedFood(){let ids=[...selectedFoodIds];if(!ids.length)return;if(!confirm('Delete '+ids.length+' selected kitchen item'+(ids.length===1?'':'s')+'? This cannot be undone.'))return;const btn=$('foodBulkActions').querySelector('.danger');btn.disabled=true;btn.textContent='Deleting…';try{for(const id of ids)await cloudDelete('pantry_items',id);food=food.filter(x=>!selectedFoodIds.has(String(x.id)));selectedFoodIds.clear();save();foodSelectMode=false;renderFood();renderHome();toast(ids.length+' item'+(ids.length===1?'':'s')+' deleted')}catch(e){toast('Some items may not have been deleted. Refresh the list and check before trying again. '+e.message);renderFood()}}
 function clearManualIngredients(){if($('manualIngredients'))$('manualIngredients').value='';renderRecipes()}
 
 
