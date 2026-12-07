@@ -1163,10 +1163,11 @@ function openInvite(){
  openCustomModal('Invite someone to your kitchen',`<div class="profile-form"><p class="sub">Invite up to five people to share your pantry and grocery list. The invitation is sent to the email address entered here.</p><div class="field"><label>Family member email</label><input id="inviteEmail" type="email" placeholder="family@example.com"></div><div class="field"><label>Household role</label><select id="inviteRole"><option value="adult">Adult member</option><option value="child">Child</option></select></div><div class="modal-actions"><button class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="sendHouseholdInvite()">Send invitation</button></div></div>`);
 }
 async function sendHouseholdInvite(){
- const email=$('inviteEmail').value.trim(),role=$('inviteRole')?.value||'adult';
- if(!email||!email.includes('@'))return toast('Enter a valid email address.');
- try{const {data,error}=await supabaseClient.functions.invoke('invite-household-member',{body:{email,role}});if(error)throw error;closeModal();await loadHouseholdMembers();toast(data?.message||'Invitation email sent to '+email);}
- catch(e){toast(e?.message||'Could not send the invitation. Check the invitation function and email settings.');}
+ const email=$('inviteEmail').value.trim().toLowerCase(),role=$('inviteRole')?.value||'adult';
+ if(!email||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return toast('Enter a valid email address.');
+ if(email===String(currentUser?.email||'').trim().toLowerCase())return toast('That is your current account email. Enter another family member’s email address.');
+ try{const {data,error}=await supabaseClient.functions.invoke('invite-household-member',{body:{email,role}});if(error){let message=error.message||'Could not send the invitation.';try{const detail=await error.context?.clone?.().json();if(detail?.error)message=detail.error;}catch{}throw new Error(message);}closeModal();await loadHouseholdMembers();toast(data?.message||'Invitation email sent to '+email);}
+ catch(e){toast(e?.message||'Could not send the invitation. Please check the email address and invitation settings.');}
 }
 async function loadHouseholdMembers(){
  if(!householdId)return;
